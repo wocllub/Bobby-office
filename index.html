@@ -706,12 +706,12 @@ textarea::placeholder,input::placeholder{color:#B7A691}
   /* ── 날씨 시드 ─────────────────────────────────────── */
   var WEATHER = {
     updated: '2026-11-30 23:54',
-    lead: '지금 서울은 12°C, 체감은 9°C입니다. 구름이 조금 낀 밤이고, 내일은 맑고 일교차가 큰 하루입니다.',
+    lead: '지금 서울은 12°C, 체감은 9°C입니다. 구름이 조금 낀 밤이고, 화요일(12/1)은 맑고 일교차가 큰 하루입니다.',
     now: { temp: 12, feels: 9, cond: '구름 조금', humidity: 89, wind: '남서풍 13km/h' },
     tomorrow: { date: '2026-12-01', low: 3, high: 12, cond: '구름 조금', pop: 0, sunrise: '07:27', sunset: '17:14' },
     air: { station: '용산구', at: '23:00', pm10: 56, pm10Grade: '보통', pm25: 27, pm25Grade: '보통' },
     tips: [
-      '내일은 맑고 일교차가 커서 아침·저녁에 가벼운 겉옷을 하나 챙기는 게 좋습니다.',
+      '화요일(12/1)은 맑고 일교차가 커서 아침·저녁에 가벼운 겉옷을 하나 챙기는 게 좋습니다.',
       '수요일 밤부터 목요일(12/3)에 비가 오고, 주말(12/5~6)에도 비 소식이 있습니다. 그날은 우산을 챙기세요.'
     ],
     days: [
@@ -1184,7 +1184,7 @@ textarea::placeholder,input::placeholder{color:#B7A691}
       '<section class="block">' +
         '<div class="brief">' +
           '<div class="b-top">' +
-            '<div class="b-title">새콤한아이의 날씨 브리핑<span class="b-bit">현재 · 내일</span></div>' +
+            '<div class="b-title">새콤한아이의 날씨 브리핑<span class="b-bit">현재 · 화요일</span></div>' +
             '<span class="b-stamp">' + esc(w.updated) + ' 기준</span>' +
           '</div>' +
           '<div class="wx-now">' +
@@ -1197,7 +1197,7 @@ textarea::placeholder,input::placeholder{color:#B7A691}
             '</div>' +
           '</div>' +
           '<p class="b-lead">' + esc(w.lead) + '</p>' +
-          '<h4>내일 (' + slashMD(w.tomorrow.date) + ' ' + weekday(w.tomorrow.date) + ')</h4>' +
+          '<h4>' + weekday(w.tomorrow.date) + '요일 (' + slashMD(w.tomorrow.date) + ')</h4>' +
           '<ul>' +
             '<li><span class="b-time">기온</span>최저 ' + w.tomorrow.low + '°C / 최고 ' + w.tomorrow.high + '°C, ' + esc(w.tomorrow.cond) + '</li>' +
             '<li><span class="b-time">강수</span>강수확률 ' + w.tomorrow.pop + '% — 우산은 챙기지 않아도 됩니다.</li>' +
