@@ -1714,6 +1714,10 @@ textarea::placeholder,input::placeholder{color:#B7A691}
 
     x = Math.max(pad, Math.min(x, Math.max(pad, vw - pad - cw)));
     y = Math.max(pad, Math.min(y, Math.max(pad, vh - pad - ch)));
+    /* 화살표는 최종 위치 기준으로 다시 계산해 핀/버튼 중심을 가리키게 */
+    arrow = (side === 'top' || side === 'bottom')
+      ? (r.left + r.width / 2 - x)
+      : (r.top + r.height / 2 - y);
     arrow = Math.max(16, Math.min((side === 'top' || side === 'bottom' ? cw : ch) - 16, arrow));
 
     hoverCard.style.left = Math.round(x) + 'px';
@@ -1749,15 +1753,13 @@ textarea::placeholder,input::placeholder{color:#B7A691}
     var room = key && ROOMS[key];
     if (!pv || !room) return;
     if (hcHideTimer) { window.clearTimeout(hcHideTimer); hcHideTimer = null; }
-    if (hcKey !== key) {
-      hcEmoji.textContent = room.emoji;
-      hcEyebrow.innerHTML = room.eyebrow;
-      hcTitle.textContent = room.title;
-      if (pv.badge) { hcBadge.textContent = pv.badge; hcBadge.hidden = false; }
-      else { hcBadge.hidden = true; }
-      hcBody.innerHTML = pv.html();
-      hcKey = key;
-    }
+    hcEmoji.textContent = room.emoji;
+    hcEyebrow.innerHTML = room.eyebrow;
+    hcTitle.textContent = room.title;
+    if (pv.badge) { hcBadge.textContent = pv.badge; hcBadge.hidden = false; }
+    else { hcBadge.hidden = true; }
+    hcBody.innerHTML = pv.html();
+    hcKey = key;
     hcAnchor = el;
     hoverCard.hidden = false;
     hcPlace();
