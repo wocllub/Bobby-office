@@ -1701,37 +1701,33 @@ textarea::placeholder,input::placeholder{color:#B7A691}
     var cands;
 
     if (isDock) {
-      cands = [
-        { side: 'top', x: cx - cw / 2, y: r.top - ch - 14, bias: 0 },
-        { side: 'bottom', x: cx - cw / 2, y: r.bottom + 14, bias: 600 }
-      ];
+      /* 독은 화면 맨 아래에 붙어 있어 위쪽에만 띄운다 */
+      cands = [{ side: 'top', x: cx - cw / 2, y: r.top - ch - 14, bias: 0 }];
     } else {
       cands = [
         { side: 'right', x: r.right + 16, y: cy - ch / 2, bias: 0 },
-        { side: 'left', x: r.left - cw - 16, y: cy - ch / 2, bias: 20 },
-        { side: 'top', x: cx - cw / 2, y: r.top - ch - 14, bias: 6000 },
-        { side: 'bottom', x: cx - cw / 2, y: r.bottom + 14, bias: 6500 }
+        { side: 'left', x: r.left - cw - 16, y: cy - ch / 2, bias: 40 },
+        { side: 'top', x: cx - cw / 2, y: r.top - ch - 14, bias: 2200 },
+        { side: 'bottom', x: cx - cw / 2, y: r.bottom + 14, bias: 2600 }
       ];
     }
 
     var best = null;
     cands.forEach(function (c) {
+      var wantX = c.x, wantY = c.y;
+      c.x = Math.max(pad, Math.min(c.x, Math.max(pad, vw - pad - cw)));
+      c.y = Math.max(pad, Math.min(c.y, Math.max(pad, vh - pad - ch)));
+      c.shift = Math.abs(c.x - wantX) + Math.abs(c.y - wantY);
       c.box = { left: c.x, top: c.y, right: c.x + cw, bottom: c.y + ch };
-      var out = 0;
-      if (c.x < pad) out += pad - c.x;
-      if (c.y < pad) out += pad - c.y;
-      if (c.x + cw > vw - pad) out += (c.x + cw) - (vw - pad);
-      if (c.y + ch > vh - pad) out += (c.y + ch) - (vh - pad);
       var pinArea = 0;
       others.forEach(function (p) { pinArea += hcOverlap(c.box, p.getBoundingClientRect()); });
       var mapArea = mapRect ? hcOverlap(c.box, mapRect) : 0;
-      c.score = out * 500 + pinArea * 30 + mapArea * 0.3 + c.bias;
+      /* 다른 핀을 가리는 것이 사무실 그림을 가리는 것보다 더 나쁘다 */
+      c.score = c.shift * 150 + pinArea * 4 + mapArea * 0.15 + c.bias;
       if (!best || c.score < best.score) best = c;
     });
 
     var x = best.x, y = best.y, side = best.side;
-    x = Math.max(pad, Math.min(x, Math.max(pad, vw - pad - cw)));
-    y = Math.max(pad, Math.min(y, Math.max(pad, vh - pad - ch)));
     /* 화살표는 최종 위치 기준으로 다시 계산해 핀/버튼 중심을 가리키게 */
     var arrow = (side === 'top' || side === 'bottom')
       ? (cx - x)
