@@ -465,6 +465,66 @@ textarea::placeholder,input::placeholder{color:#B7A691}
 
 .noscript{padding:16px;margin:16px auto;max-width:560px;text-align:center;font-size:13px;color:#7A6A57;background:#FFF8EC;border:1px solid #E8D8BE;border-radius:14px}
 
+/* ── hover preview (desktop mouse only) ─── */
+.hovercard{
+  position:fixed;left:0;top:0;z-index:45;width:330px;max-width:calc(100vw - 24px);
+  padding:14px 15px 11px;border-radius:18px;
+  background:linear-gradient(180deg,#FFFDF9 0%,#FCF7EE 100%);
+  border:1px solid #EADCC6;
+  box-shadow:0 30px 60px -24px rgba(96,66,40,.55), 0 8px 20px -12px rgba(96,66,40,.22), inset 0 1px 0 #fff;
+  opacity:0;transform:translateY(6px) scale(.985);pointer-events:none;
+  transition:opacity .16s ease,transform .2s cubic-bezier(.2,.85,.3,1);
+  will-change:opacity,transform;
+}
+.hovercard[hidden]{display:none !important}
+.hovercard.show{opacity:1;transform:none;pointer-events:auto}
+.hovercard::after{
+  content:"";position:absolute;width:11px;height:11px;background:#FDF8F0;transform:rotate(45deg);
+}
+.hovercard[data-side="right"]::after{left:-6px;top:var(--arrow,50%);margin-top:-5.5px}
+.hovercard[data-side="left"]::after{right:-6px;top:var(--arrow,50%);margin-top:-5.5px}
+.hovercard[data-side="top"]::after{bottom:-6px;left:var(--arrow,50%);margin-left:-5.5px}
+.hovercard[data-side="bottom"]::after{top:-6px;left:var(--arrow,50%);margin-left:-5.5px}
+.hc-top{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.hc-emoji{
+  width:38px;height:38px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;font-size:19px;
+  background:linear-gradient(150deg,#FFF8EC,#F1E2C9);border:1px solid #EADCC4;box-shadow:inset 0 1px 0 #fff;
+}
+.hc-head{min-width:0}
+.hc-eyebrow{font-size:9px;letter-spacing:.14em;color:#A98CC0;font-weight:700;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc-title{margin:1px 0 0;font-size:14.5px;letter-spacing:-.02em;line-height:1.2}
+.hc-badge{
+  margin-left:auto;flex:0 0 auto;font-size:9.5px;font-weight:700;color:var(--purple-deep);
+  background:var(--purple-soft);border:1px solid #DED0F8;padding:2px 8px;border-radius:999px;white-space:nowrap;
+}
+.hc-badge[hidden]{display:none}
+.hc-lead{margin:0 0 8px;font-size:12px;line-height:1.55;color:var(--ink-soft)}
+.hc-lead b{color:var(--ink);font-weight:700}
+.hc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.hc-list li{display:flex;gap:8px;font-size:11.5px;line-height:1.45;color:var(--ink)}
+.hc-list .k{flex:0 0 56px;color:#A08B73;font-weight:700;font-size:10px;letter-spacing:.01em;padding-top:1.5px;white-space:nowrap}
+.hc-list .v{flex:1 1 auto;min-width:0;word-break:break-word}
+.hc-list .v b{font-weight:700}
+.hc-list .v em{font-style:normal;color:var(--warm);font-weight:700;font-size:10.5px}
+.hc-list .dday{font-size:9.5px;padding:1px 5px;vertical-align:1px;margin-right:3px}
+.hc-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.hc-chip{font-size:10px;line-height:1.35;padding:3px 8px;border-radius:999px;background:#F7EDDC;border:1px solid #E8D8BE;color:#84663F;white-space:nowrap}
+.hc-chip.p{background:var(--purple-soft);border-color:#DED0F8;color:var(--purple-deep)}
+.hc-now{display:flex;align-items:center;gap:10px;margin:1px 0 8px}
+.hc-temp{font-size:26px;font-weight:800;letter-spacing:-.035em;line-height:1}
+.hc-temp span{font-size:11px;font-weight:700;color:var(--muted);margin-left:2px}
+.hc-nowmeta{display:flex;flex-wrap:wrap;gap:5px;flex:1;min-width:0}
+.hc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;padding-top:9px;border-top:1px dashed #E7DACA}
+.hc-foot .hc-hint{font-size:9.5px;color:#A5947F;letter-spacing:-.01em}
+.hc-go{
+  font-size:10.5px;font-weight:700;color:var(--purple-deep);background:var(--purple-soft);
+  border:1px solid #DED0F8;border-radius:999px;padding:4px 10px;cursor:pointer;white-space:nowrap;
+  transition:background .18s ease;
+}
+.hc-go:hover{background:#E6D9FF}
+.hc-go:focus-visible{outline:2px solid rgba(107,78,230,.6);outline-offset:1px}
+@media (hover:none),(pointer:coarse){ .hovercard{display:none !important} }
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
 }
@@ -545,6 +605,22 @@ textarea::placeholder,input::placeholder{color:#B7A691}
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="hovercard" id="hoverCard" role="tooltip" aria-hidden="true" hidden>
+  <div class="hc-top">
+    <span class="hc-emoji" id="hcEmoji" aria-hidden="true">📝</span>
+    <div class="hc-head">
+      <div class="hc-eyebrow" id="hcEyebrow">NOTES &amp; SCHEDULE</div>
+      <h3 class="hc-title" id="hcTitle">메모·일정</h3>
+    </div>
+    <span class="hc-badge" id="hcBadge">미리보기</span>
+  </div>
+  <div class="hc-body" id="hcBody"></div>
+  <div class="hc-foot">
+    <span class="hc-hint">클릭하면 전체 창이 열립니다</span>
+    <button class="hc-go" id="hcGo" type="button">전체 보기 →</button>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -1374,6 +1450,126 @@ textarea::placeholder,input::placeholder{color:#B7A691}
     ai:     { emoji: '🤖', title: 'AI 사용량', eyebrow: 'AI USAGE &amp; PLANS', sub: 'ChatGPT·Claude·Gemini·Lovable·Genspark 구독과 사용량', build: buildAiUsage, mount: mountAiUsage }
   };
 
+  /* ── 호버 미리보기 내용 ─────────────────────────────── */
+  function pvItem(k, v) {
+    return '<li><span class="k">' + k + '</span><span class="v">' + v + '</span></li>';
+  }
+  function pvDD(iso) {
+    var dd = dayInfo(iso);
+    return dd.text ? '<span class="dday ' + dd.cls + '">' + esc(dd.text) + '</span>' : '';
+  }
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function shortName(name) { return String(name).replace(/\s*\(.*\)\s*$/, ''); }
+
+  function previewMemo() {
+    var up = SCHEDULE.filter(function (s) { var d = diffDays(s.date); return d !== null && d >= 0; });
+    var rows = up.slice(0, 3).map(function (s) {
+      return pvItem(monthDay(s.date) + ' ' + weekday(s.date),
+        pvDD(s.date) + esc(s.title) + (s.time ? ' <em>' + esc(s.time) + '</em>' : ''));
+    }).join('');
+    var notes = store.get(K.notes, []);
+    var todays = SCHEDULE.filter(function (s) { return s.date === todayISO(); });
+    var lead = todays.length
+      ? '오늘 달력에는 <b>' + esc(todays.map(function (t) { return t.title; }).join(' · ')) + '</b>이(가) 잡혀 있습니다. 이번 주 마감과 결제일을 함께 정리해 두세요.'
+      : '오늘 달력에 잡힌 일정은 없습니다. 이번 주 마감과 결제일을 정리하기 좋은 날입니다.';
+    var todayTxt = '';
+    try { todayTxt = new Date().toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short' }); }
+    catch (e) { todayTxt = monthDay(todayISO()) + ' ' + weekday(todayISO()); }
+    return '<p class="hc-lead">' + lead + '</p>' +
+      '<ul class="hc-list">' + rows + '</ul>' +
+      '<div class="hc-chips"><span class="hc-chip p">메모 ' + notes.length + '개 저장됨</span><span class="hc-chip">' + esc(todayTxt) + '</span></div>';
+  }
+
+  function previewOffice() {
+    var todos = store.get(K.todos, []);
+    var done = todos.filter(function (t) { return t.done; }).length;
+    var todoTxt = todos.length ? done + ' / ' + todos.length + ' 완료' : '아직 없음';
+    return '<p class="hc-lead">새콤한아이가 상시로 맡아 챙기는 일과, 지금 기다리는 마감입니다.</p>' +
+      '<ul class="hc-list">' +
+        pvItem('정기 점검', '네이버웍스 메일·일정 <b>매일 3회</b> <em>11:00 · 14:00 · 17:30</em>') +
+        pvItem('대행', '결제일 등록 · 전화 전언 · 업무 메일 발송') +
+        pvItem('아침', '구글 캘린더·Gmail 브리핑 매일 오전') +
+        pvItem('진행 대기', pvDD('2026-12-03') + '국립부경대 소액수의견적 <b>12/3 18:00</b> 마감') +
+      '</ul>' +
+      '<div class="hc-chips"><span class="hc-chip p">빠른 할 일 ' + todoTxt + '</span><span class="hc-chip">함께한 지 ' + daysTogether() + '일</span></div>';
+  }
+
+  function previewStudio() {
+    return '<p class="hc-lead">티스토리 연재 5편, AI교육투데이 기고 2건, 36초 쇼츠 1편 — 쓰고 나눈 것들입니다.</p>' +
+      '<ul class="hc-list">' +
+        pvItem('티스토리', 'AI·테크 연재 <b>5편</b> · 최신 <b>#6 RAG</b>') +
+        pvItem('기사', '#40 젠슨 황 CEO 복귀 <b>공개</b> · #41 올리브영 해킹 <b>검토 중</b>') +
+        pvItem('쇼츠', '젠슨 황 · 스파이 밈 <b>36초</b> 실사형 제작 완료') +
+      '</ul>' +
+      '<div class="hc-chips"><span class="hc-chip">bullcow1004.tistory.com</span><span class="hc-chip">aiedutoday.kr</span></div>';
+  }
+
+  function previewLab() {
+    return '<p class="hc-lead">AI지도사 4기 수강 중 — 배운 것은 그날 바로 만들어 봅니다.</p>' +
+      '<ul class="hc-list">' +
+        pvItem('12/12', pvDD('2026-12-12') + 'Vibe Coders Jam · Base44 <em>14:00</em>') +
+        pvItem('12/14', pvDD('2026-12-14') + 'AutoRAG Agent 컨퍼런스 <em>12:30</em>') +
+        pvItem('12/19', pvDD('2026-12-19') + 'AI지도사 4기 보강 <em>10:00</em>') +
+      '</ul>' +
+      '<div class="hc-chips"><span class="hc-chip">GitHub 프로젝트 3개</span><span class="hc-chip p">RAG · 에이전트 · 바이브코딩</span></div>';
+  }
+
+  function previewLife() {
+    return '<p class="hc-lead">' + pvDD('2026-12-14') + '<b>SH 보증금지원형 장기안심주택</b> 접수는 12/14~16, 사흘뿐입니다.</p>' +
+      '<ul class="hc-list">' +
+        pvItem('12/1', 'ChatGPT Plus <b>$20</b>') +
+        pvItem('12/5', '카드 · 대출 결제일 (카카오뱅크·신한·IBK)') +
+        pvItem('12/7', 'Claude Pro <b>30,000원</b>') +
+        pvItem('12/8', 'LG유플러스 통신요금 · 생일') +
+        pvItem('12/9', '우리카드 오픈뱅킹 확인 마감') +
+      '</ul>';
+  }
+
+  function previewWeather() {
+    var w = WEATHER, t = w.tomorrow;
+    var rain = w.days.slice(1, 3).map(function (d) {
+      return '<span class="hc-chip' + (d.pop >= 50 ? ' p' : '') + '">' + slashMD(d.date) + ' ' + d.emoji + ' ' + esc(d.cond) + ' ' + d.pop + '%</span>';
+    }).join('');
+    return '<div class="hc-now"><div class="hc-temp">' + w.now.temp + '<span>°C</span></div>' +
+        '<div class="hc-nowmeta"><span class="hc-chip">체감 ' + w.now.feels + '°C</span><span class="hc-chip">' + esc(w.now.cond) + '</span>' +
+        '<span class="hc-chip">최저 ' + t.low + '° / 최고 ' + t.high + '°</span></div></div>' +
+      '<ul class="hc-list">' +
+        pvItem('PM10', w.air.pm10 + ' µg/m³ · <b>' + esc(w.air.pm10Grade) + '</b>') +
+        pvItem('PM2.5', w.air.pm25 + ' µg/m³ · <b>' + esc(w.air.pm25Grade) + '</b>') +
+      '</ul>' +
+      '<div class="hc-chips">' + rain + '</div>';
+  }
+
+  function previewAi() {
+    var recs = store.get(K.aiUsage, {}) || {};
+    var chips = AI_SERVICES.map(function (s) {
+      return '<span class="hc-chip">' + s.emoji + ' ' + esc(shortName(s.name)) + '</span>';
+    }).join('');
+    var memos = AI_SERVICES.map(function (s) {
+      var rec = recs[s.key];
+      if (!rec || !rec.note) return '';
+      var note = String(rec.note);
+      if (note.length > 46) note = note.slice(0, 46) + '…';
+      return pvItem(esc(shortName(s.name)), esc(note));
+    }).join('');
+    return '<p class="hc-lead">구독 <b>5종</b>이 켜져 있습니다. 결제일은 ChatGPT 1일 · Claude 7일 · Lovable 30일.</p>' +
+      '<div class="hc-chips" style="margin-top:0">' + chips + '</div>' +
+      '<ul class="hc-list" style="margin-top:9px">' + (memos || pvItem('메모', '아직 저장된 사용량 메모가 없습니다')) + '</ul>';
+  }
+
+  var PREVIEWS = {
+    memo:    { badge: '오늘 브리핑', html: previewMemo },
+    office:  { badge: '상시 위임', html: previewOffice },
+    studio:  { badge: '콘텐츠 현황', html: previewStudio },
+    lab:     { badge: '배우고 만들기', html: previewLab },
+    life:    { badge: '청약 · 결제', html: previewLife },
+    weather: { badge: '서울 기준', html: previewWeather },
+    ai:      { badge: '5종 구독', html: previewAi }
+  };
+
   /* ── 시트 열기/닫기 ─────────────────────────────────── */
   var sheet = document.getElementById('sheet');
   var scrim = document.getElementById('scrim');
@@ -1402,6 +1598,7 @@ textarea::placeholder,input::placeholder{color:#B7A691}
   function openRoom(key) {
     var room = ROOMS[key];
     if (!room) return;
+    hcHide(true);
     currentRoom = key;
     lastFocus = document.activeElement;
     emojiEl.textContent = room.emoji;
@@ -1467,6 +1664,136 @@ textarea::placeholder,input::placeholder{color:#B7A691}
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
+
+  /* ── 호버 미리보기 (데스크톱 마우스 전용) ──────────── */
+  var hoverCard = document.getElementById('hoverCard');
+  var hcEmoji = document.getElementById('hcEmoji');
+  var hcEyebrow = document.getElementById('hcEyebrow');
+  var hcTitle = document.getElementById('hcTitle');
+  var hcBadge = document.getElementById('hcBadge');
+  var hcBody = document.getElementById('hcBody');
+  var hcGo = document.getElementById('hcGo');
+  var HOVER_OK = false;
+  try {
+    HOVER_OK = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+  } catch (err) { HOVER_OK = false; }
+  var hcKey = null, hcAnchor = null, hcHideTimer = null, hcKeyboard = false;
+
+  function hcPlace() {
+    if (!hoverCard || !hcAnchor) return;
+    var pad = 12;
+    var vw = window.innerWidth || document.documentElement.clientWidth;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var r = hcAnchor.getBoundingClientRect();
+    var cw = hoverCard.offsetWidth, ch = hoverCard.offsetHeight;
+    var dock = hcAnchor.closest ? hcAnchor.closest('.dock') : null;
+    var x, y, side, arrow;
+
+    if (dock) {
+      x = r.left + r.width / 2 - cw / 2;
+      y = r.top - ch - 14;
+      side = 'top';
+      if (y < pad) { y = r.bottom + 14; side = 'bottom'; }
+      arrow = r.left + r.width / 2 - x;
+    } else {
+      x = r.right + 16;
+      y = r.top + r.height / 2 - ch / 2;
+      side = 'right';
+      if (x + cw > vw - pad) { x = r.left - cw - 16; side = 'left'; }
+      if (x < pad) {
+        x = r.left + r.width / 2 - cw / 2;
+        y = r.top - ch - 14;
+        side = 'top';
+        if (y < pad) { y = r.bottom + 14; side = 'bottom'; }
+      }
+      y = Math.max(pad, Math.min(y, vh - pad - ch));
+      arrow = side === 'top' || side === 'bottom'
+        ? r.left + r.width / 2 - x
+        : r.top + r.height / 2 - y;
+    }
+
+    x = Math.max(pad, Math.min(x, Math.max(pad, vw - pad - cw)));
+    y = Math.max(pad, Math.min(y, Math.max(pad, vh - pad - ch)));
+    arrow = Math.max(16, Math.min((side === 'top' || side === 'bottom' ? cw : ch) - 16, arrow));
+
+    hoverCard.style.left = Math.round(x) + 'px';
+    hoverCard.style.top = Math.round(y) + 'px';
+    hoverCard.setAttribute('data-side', side);
+    hoverCard.style.setProperty('--arrow', Math.round(arrow) + 'px');
+  }
+
+  function hcApplyHide() {
+    hcHideTimer = null;
+    if (!hoverCard) return;
+    hoverCard.classList.remove('show');
+    hoverCard.setAttribute('aria-hidden', 'true');
+    hcKey = null;
+    hcAnchor = null;
+    window.setTimeout(function () {
+      if (hoverCard && !hoverCard.classList.contains('show')) hoverCard.hidden = true;
+    }, 220);
+  }
+
+  function hcHide(now) {
+    if (hcHideTimer) { window.clearTimeout(hcHideTimer); hcHideTimer = null; }
+    if (!hoverCard) return;
+    if (now) { hcApplyHide(); return; }
+    hcHideTimer = window.setTimeout(hcApplyHide, 150);
+  }
+
+  function hcShow(el) {
+    if (!HOVER_OK || !hoverCard || !el) return;
+    if (isOpen) { hcHide(true); return; }
+    var key = el.getAttribute ? el.getAttribute('data-room') : null;
+    var pv = key && PREVIEWS[key];
+    var room = key && ROOMS[key];
+    if (!pv || !room) return;
+    if (hcHideTimer) { window.clearTimeout(hcHideTimer); hcHideTimer = null; }
+    if (hcKey !== key) {
+      hcEmoji.textContent = room.emoji;
+      hcEyebrow.innerHTML = room.eyebrow;
+      hcTitle.textContent = room.title;
+      if (pv.badge) { hcBadge.textContent = pv.badge; hcBadge.hidden = false; }
+      else { hcBadge.hidden = true; }
+      hcBody.innerHTML = pv.html();
+      hcKey = key;
+    }
+    hcAnchor = el;
+    hoverCard.hidden = false;
+    hcPlace();
+    window.requestAnimationFrame(function () {
+      if (!hoverCard) return;
+      hoverCard.classList.add('show');
+      hoverCard.setAttribute('aria-hidden', 'false');
+      hcPlace();
+    });
+  }
+
+  if (HOVER_OK && hoverCard) {
+    $$('.pin[data-room], .dock button[data-room]').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { hcShow(el); });
+      el.addEventListener('mouseleave', function () { hcHide(false); });
+      el.addEventListener('focus', function () { if (hcKeyboard) hcShow(el); });
+      el.addEventListener('blur', function () { hcHide(false); });
+    });
+
+    hoverCard.addEventListener('mouseenter', function () {
+      if (hcHideTimer) { window.clearTimeout(hcHideTimer); hcHideTimer = null; }
+    });
+    hoverCard.addEventListener('mouseleave', function () { hcHide(false); });
+
+    hcGo.addEventListener('click', function () {
+      var key = hcKey;
+      hcHide(true);
+      if (key) openRoom(key);
+    });
+
+    document.addEventListener('pointerdown', function () { hcKeyboard = false; }, true);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Tab') hcKeyboard = true; }, true);
+
+    window.addEventListener('scroll', function () { if (hcKey) hcHide(true); }, true);
+    window.addEventListener('resize', function () { if (hcKey) hcHide(true); });
+  }
 
   /* ── 스와이프로 닫기 (모바일) ──────────────────────── */
   var startY = null;
