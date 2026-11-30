@@ -1719,11 +1719,16 @@ textarea::placeholder,input::placeholder{color:#B7A691}
       c.y = Math.max(pad, Math.min(c.y, Math.max(pad, vh - pad - ch)));
       c.shift = Math.abs(c.x - wantX) + Math.abs(c.y - wantY);
       c.box = { left: c.x, top: c.y, right: c.x + cw, bottom: c.y + ch };
-      var pinArea = 0;
-      others.forEach(function (p) { pinArea += hcOverlap(c.box, p.getBoundingClientRect()); });
+      var pinArea = 0, pinHits = 0;
+      others.forEach(function (p) {
+        var pr = p.getBoundingClientRect();
+        pinArea += hcOverlap(c.box, pr);
+        var px = pr.left + pr.width / 2, py = pr.top + pr.height / 2;
+        if (px > c.box.left && px < c.box.right && py > c.box.top && py < c.box.bottom) pinHits += 1;
+      });
       var mapArea = mapRect ? hcOverlap(c.box, mapRect) : 0;
-      /* 다른 핀을 가리는 것이 사무실 그림을 가리는 것보다 더 나쁘다 */
-      c.score = c.shift * 150 + pinArea * 4 + mapArea * 0.15 + c.bias;
+      /* 다른 핀을 가리는 것이 사무실 그림을 가리는 것보다 나쁘다. 핀 중심을 덮으면 그 핀은 아예 조작할 수 없다 */
+      c.score = c.shift * 150 + pinArea * 4 + pinHits * 120000 + mapArea * 0.15 + c.bias;
       if (!best || c.score < best.score) best = c;
     });
 
