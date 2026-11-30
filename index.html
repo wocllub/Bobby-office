@@ -639,8 +639,8 @@ textarea::placeholder,input::placeholder{color:#B7A691}
   var SCHEDULE = [
     {
       date: '2026-12-01', time: '결제일',
-      title: 'ChatGPT Plus 정기결제', price: '$20',
-      desc: '매달 1일 결제되는 구독입니다. 이번 달 카드 승인 내역과 금액을 확인해 두면 좋습니다.'
+      title: '[구독] ChatGPT Plus 정기결제', price: '$20',
+      desc: '오늘 달력에 잡힌 종일 일정은 이것 하나입니다. 이번 달 카드 승인 내역과 금액을 확인해 두면 좋습니다.'
     },
     {
       date: '2026-12-03', time: '18:00 마감',
@@ -649,8 +649,18 @@ textarea::placeholder,input::placeholder{color:#B7A691}
     },
     {
       date: '2026-12-05', time: '월간',
-      title: '월간 정기결제일',
+      title: '카드 · 대출 결제일',
       desc: '카카오뱅크 · 신한카드 · IBK기업은행 결제가 몰리는 날입니다. 잔액과 한도를 미리 확인합니다.'
+    },
+    {
+      date: '2026-12-07', time: '월간',
+      title: 'Claude Pro 결제일',
+      desc: '매달 7일 결제되는 AI 구독입니다. 이번 달 사용량과 함께 승인 내역을 확인합니다.'
+    },
+    {
+      date: '2026-12-08', time: '생일 · 결제일',
+      title: '봉우님 생일 & LG유플러스 결제일',
+      desc: '생일입니다. 같은 날 LG유플러스 통신요금 결제일도 겹칩니다.'
     },
     {
       date: '2026-12-12', time: '14:00 – 17:00',
@@ -696,31 +706,34 @@ textarea::placeholder,input::placeholder{color:#B7A691}
   ];
 
   var FINANCE = [
-    { date: '2026-11-30', title: 'Lovable Pro 결제', amount: '$25', desc: '오늘 결제 예정일입니다.' },
-    { date: '2026-12-01', title: 'ChatGPT Plus 결제', amount: '$20', desc: '내일 결제 예정일입니다.' },
+    { date: '2026-11-30', title: 'Lovable Pro 결제', amount: '$25', desc: '어젯밤 정기결제가 완료됐습니다.' },
+    { date: '2026-12-01', title: 'ChatGPT Plus 결제', amount: '$20', desc: '오늘 결제 예정일입니다.' },
+    { date: '2026-12-05', title: '카드 · 대출 결제일', amount: '', desc: '카카오뱅크 · 신한카드 · IBK기업은행 결제가 몰리는 날입니다.' },
     { date: '2026-12-07', title: 'Claude Pro 결제', amount: '', desc: '월 구독 결제일.' },
+    { date: '2026-12-08', title: 'LG유플러스 결제', amount: '', desc: '통신요금 결제일입니다.' },
     { date: '2026-12-09', title: '우리카드 오픈뱅킹 확인 마감', amount: '', desc: '오픈뱅킹 연결 상태를 확인해야 하는 마지막 날입니다.' },
     { date: '2026-12-30', title: '업비트 BLUR 출금 마감', amount: '', desc: '출금 가능 기한이 지나면 처리되지 않습니다.' }
   ];
 
   /* ── 날씨 시드 ─────────────────────────────────────── */
   var WEATHER = {
-    updated: '2026-11-30 23:54',
-    lead: '지금 서울은 12°C, 체감은 9°C입니다. 구름이 조금 낀 밤이고, 화요일(12/1)은 맑고 일교차가 큰 하루입니다.',
-    now: { temp: 12, feels: 9, cond: '구름 조금', humidity: 89, wind: '남서풍 13km/h' },
-    tomorrow: { date: '2026-12-01', low: 3, high: 12, cond: '구름 조금', pop: 0, sunrise: '07:27', sunset: '17:14' },
-    air: { station: '용산구', at: '23:00', pm10: 56, pm10Grade: '보통', pm25: 27, pm25Grade: '보통' },
+    updated: '2026-12-01 05:15',
+    lead: '지금 서울은 9°C, 체감은 7°C입니다. 구름이 조금 낀 새벽이고, 화요일(12/1)은 낮에 13°C까지 오르는 포근한 하루입니다. 다만 초미세먼지가 나쁨이라 나가실 때 마스크를 챙기세요.',
+    now: { temp: 9, feels: 7, cond: '구름 조금', humidity: 90, wind: '서풍 6km/h' },
+    tomorrow: { date: '2026-12-01', low: 3, high: 13, cond: '구름 조금', pop: 0, sunrise: '07:27', sunset: '17:14' },
+    air: { station: '용산구', at: '05:00', pm10: 79, pm10Grade: '보통', pm25: 51, pm25Grade: '나쁨' },
     tips: [
-      '화요일(12/1)은 맑고 일교차가 커서 아침·저녁에 가벼운 겉옷을 하나 챙기는 게 좋습니다.',
-      '수요일 밤부터 목요일(12/3)에 비가 오고, 주말(12/5~6)에도 비 소식이 있습니다. 그날은 우산을 챙기세요.'
+      '화요일(12/1)은 아침 3°C에서 낮 13°C까지 올라 일교차가 큽니다. 얇은 겉옷을 하나 챙기세요.',
+      '초미세먼지(PM2.5)가 나쁨입니다. 오래 걷는 일정이 있다면 마스크를 꼭 챙기세요.',
+      '수요일 밤부터 목요일(12/3)에 비가 오고, 토요일(12/5)은 강한 비, 일요일(12/6)까지 비 소식이 이어집니다.'
     ],
     days: [
-      { date: '2026-12-01', cond: '구름 조금', emoji: '⛅', low: 3, high: 12, pop: 0 },
-      { date: '2026-12-02', cond: '흐림 후 밤 비', emoji: '☁️', low: 1, high: 12, pop: 37 },
-      { date: '2026-12-03', cond: '비', emoji: '🌧', low: 4, high: 12, pop: 79 },
-      { date: '2026-12-04', cond: '대체로 맑음', emoji: '🌤', low: 1, high: 11, pop: 0 },
-      { date: '2026-12-05', cond: '비', emoji: '🌧', low: 4, high: 13, pop: 79 },
-      { date: '2026-12-06', cond: '비', emoji: '🌧', low: 11, high: 13, pop: 87 }
+      { date: '2026-12-01', cond: '구름 조금', emoji: '⛅', low: 3, high: 13, pop: 0 },
+      { date: '2026-12-02', cond: '이슬비(밤 비)', emoji: '🌦', low: 2, high: 12, pop: 50 },
+      { date: '2026-12-03', cond: '비', emoji: '🌧', low: 4, high: 11, pop: 79 },
+      { date: '2026-12-04', cond: '구름 조금', emoji: '⛅', low: 1, high: 11, pop: 0 },
+      { date: '2026-12-05', cond: '강한 비', emoji: '🌧', low: 3, high: 12, pop: 80 },
+      { date: '2026-12-06', cond: '비', emoji: '🌧', low: 10, high: 13, pop: 90 }
     ]
   };
 
@@ -790,15 +803,21 @@ textarea::placeholder,input::placeholder{color:#B7A691}
       '<section class="block" style="margin-top:12px">' +
         '<div class="brief">' +
           '<div class="b-top">' +
-            '<div class="b-title">새콤한아이의 브리핑<span class="b-bit">아침 스캔</span></div>' +
-            '<span class="b-stamp">2026. 11. 30. (월)</span>' +
+            '<div class="b-title">새콤한아이의 브리핑<span class="b-bit">2026년 12월 1일 (화)</span></div>' +
+            '<span class="b-stamp">2026-12-01 05:15 기준</span>' +
           '</div>' +
-          '<p class="b-lead">오늘은 따로 잡힌 일정이 없습니다. 조용한 월요일이니 밀린 서류와 글을 정리하기 좋은 날입니다.</p>' +
-          '<h4>오늘 · 내일</h4>' +
+          '<p class="b-lead">오늘은 일정이 거의 비어 있는 화요일입니다. 달력에 잡힌 건 ChatGPT Plus 결제일 하나뿐이라, 이번 주 마감과 결제일을 미리 정리해 두기 좋은 아침입니다.</p>' +
+          '<h4>오늘 · 이번 주</h4>' +
           '<ul>' +
-            '<li><span class="b-time">오늘</span>구글 캘린더에 잡힌 종일 일정은 <b>Lovable Pro 결제일($25)</b> 하나입니다.</li>' +
-            '<li><span class="b-time">내일</span>12월 1일은 <b>ChatGPT Plus 정기결제($20)</b>일입니다.</li>' +
-            '<li><span class="b-time">이번 주</span>12월 3일 18:00 <b>국립부경대 소액수의견적</b> 서류 마감이 가장 급합니다.</li>' +
+            '<li><span class="b-time">오늘</span>종일 일정은 <b>[구독] ChatGPT Plus 결제일($20)</b> 하나입니다. 그 밖에 잡힌 일정은 없습니다.</li>' +
+            '<li><span class="b-time">이번 주</span>12월 3일(목) 18:00 <b>국립부경대 소액수의견적 서류 제출</b> 마감이 가장 급합니다.</li>' +
+            '<li><span class="b-time">주말</span>12월 5일(토)은 <b>카드·대출 결제일</b>, 12월 7일(월)은 <b>Claude Pro 결제일</b>입니다.</li>' +
+            '<li><span class="b-time">다음 주</span>12월 8일(화)은 <b>봉우님 생일</b>이자 <b>LG유플러스 결제일</b>입니다.</li>' +
+          '</ul>' +
+          '<h4>밤사이 들어온 소식</h4>' +
+          '<ul>' +
+            '<li><span class="b-time">청약</span><b>SH 2026년 제2차 보증금지원형 장기안심주택</b> 공고가 도착했습니다. 접수는 12월 14일 ~ 16일 사흘뿐입니다.</li>' +
+            '<li><span class="b-time">결제</span>어젯밤 <b>Lovable Pro 정기결제($25)</b>가 완료됐습니다.</li>' +
           '</ul>' +
           '<p class="b-note">매일 아침 구글 캘린더와 메일을 훑어 이 카드를 새로 씁니다.</p>' +
         '</div>' +
