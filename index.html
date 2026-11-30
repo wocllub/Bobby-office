@@ -1473,7 +1473,7 @@ textarea::placeholder,input::placeholder{color:#B7A691}
     var notes = store.get(K.notes, []);
     var todays = SCHEDULE.filter(function (s) { return s.date === todayISO(); });
     var lead = todays.length
-      ? '오늘 달력에는 <b>' + esc(todays.map(function (t) { return t.title; }).join(' · ')) + '</b>이(가) 잡혀 있습니다. 이번 주 마감과 결제일을 함께 정리해 두세요.'
+      ? '오늘 일정은 <b>' + esc(todays.map(function (t) { return t.title; }).join(' · ')) + '</b>. 이번 주 마감과 결제일도 함께 정리해 두세요.'
       : '오늘 달력에 잡힌 일정은 없습니다. 이번 주 마감과 결제일을 정리하기 좋은 날입니다.';
     var todayTxt = '';
     try { todayTxt = new Date().toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short' }); }
@@ -1703,14 +1703,14 @@ textarea::placeholder,input::placeholder{color:#B7A691}
     if (isDock) {
       cands = [
         { side: 'top', x: cx - cw / 2, y: r.top - ch - 14, bias: 0 },
-        { side: 'bottom', x: cx - cw / 2, y: r.bottom + 14, bias: 60 }
+        { side: 'bottom', x: cx - cw / 2, y: r.bottom + 14, bias: 600 }
       ];
     } else {
       cands = [
         { side: 'right', x: r.right + 16, y: cy - ch / 2, bias: 0 },
-        { side: 'left', x: r.left - cw - 16, y: cy - ch / 2, bias: 10 },
-        { side: 'top', x: cx - cw / 2, y: r.top - ch - 14, bias: 40 },
-        { side: 'bottom', x: cx - cw / 2, y: r.bottom + 14, bias: 50 }
+        { side: 'left', x: r.left - cw - 16, y: cy - ch / 2, bias: 20 },
+        { side: 'top', x: cx - cw / 2, y: r.top - ch - 14, bias: 6000 },
+        { side: 'bottom', x: cx - cw / 2, y: r.bottom + 14, bias: 6500 }
       ];
     }
 
@@ -1725,7 +1725,7 @@ textarea::placeholder,input::placeholder{color:#B7A691}
       var pinArea = 0;
       others.forEach(function (p) { pinArea += hcOverlap(c.box, p.getBoundingClientRect()); });
       var mapArea = mapRect ? hcOverlap(c.box, mapRect) : 0;
-      c.score = out * 500 + pinArea * 6 + mapArea * 0.55 + c.bias;
+      c.score = out * 500 + pinArea * 30 + mapArea * 0.3 + c.bias;
       if (!best || c.score < best.score) best = c;
     });
 
