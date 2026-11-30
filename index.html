@@ -143,6 +143,12 @@ main{display:flex;flex-direction:column;margin:auto 0;min-height:0}
   .pin .dot{width:31px;height:31px;font-size:14px}
   .pin .taglabel{font-size:9.5px;padding:1px 5px}
 }
+/* 높이가 짧아 지도가 줄어드는 경우(모바일 가로·작은 창) — 라벨끼리 붙지 않게 한 단계 더 */
+@media (max-width:560px) and (max-height:540px){
+  .pin{gap:3px}
+  .pin .dot{width:28px;height:28px;font-size:13px}
+  .pin .taglabel{font-size:9px;padding:1px 4px}
+}
 
 /* ── dock ───────────────────────────────── */
 .dock{
