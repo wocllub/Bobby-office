@@ -7,9 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="봉우님 오피스">
-<meta name="description" content="이봉우 님의 개인 오피스 — AI 비서 새콤한아이가 지키는 다섯 개의 방. 일정, 비서실, 콘텐츠 스튜디오, AI 리서치, 생활·자산.">
+<meta name="description" content="이봉우 님의 개인 오피스 — AI 비서 새콤한아이가 지키는 일곱 개의 방. 일정, 비서실, 콘텐츠 스튜디오, AI 리서치, 생활·자산, 날씨, AI 사용량.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236B4EE6'/><text x='50' y='74' font-size='62' text-anchor='middle' fill='white' font-family='sans-serif'>ㅅ</text></svg>">
-<title>이봉우 님의 오피스 · 새콤한아이가 지키는 다섯 개의 방</title>
+<title>이봉우 님의 오피스 · 새콤한아이가 지키는 일곱 개의 방</title>
 <style>
 :root{
   --cream:#FBF7F1;
@@ -157,7 +157,12 @@ main{display:flex;flex-direction:column;margin:auto 0;min-height:0}
   box-shadow:inset 0 0 0 1px rgba(107,78,230,.3), 0 6px 14px -10px rgba(80,55,180,.85);
 }
 .dock button:focus-visible{outline:2px solid rgba(107,78,230,.6);outline-offset:1px}
-@media (max-width:380px){ .dock button{font-size:10px;padding:8px 2px} .dock button .di{font-size:16px} }
+@media (max-width:520px){
+  .dock{flex-wrap:wrap;gap:4px}
+  .dock button{flex:1 1 calc(25% - 4px);padding:7px 2px;font-size:10.5px}
+  .dock button .di{font-size:16px}
+}
+@media (max-width:380px){ .dock button{font-size:10px;padding:7px 1px} .dock button .di{font-size:15px} }
 
 .footnote{
   width:min(100%,720px);margin:12px auto 0;text-align:center;
@@ -388,6 +393,50 @@ textarea::placeholder,input::placeholder{color:#B7A691}
 }
 .quote small{display:block;margin-top:7px;font-size:11px;color:var(--muted)}
 
+/* ── weather ────────────────────────────── */
+.wx-now{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:11px}
+.wx-temp{font-size:42px;font-weight:800;letter-spacing:-.04em;line-height:.95;color:var(--ink)}
+.wx-temp span{font-size:15px;font-weight:700;color:var(--muted);margin-left:3px;letter-spacing:0}
+.wx-meta{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:150px}
+.wx-chip{font-size:11.5px;padding:5px 10px;border-radius:999px;background:#FFFDF8;border:1px solid var(--line);color:var(--ink-soft);white-space:nowrap}
+.wx-week{display:flex;flex-direction:column;background:#FFFCF6;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.wx-day{display:flex;align-items:center;gap:9px;padding:10px 13px;border-top:1px solid #F2E8D8;font-size:12.5px}
+.wx-day:first-child{border-top:0}
+.wx-day .wd{flex:0 0 66px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.wx-day .wd span{margin-left:4px;font-size:11px;color:var(--muted);font-weight:600}
+.wx-day .wc{flex:1 1 auto;min-width:0;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wx-day .wt{flex:0 0 auto;font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:-.01em}
+.wx-day .wt em{font-style:normal;font-weight:600;color:var(--muted)}
+.wx-day .wp{flex:0 0 42px;text-align:right;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wx-day .wp.wet{color:#2F6FB0;font-weight:700}
+@media (max-width:420px){
+  .wx-now{gap:10px;margin-top:9px}
+  .wx-temp{font-size:36px}
+  .wx-day{gap:6px;padding:9px 11px;font-size:11.5px}
+  .wx-day .wd{flex:0 0 54px}
+  .wx-day .wp{flex:0 0 34px}
+}
+
+/* ── ai usage ───────────────────────────── */
+.notice{display:flex;gap:10px;margin-top:14px;padding:12px 13px;border-radius:14px;background:#FFF8EC;border:1px dashed #E3CFAF;font-size:12px;line-height:1.62;color:#7A6A57}
+.notice .ni{font-size:15px;line-height:1.25;flex:0 0 auto}
+.notice b{color:#6B543D}
+.svc{background:#FFFCF6;border:1px solid var(--line);border-radius:16px;padding:12px 13px 11px;margin-top:8px}
+.svc:first-of-type{margin-top:0}
+.svc-top{display:flex;align-items:flex-start;gap:10px}
+.svc .si{width:36px;height:36px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center;background:#F6EBD9;border:1px solid #EADCC4;font-size:17px}
+.svc .sin{min-width:0}
+.svc h4{margin:0;font-size:13.5px;letter-spacing:-.01em}
+.svc .plan{margin:3px 0 0;font-size:11px;color:var(--muted);line-height:1.4}
+.svc .price{margin-left:auto;flex:0 0 auto;font-size:12px;font-weight:700;color:var(--purple-deep);white-space:nowrap;padding-left:6px}
+.svc .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.svc .acts .btn{padding:6px 10px;font-size:11.5px;border-radius:9px}
+.svc .save-row{display:flex;gap:6px;align-items:center;margin-top:9px}
+.svc .save-row input{flex:1 1 auto;min-width:0;height:auto;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#FFFDF9;font-size:12.5px}
+.svc .save-row input:focus{outline:2px solid rgba(107,78,230,.45);outline-offset:1px}
+.svc .save-row .btn{flex:0 0 auto}
+.svc .memo-meta{margin:6px 2px 0;font-size:10.5px;color:var(--muted);line-height:1.45}
+
 .sheetnote{margin:14px 2px 0;font-size:11px;line-height:1.6;color:#A5947F}
 
 .toast{
@@ -416,7 +465,7 @@ textarea::placeholder,input::placeholder{color:#B7A691}
         <div class="seal" aria-hidden="true">ㅅ</div>
         <div>
           <h1>이봉우 님의 오피스</h1>
-          <p class="who">새콤한아이가 지키는 다섯 개의 방</p>
+          <p class="who">새콤한아이가 지키는 일곱 개의 방</p>
         </div>
       </div>
       <div class="clock" id="clock">—</div>
@@ -441,6 +490,12 @@ textarea::placeholder,input::placeholder{color:#B7A691}
         <button class="pin" type="button" data-room="life" aria-label="생활·자산·청약 방 열기" style="--x:67%;--y:81%;--d:2.4s">
           <span class="dot" aria-hidden="true">🏠</span><span class="taglabel">생활·자산</span>
         </button>
+        <button class="pin" type="button" data-room="weather" aria-label="날씨 방 열기" style="--x:13%;--y:21%;--d:3s">
+          <span class="dot" aria-hidden="true">🌤️</span><span class="taglabel">날씨</span>
+        </button>
+        <button class="pin" type="button" data-room="ai" aria-label="AI 사용량 방 열기" style="--x:14%;--y:66%;--d:3.6s">
+          <span class="dot" aria-hidden="true">🤖</span><span class="taglabel">AI 사용량</span>
+        </button>
       </div>
     </div>
 
@@ -450,6 +505,8 @@ textarea::placeholder,input::placeholder{color:#B7A691}
       <button type="button" data-room="studio"><span class="di" aria-hidden="true">✍️</span><span class="lbl">콘텐츠</span></button>
       <button type="button" data-room="lab"><span class="di" aria-hidden="true">🎓</span><span class="lbl">AI 리서치</span></button>
       <button type="button" data-room="life"><span class="di" aria-hidden="true">🏠</span><span class="lbl">생활·자산</span></button>
+      <button type="button" data-room="weather"><span class="di" aria-hidden="true">🌤️</span><span class="lbl">날씨</span></button>
+      <button type="button" data-room="ai"><span class="di" aria-hidden="true">🤖</span><span class="lbl">AI 사용량</span></button>
     </nav>
 
     <p class="footnote">파일 하나로 어디서든 열리는 오피스 · 메모와 할 일은 이 브라우저(기기)에만 저장됩니다</p>
@@ -508,7 +565,7 @@ textarea::placeholder,input::placeholder{color:#B7A691}
       } catch (e) { MEM[key] = raw; }
     }
   };
-  var K = { notes: 'bo.office.notes.v1', todos: 'bo.office.todos.v1' };
+  var K = { notes: 'bo.office.notes.v1', todos: 'bo.office.todos.v1', aiUsage: 'bo.office.ai_usage.v1' };
 
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
   function timeLabel(at) {
@@ -639,6 +696,62 @@ textarea::placeholder,input::placeholder{color:#B7A691}
     { date: '2026-12-07', title: 'Claude Pro 결제', amount: '', desc: '월 구독 결제일.' },
     { date: '2026-12-09', title: '우리카드 오픈뱅킹 확인 마감', amount: '', desc: '오픈뱅킹 연결 상태를 확인해야 하는 마지막 날입니다.' },
     { date: '2026-12-30', title: '업비트 BLUR 출금 마감', amount: '', desc: '출금 가능 기한이 지나면 처리되지 않습니다.' }
+  ];
+
+  /* ── 날씨 시드 ─────────────────────────────────────── */
+  var WEATHER = {
+    updated: '2026-11-30 23:54',
+    lead: '지금 서울은 12°C, 체감은 9°C입니다. 구름이 조금 낀 밤이고, 내일은 맑고 일교차가 큰 하루입니다.',
+    now: { temp: 12, feels: 9, cond: '구름 조금', humidity: 89, wind: '남서풍 13km/h' },
+    tomorrow: { date: '2026-12-01', low: 3, high: 12, cond: '구름 조금', pop: 0, sunrise: '07:27', sunset: '17:14' },
+    air: { station: '용산구', at: '23:00', pm10: 56, pm10Grade: '보통', pm25: 27, pm25Grade: '보통' },
+    tips: [
+      '내일은 맑고 일교차가 커서 아침·저녁에 가벼운 겉옷을 하나 챙기는 게 좋습니다.',
+      '수요일 밤부터 목요일(12/3)에 비가 오고, 주말(12/5~6)에도 비 소식이 있습니다. 그날은 우산을 챙기세요.'
+    ],
+    days: [
+      { date: '2026-12-01', cond: '구름 조금', emoji: '⛅', low: 3, high: 12, pop: 0 },
+      { date: '2026-12-02', cond: '흐림 후 밤 비', emoji: '☁️', low: 1, high: 12, pop: 37 },
+      { date: '2026-12-03', cond: '비', emoji: '🌧', low: 4, high: 12, pop: 79 },
+      { date: '2026-12-04', cond: '대체로 맑음', emoji: '🌤', low: 1, high: 11, pop: 0 },
+      { date: '2026-12-05', cond: '비', emoji: '🌧', low: 4, high: 13, pop: 79 },
+      { date: '2026-12-06', cond: '비', emoji: '🌧', low: 11, high: 13, pop: 87 }
+    ]
+  };
+
+  /* ── AI 사용량 시드 ────────────────────────────────── */
+  var AI_SERVICES = [
+    {
+      key: 'chatgpt', emoji: '💬', name: 'ChatGPT Plus', price: '$20 / 월', plan: '매달 1일 결제',
+      links: [
+        { label: 'ChatGPT 열기', href: 'https://chatgpt.com/' },
+        { label: '설정 · 사용량', href: 'https://chatgpt.com/#settings' }
+      ],
+      ph: '예: 이번 주 12시간 사용, 한도 여유'
+    },
+    {
+      key: 'claude', emoji: '📝', name: 'Claude Pro', price: '30,000원 / 월', plan: '매달 7일 결제',
+      links: [{ label: '사용량 보기', href: 'https://claude.ai/settings/usage' }],
+      ph: '예: 5시간 한도 40% 남음'
+    },
+    {
+      key: 'gemini', emoji: '✨', name: 'Gemini · Google AI Pro', price: '5 TB 포함', plan: 'Google One 저장공간 포함',
+      links: [
+        { label: 'Gemini 열기', href: 'https://gemini.google.com/' },
+        { label: '저장공간 보기', href: 'https://one.google.com/storage' }
+      ],
+      ph: '예: 저장공간 34% 사용'
+    },
+    {
+      key: 'lovable', emoji: '🧩', name: 'Lovable Pro (러버블)', price: '$25 / 월', plan: '매달 30일 결제',
+      links: [{ label: 'Lovable 설정', href: 'https://lovable.dev/settings' }],
+      ph: '예: 이번 달 크레딧 20 남음'
+    },
+    {
+      key: 'genspark', emoji: '🔍', name: 'Genspark (젠스파크)', price: '유료 구독', plan: '에이전트·검색 결합 AI',
+      links: [{ label: 'Genspark 열기', href: 'https://www.genspark.ai/' }],
+      ph: '예: 크레딧 소진까지 5일'
+    }
   ];
 
   /* ── 공통 조각 ─────────────────────────────────────── */
@@ -1039,12 +1152,187 @@ textarea::placeholder,input::placeholder{color:#B7A691}
       '<p class="sheetnote">결제일과 마감일은 참고용으로 정리한 것입니다. 실제 승인·마감은 각 서비스에서 확인해 주세요.</p>';
   }
 
+  /* ── 6. 날씨 ───────────────────────────────────────── */
+  function buildWeather() {
+    var w = WEATHER;
+    var week = w.days.map(function (d) {
+      var wet = d.pop >= 30 ? ' wet' : '';
+      return '<div class="wx-day">' +
+          '<span class="wd">' + monthDay(d.date) + '<span>' + weekday(d.date) + '</span></span>' +
+          '<span class="wc">' + d.emoji + ' ' + esc(d.cond) + '</span>' +
+          '<span class="wt"><em>' + d.low + '°</em>~' + d.high + '°</span>' +
+          '<span class="wp' + wet + '">' + d.pop + '%</span>' +
+        '</div>';
+    }).join('');
+
+    return '' +
+      '<section class="block" style="margin-top:12px">' +
+        '<div class="hero">' +
+          '<div class="ico" aria-hidden="true">🌤️</div>' +
+          '<div>' +
+            '<h3>창가에서 보는 방</h3>' +
+            '<p>서울의 지금 하늘과 이번 주 날씨, 공기까지. 나가기 전에 한 번 들여다보는 창가입니다.</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="tags"><span class="tag">서울 기준</span><span class="tag">대기질 용산구</span><span class="tag p">매일 아침 갱신</span></div>' +
+      '</section>' +
+      '<section class="block">' +
+        '<div class="brief">' +
+          '<div class="b-top">' +
+            '<div class="b-title">새콤한아이의 날씨 브리핑<span class="b-bit">현재 · 내일</span></div>' +
+            '<span class="b-stamp">' + esc(w.updated) + ' 기준</span>' +
+          '</div>' +
+          '<div class="wx-now">' +
+            '<div class="wx-temp">' + w.now.temp + '<span>°C</span></div>' +
+            '<div class="wx-meta">' +
+              '<span class="wx-chip">체감 ' + w.now.feels + '°C</span>' +
+              '<span class="wx-chip">' + esc(w.now.cond) + '</span>' +
+              '<span class="wx-chip">습도 ' + w.now.humidity + '%</span>' +
+              '<span class="wx-chip">' + esc(w.now.wind) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<p class="b-lead">' + esc(w.lead) + '</p>' +
+          '<h4>내일 (' + monthDay(w.tomorrow.date) + ' ' + weekday(w.tomorrow.date) + ')</h4>' +
+          '<ul>' +
+            '<li><span class="b-time">기온</span>최저 ' + w.tomorrow.low + '°C / 최고 ' + w.tomorrow.high + '°C, ' + esc(w.tomorrow.cond) + '</li>' +
+            '<li><span class="b-time">강수</span>강수확률 ' + w.tomorrow.pop + '% — 우산은 챙기지 않아도 됩니다.</li>' +
+            '<li><span class="b-time">해</span>일출 ' + esc(w.tomorrow.sunrise) + ' / 일몰 ' + esc(w.tomorrow.sunset) + '</li>' +
+          '</ul>' +
+          '<h4>대기질 · ' + esc(w.air.station) + ' 측정소 (' + esc(w.air.at) + ' 관측)</h4>' +
+          '<ul>' +
+            '<li><span class="b-time">PM10</span>미세먼지 ' + w.air.pm10 + ' µg/m³ · <b>' + esc(w.air.pm10Grade) + '</b></li>' +
+            '<li><span class="b-time">PM2.5</span>초미세먼지 ' + w.air.pm25 + ' µg/m³ · <b>' + esc(w.air.pm25Grade) + '</b></li>' +
+          '</ul>' +
+          '<h4>옷차림 · 우산</h4>' +
+          '<ul>' + w.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+          '<p class="b-note">매일 아침 6시쯤 Apple Weather와 AirKorea에서 새 값을 받아 이 카드를 다시 씁니다.</p>' +
+        '</div>' +
+      '</section>' +
+      '<section class="block">' +
+        '<div class="block-head"><h3>주간 예보</h3><span class="hint">' + monthDay(w.days[0].date) + ' ~ ' + monthDay(w.days[w.days.length - 1].date) + ' · 서울</span></div>' +
+        '<div class="wx-week">' + week + '</div>' +
+        '<p class="sheetnote" style="margin-top:8px">오른쪽 숫자는 강수확률입니다. 30% 이상인 날은 파란색으로 표시했습니다.</p>' +
+      '</section>' +
+      '<section class="block">' +
+        '<div class="block-head"><h3>출처</h3></div>' +
+        '<div class="links">' +
+          '<a class="link" href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">' +
+            '<span class="le" aria-hidden="true">&#xF8FF;</span>' +
+            '<span><b> Weather</b><small>Apple Weather · 날씨 데이터 출처</small></span>' +
+            '<span class="go" aria-hidden="true">↗</span></a>' +
+          '<a class="link" href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">' +
+            '<span class="le" aria-hidden="true">🌿</span>' +
+            '<span><b>AirKorea · 한국환경공단</b><small>대기질 PM10·PM2.5 측정값</small></span>' +
+            '<span class="go" aria-hidden="true">↗</span></a>' +
+        '</div>' +
+        '<p class="sheetnote">날씨는 Apple Weather, 대기질은 AirKorea ' + esc(w.air.station) + ' 측정소 값입니다. 예보는 바뀔 수 있으니 나가기 전에 한 번 더 확인해 주세요.</p>' +
+      '</section>';
+  }
+
+  /* ── 7. AI 사용량 ────────────────────────────────── */
+  function buildAiUsage() {
+    var cards = AI_SERVICES.map(function (s) {
+      var acts = s.links.map(function (l) {
+        return '<a class="btn sm ghost" href="' + esc(l.href) + '" target="_blank" rel="noopener">' + esc(l.label) + ' ↗</a>';
+      }).join('');
+      return '<div class="svc" data-svc="' + esc(s.key) + '">' +
+          '<div class="svc-top">' +
+            '<span class="si" aria-hidden="true">' + s.emoji + '</span>' +
+            '<span class="sin"><h4>' + esc(s.name) + '</h4><p class="plan">' + esc(s.plan) + '</p></span>' +
+            '<span class="price">' + esc(s.price) + '</span>' +
+          '</div>' +
+          '<div class="acts">' + acts + '</div>' +
+          '<div class="save-row">' +
+            '<input type="text" id="aiInput_' + esc(s.key) + '" data-ai="' + esc(s.key) + '" placeholder="' + esc(s.ph) + '" autocomplete="off" aria-label="' + esc(s.name) + ' 사용량 메모">' +
+            '<button class="btn sm" type="button" data-ai-save="' + esc(s.key) + '">저장</button>' +
+          '</div>' +
+          '<p class="memo-meta" id="aiMeta_' + esc(s.key) + '"></p>' +
+        '</div>';
+    }).join('');
+
+    return '' +
+      '<section class="block" style="margin-top:12px">' +
+        '<div class="hero purple">' +
+          '<div class="ico" aria-hidden="true">🤖</div>' +
+          '<div>' +
+            '<h3>AI 쓰는 만큼 보는 방</h3>' +
+            '<p>ChatGPT·Claude·Gemini·Lovable·Genspark. 결제일과 사용량을 한자리에 모아 둡니다.</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="tags"><span class="tag">5개 서비스</span><span class="tag">구독 결제일</span><span class="tag p">이 기기에만 기록</span></div>' +
+      '</section>' +
+      '<div class="notice"><span class="ni" aria-hidden="true">🔐</span><div><b>실시간 사용량은 각 서비스 로그인이 필요해요.</b> 지금은 서비스 바로가기, 구독 결제 현황, 그리고 직접 남기는 사용량 메모로 열어 볼 수 있습니다. 로그인을 연결해 주시면 새콤한아이가 대신 확인해 이 화면에 채워 넣겠습니다.</div></div>' +
+      '<section class="block">' +
+        '<div class="block-head"><h3>구독 중인 AI 서비스</h3><span class="hint">바로가기 · 사용량 메모</span></div>' +
+        cards +
+      '</section>' +
+      '<section class="block">' +
+        '<div class="block-head"><h3>결제일 한눈에</h3><span class="hint">매달</span></div>' +
+        '<div class="rows">' +
+          '<div class="row"><span class="ri" aria-hidden="true">1</span><div><b>ChatGPT Plus · $20</b><p>매달 1일 결제됩니다.</p></div></div>' +
+          '<div class="row"><span class="ri" aria-hidden="true">7</span><div><b>Claude Pro · 30,000원</b><p>매달 7일 결제됩니다.</p></div></div>' +
+          '<div class="row"><span class="ri" aria-hidden="true">30</span><div><b>Lovable Pro · $25</b><p>매달 30일 결제됩니다.</p></div></div>' +
+        '</div>' +
+        '<p class="sheetnote" style="margin-top:8px">Gemini(Google AI Pro)와 Genspark는 각 서비스의 결제 화면에서 주기를 확인해 주세요. 금액은 계획서에 있던 값만 표기했습니다.</p>' +
+      '</section>' +
+      '<p class="sheetnote">사용량 메모는 이 브라우저(기기)에만 저장되고 어디로도 전송되지 않습니다. 앱에서 말씀해 주시면 새콤한아이가 대신 확인해 정리해 드립니다.</p>';
+  }
+
+  function mountAiUsage(root) {
+    var KEY = K.aiUsage;
+
+    function paint(key) {
+      var rec = store.get(KEY, {})[key] || null;
+      var meta = $('#aiMeta_' + key, root);
+      if (!meta) return;
+      meta.textContent = rec && rec.at
+        ? '마지막 기록 ' + timeLabel(rec.at) + ' · 이 기기에만 저장'
+        : '아직 기록이 없습니다 · 이 기기에만 저장';
+    }
+
+    function save(key) {
+      var input = $('#aiInput_' + key, root);
+      if (!input) return;
+      var text = (input.value || '').trim();
+      var all = store.get(KEY, {});
+      if (!text) {
+        delete all[key];
+        store.set(KEY, all);
+        paint(key);
+        toast('메모를 지웠어요');
+        return;
+      }
+      all[key] = { note: text, at: new Date().toISOString() };
+      store.set(KEY, all);
+      paint(key);
+      toast('사용량 메모를 저장했어요');
+    }
+
+    AI_SERVICES.forEach(function (s) {
+      var input = $('#aiInput_' + s.key, root);
+      var rec = store.get(KEY, {})[s.key] || null;
+      if (input && rec && rec.note) input.value = rec.note;
+      paint(s.key);
+    });
+
+    $$('[data-ai-save]', root).forEach(function (btn) {
+      btn.addEventListener('click', function () { save(btn.getAttribute('data-ai-save')); });
+    });
+    $$('[data-ai]', root).forEach(function (input) {
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); save(input.getAttribute('data-ai')); }
+      });
+    });
+  }
+
   var ROOMS = {
     memo:   { emoji: '📝', title: '메모·일정', eyebrow: 'NOTES &amp; SCHEDULE', sub: '다가오는 일정과 생각을 한 방에 모아 둡니다', build: buildMemo, mount: mountMemo },
     office: { emoji: '💼', title: '비서실', eyebrow: 'SECRETARY OFFICE', sub: '새콤한아이가 오늘의 할 일을 받아 둡니다', build: buildOffice, mount: mountOffice },
     studio: { emoji: '✍️', title: '콘텐츠 스튜디오', eyebrow: 'CONTENT STUDIO', sub: '블로그·기사·영상, 쓰고 나눈 것들', build: buildStudio },
     lab:    { emoji: '🎓', title: 'AI 리서치·강의', eyebrow: 'AI LAB &amp; TECH', sub: '배우고 만들고 다시 가르치는 방', build: buildLab },
-    life:   { emoji: '🏠', title: '생활·자산·청약', eyebrow: 'LIFE &amp; ASSETS', sub: '청약과 구독·금융 마감을 놓치지 않게', build: buildLife }
+    life:   { emoji: '🏠', title: '생활·자산·청약', eyebrow: 'LIFE &amp; ASSETS', sub: '청약과 구독·금융 마감을 놓치지 않게', build: buildLife },
+    weather:{ emoji: '🌤️', title: '날씨', eyebrow: 'WEATHER &amp; AIR', sub: '서울의 지금 하늘과 이번 주 예보, 공기까지', build: buildWeather },
+    ai:     { emoji: '🤖', title: 'AI 사용량', eyebrow: 'AI USAGE &amp; PLANS', sub: 'ChatGPT·Claude·Gemini·Lovable·Genspark 구독과 사용량', build: buildAiUsage, mount: mountAiUsage }
   };
 
   /* ── 시트 열기/닫기 ─────────────────────────────────── */
