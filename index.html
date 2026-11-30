@@ -1468,7 +1468,7 @@ textarea::placeholder,input::placeholder{color:#B7A691}
     var up = SCHEDULE.filter(function (s) { var d = diffDays(s.date); return d !== null && d >= 0; });
     var rows = up.slice(0, 3).map(function (s) {
       return pvItem(monthDay(s.date) + ' ' + weekday(s.date),
-        pvDD(s.date) + esc(s.title) + (s.time ? ' <em>' + esc(s.time) + '</em>' : ''));
+        pvDD(s.date) + ' ' + esc(s.title) + (s.time ? ' <em>' + esc(s.time) + '</em>' : ''));
     }).join('');
     var notes = store.get(K.notes, []);
     var todays = SCHEDULE.filter(function (s) { return s.date === todayISO(); });
@@ -1492,7 +1492,7 @@ textarea::placeholder,input::placeholder{color:#B7A691}
         pvItem('정기 점검', '네이버웍스 메일·일정 <b>매일 3회</b> <em>11:00 · 14:00 · 17:30</em>') +
         pvItem('대행', '결제일 등록 · 전화 전언 · 업무 메일 발송') +
         pvItem('아침', '구글 캘린더·Gmail 브리핑 매일 오전') +
-        pvItem('진행 대기', pvDD('2026-12-03') + '국립부경대 소액수의견적 <b>12/3 18:00</b> 마감') +
+        pvItem('진행 대기', pvDD('2026-12-03') + ' 국립부경대 소액수의견적 <b>12/3 18:00</b> 마감') +
       '</ul>' +
       '<div class="hc-chips"><span class="hc-chip p">빠른 할 일 ' + todoTxt + '</span><span class="hc-chip">함께한 지 ' + daysTogether() + '일</span></div>';
   }
@@ -1510,15 +1510,15 @@ textarea::placeholder,input::placeholder{color:#B7A691}
   function previewLab() {
     return '<p class="hc-lead">AI지도사 4기 수강 중 — 배운 것은 그날 바로 만들어 봅니다.</p>' +
       '<ul class="hc-list">' +
-        pvItem('12/12', pvDD('2026-12-12') + 'Vibe Coders Jam · Base44 <em>14:00</em>') +
-        pvItem('12/14', pvDD('2026-12-14') + 'AutoRAG Agent 컨퍼런스 <em>12:30</em>') +
-        pvItem('12/19', pvDD('2026-12-19') + 'AI지도사 4기 보강 <em>10:00</em>') +
+        pvItem('12/12', pvDD('2026-12-12') + ' Vibe Coders Jam · Base44 <em>14:00</em>') +
+        pvItem('12/14', pvDD('2026-12-14') + ' AutoRAG Agent 컨퍼런스 <em>12:30</em>') +
+        pvItem('12/19', pvDD('2026-12-19') + ' AI지도사 4기 보강 <em>10:00</em>') +
       '</ul>' +
       '<div class="hc-chips"><span class="hc-chip">GitHub 프로젝트 3개</span><span class="hc-chip p">RAG · 에이전트 · 바이브코딩</span></div>';
   }
 
   function previewLife() {
-    return '<p class="hc-lead">' + pvDD('2026-12-14') + '<b>SH 보증금지원형 장기안심주택</b> 접수는 12/14~16, 사흘뿐입니다.</p>' +
+    return '<p class="hc-lead">' + pvDD('2026-12-14') + ' <b>SH 보증금지원형 장기안심주택</b> 접수는 12/14~16, 사흘뿐입니다.</p>' +
       '<ul class="hc-list">' +
         pvItem('12/1', 'ChatGPT Plus <b>$20</b>') +
         pvItem('12/5', '카드 · 대출 결제일 (카카오뱅크·신한·IBK)') +
