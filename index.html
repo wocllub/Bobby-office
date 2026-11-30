@@ -1679,6 +1679,13 @@ textarea::placeholder,input::placeholder{color:#B7A691}
   } catch (err) { HOVER_OK = false; }
   var hcKey = null, hcAnchor = null, hcHideTimer = null, hcKeyboard = false;
 
+  function hcOverlap(a, b) {
+    var w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+    var h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+    return (w > 0 && h > 0) ? w * h : 0;
+  }
+
+  /* 핀 주변 네 방향 중 화면 안에 들어가고, 다른 핀·지도를 가장 적게 가리는 자리를 고른다 */
   function hcPlace() {
     if (!hoverCard || !hcAnchor) return;
     var pad = 12;
@@ -1686,38 +1693,49 @@ textarea::placeholder,input::placeholder{color:#B7A691}
     var vh = window.innerHeight || document.documentElement.clientHeight;
     var r = hcAnchor.getBoundingClientRect();
     var cw = hoverCard.offsetWidth, ch = hoverCard.offsetHeight;
-    var dock = hcAnchor.closest ? hcAnchor.closest('.dock') : null;
-    var x, y, side, arrow;
+    var isDock = !!(hcAnchor.closest && hcAnchor.closest('.dock'));
+    var mapEl = document.querySelector('.map');
+    var mapRect = mapEl ? mapEl.getBoundingClientRect() : null;
+    var others = $$('.pin[data-room]').filter(function (p) { return p !== hcAnchor; });
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    var cands;
 
-    if (dock) {
-      x = r.left + r.width / 2 - cw / 2;
-      y = r.top - ch - 14;
-      side = 'top';
-      if (y < pad) { y = r.bottom + 14; side = 'bottom'; }
-      arrow = r.left + r.width / 2 - x;
+    if (isDock) {
+      cands = [
+        { side: 'top', x: cx - cw / 2, y: r.top - ch - 14, bias: 0 },
+        { side: 'bottom', x: cx - cw / 2, y: r.bottom + 14, bias: 60 }
+      ];
     } else {
-      x = r.right + 16;
-      y = r.top + r.height / 2 - ch / 2;
-      side = 'right';
-      if (x + cw > vw - pad) { x = r.left - cw - 16; side = 'left'; }
-      if (x < pad) {
-        x = r.left + r.width / 2 - cw / 2;
-        y = r.top - ch - 14;
-        side = 'top';
-        if (y < pad) { y = r.bottom + 14; side = 'bottom'; }
-      }
-      y = Math.max(pad, Math.min(y, vh - pad - ch));
-      arrow = side === 'top' || side === 'bottom'
-        ? r.left + r.width / 2 - x
-        : r.top + r.height / 2 - y;
+      cands = [
+        { side: 'right', x: r.right + 16, y: cy - ch / 2, bias: 0 },
+        { side: 'left', x: r.left - cw - 16, y: cy - ch / 2, bias: 10 },
+        { side: 'top', x: cx - cw / 2, y: r.top - ch - 14, bias: 40 },
+        { side: 'bottom', x: cx - cw / 2, y: r.bottom + 14, bias: 50 }
+      ];
     }
 
+    var best = null;
+    cands.forEach(function (c) {
+      c.box = { left: c.x, top: c.y, right: c.x + cw, bottom: c.y + ch };
+      var out = 0;
+      if (c.x < pad) out += pad - c.x;
+      if (c.y < pad) out += pad - c.y;
+      if (c.x + cw > vw - pad) out += (c.x + cw) - (vw - pad);
+      if (c.y + ch > vh - pad) out += (c.y + ch) - (vh - pad);
+      var pinArea = 0;
+      others.forEach(function (p) { pinArea += hcOverlap(c.box, p.getBoundingClientRect()); });
+      var mapArea = mapRect ? hcOverlap(c.box, mapRect) : 0;
+      c.score = out * 500 + pinArea * 6 + mapArea * 0.55 + c.bias;
+      if (!best || c.score < best.score) best = c;
+    });
+
+    var x = best.x, y = best.y, side = best.side;
     x = Math.max(pad, Math.min(x, Math.max(pad, vw - pad - cw)));
     y = Math.max(pad, Math.min(y, Math.max(pad, vh - pad - ch)));
     /* 화살표는 최종 위치 기준으로 다시 계산해 핀/버튼 중심을 가리키게 */
-    arrow = (side === 'top' || side === 'bottom')
-      ? (r.left + r.width / 2 - x)
-      : (r.top + r.height / 2 - y);
+    var arrow = (side === 'top' || side === 'bottom')
+      ? (cx - x)
+      : (cy - y);
     arrow = Math.max(16, Math.min((side === 'top' || side === 'bottom' ? cw : ch) - 16, arrow));
 
     hoverCard.style.left = Math.round(x) + 'px';
@@ -1788,6 +1806,9 @@ textarea::placeholder,input::placeholder{color:#B7A691}
       var key = hcKey;
       hcHide(true);
       if (key) openRoom(key);
+    });
+    hcGo.addEventListener('mouseenter', function () {
+      if (hcHideTimer) { window.clearTimeout(hcHideTimer); hcHideTimer = null; }
     });
 
     document.addEventListener('pointerdown', function () { hcKeyboard = false; }, true);
