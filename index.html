@@ -1696,6 +1696,8 @@ textarea::placeholder,input::placeholder{color:#B7A691}
     var isDock = !!(hcAnchor.closest && hcAnchor.closest('.dock'));
     var mapEl = document.querySelector('.map');
     var mapRect = mapEl ? mapEl.getBoundingClientRect() : null;
+    var dockEl = document.querySelector('.dock');
+    var dockRect = dockEl ? dockEl.getBoundingClientRect() : null;
     var others = $$('.pin[data-room]').filter(function (p) { return p !== hcAnchor; });
     var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
 
@@ -1741,8 +1743,9 @@ textarea::placeholder,input::placeholder{color:#B7A691}
         if (px > c.box.left && px < c.box.right && py > c.box.top && py < c.box.bottom) pinHits += 1;
       });
       var mapArea = mapRect ? hcOverlap(c.box, mapRect) : 0;
-      /* 다른 핀을 가리는 것이 사무실 그림을 가리는 것보다 나쁘다. 핀 중심을 덮으면 그 핀은 아예 조작할 수 없다 */
-      c.score = c.shift * 150 + pinArea * 4 + pinHits * 120000 + mapArea * 0.15 + c.bias;
+      var dockArea = dockRect ? hcOverlap(c.box, dockRect) : 0;
+      /* 다른 핀이나 독을 가리는 것이 사무실 그림을 가리는 것보다 나쁘다. 핀 중심을 덮으면 그 핀은 아예 조작할 수 없다 */
+      c.score = c.shift * 100 + pinArea * 4 + pinHits * 120000 + dockArea * 3 + mapArea * 0.15 + c.bias;
       if (!best || c.score < best.score) best = c;
     });
 
