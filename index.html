@@ -222,7 +222,7 @@ main{display:flex;flex-direction:column;margin:auto 0;min-height:0}
 .close:hover{background:#F7EDDD;color:#5E503F}
 .close:active{transform:scale(.95)}
 
-.sheet-body{padding:4px 18px 28px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.sheet-body{padding:4px 18px 28px;overflow-y:auto;overscroll-behavior:contain;overflow-anchor:none;-webkit-overflow-scrolling:touch}
 @media (min-width:760px){ .sheet-body{padding:4px 24px 30px} .sheet-head{padding:22px 24px 16px} }
 
 /* ── sheet content ──────────────────────── */
@@ -1095,6 +1095,8 @@ textarea::placeholder,input::placeholder{color:#B7A691}
       window.requestAnimationFrame(function () {
         scrim.classList.add('show');
         sheet.classList.add('show');
+        /* hidden 상태에서는 scrollTop 지정이 무시되므로, 보인 뒤에 한 번 더 맨 위로 */
+        body.scrollTop = 0;
       });
     });
     document.body.classList.add('locked');
