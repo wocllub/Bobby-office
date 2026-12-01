@@ -530,7 +530,7 @@ textarea::placeholder,input::placeholder{color:#B7A691}
 }
 /* ── 뛰어다니는 새콤한아이 ───────────────────────────── */
 .ra{
-  position:absolute;left:42%;top:86%;width:16%;height:auto;pointer-events:none;z-index:4;
+  position:absolute;left:42%;top:86%;width:17.5%;height:auto;pointer-events:none;z-index:4;
   transform:translate(-50%,-100%);transform-origin:50% 100%;
   will-change:transform;
   filter:drop-shadow(0 7px 6px rgba(72,42,16,.28));
@@ -557,11 +557,11 @@ textarea::placeholder,input::placeholder{color:#B7A691}
 @keyframes raHop{
   0%,50%,100%{transform:translateY(0) scale(1,1)}
   12%,62%{transform:translateY(-4%) scale(.985,1.015)}
-  25%,75%{transform:translateY(-9%) scale(1.015,.985)}
+  25%,75%{transform:translateY(-11%) scale(1.02,.98)}
   38%,88%{transform:translateY(-1%) scale(1,1)}
 }
-@keyframes raLegFront{0%{transform:rotate(-30deg)}50%{transform:rotate(28deg)}100%{transform:rotate(-30deg)}}
-@keyframes raLegBack{0%{transform:rotate(28deg)}50%{transform:rotate(-30deg)}100%{transform:rotate(28deg)}}
+@keyframes raLegFront{0%{transform:rotate(-34deg)}50%{transform:rotate(30deg)}100%{transform:rotate(-34deg)}}
+@keyframes raLegBack{0%{transform:rotate(30deg)}50%{transform:rotate(-34deg)}100%{transform:rotate(30deg)}}
 @keyframes raArmFront{0%{transform:rotate(16deg)}50%{transform:rotate(-18deg)}100%{transform:rotate(16deg)}}
 @keyframes raArmBack{0%{transform:rotate(-18deg)}50%{transform:rotate(16deg)}100%{transform:rotate(-18deg)}}
 @keyframes raHat{0%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}100%{transform:rotate(-4deg)}}
@@ -2115,7 +2115,7 @@ textarea::placeholder,input::placeholder{color:#B7A691}
         var p = path[idx];
         place(p.x, p.y);
         var atTurn = (idx === TURN_A || idx === TURN_B);
-        if (atTurn || Math.random() < 0.12) {
+        if (atTurn || Math.random() < 0.10) {
           pause = atTurn ? 0.55 + Math.random() * 0.7 : 0.35 + Math.random() * 0.6;
           setMoving(false);
         }
