@@ -729,11 +729,6 @@ textarea::placeholder,input::placeholder{color:#B7A691}
   /* ── 데이터 ─────────────────────────────────────────── */
   var SCHEDULE = [
     {
-      date: '2026-12-01', time: '결제일',
-      title: '[구독] ChatGPT Plus 정기결제', price: '$20',
-      desc: '오늘 달력에 잡힌 종일 일정은 이것 하나입니다. 이번 달 카드 승인 내역과 금액을 확인해 두면 좋습니다.'
-    },
-    {
       date: '2026-12-03', time: '18:00 마감',
       title: '[국립부경대] 소액수의견적 서류 제출',
       desc: '공고번호 R26BK01844630-000. 제출 서류를 마감 전에 점검하고, 견적서·사업자 서류가 빠지지 않았는지 확인합니다.'
@@ -797,8 +792,8 @@ textarea::placeholder,input::placeholder{color:#B7A691}
   ];
 
   var FINANCE = [
-    { date: '2026-11-30', title: 'Lovable Pro 결제', amount: '$25', desc: '어젯밤 정기결제가 완료됐습니다.' },
-    { date: '2026-12-01', title: 'ChatGPT Plus 결제', amount: '$20', desc: '오늘 결제 예정일입니다.' },
+    { date: '2026-11-30', title: 'Lovable Pro 결제', amount: '$25', desc: '11월 30일 정기결제가 완료됐습니다.' },
+    { date: '2026-12-01', title: 'ChatGPT Plus 결제', amount: '$20', desc: '12월 1일 결제일이었습니다. 승인 내역은 카드사 앱에서 확인해 보세요.' },
     { date: '2026-12-05', title: '카드 · 대출 결제일', amount: '', desc: '카카오뱅크 · 신한카드 · IBK기업은행 결제가 몰리는 날입니다.' },
     { date: '2026-12-07', title: 'Claude Pro 결제', amount: '', desc: '월 구독 결제일.' },
     { date: '2026-12-08', title: 'LG유플러스 결제', amount: '', desc: '통신요금 결제일입니다.' },
@@ -808,23 +803,23 @@ textarea::placeholder,input::placeholder{color:#B7A691}
 
   /* ── 날씨 시드 ─────────────────────────────────────── */
   var WEATHER = {
-    updated: '2026-12-01 05:15',
-    lead: '지금 서울은 9°C, 체감은 7°C입니다. 구름이 조금 낀 새벽이고, 화요일(12/1)은 낮에 13°C까지 오르는 포근한 하루입니다. 다만 초미세먼지가 나쁨이라 나가실 때 마스크를 챙기세요.',
-    now: { temp: 9, feels: 7, cond: '구름 조금', humidity: 90, wind: '서풍 6km/h' },
-    tomorrow: { date: '2026-12-01', low: 3, high: 13, cond: '구름 조금', pop: 0, sunrise: '07:27', sunset: '17:14' },
-    air: { station: '용산구', at: '05:00', pm10: 79, pm10Grade: '보통', pm25: 51, pm25Grade: '나쁨' },
+    updated: '2026-12-02 05:15',
+    lead: '지금 서울은 3°C, 체감은 4°C입니다. 종일 흐린 수요일이고, 낮에는 13°C까지 올라 어제만큼 포근합니다. 밤 11시쯤부터 비가 시작되니 늦게 들어오시면 우산을 챙기세요.',
+    now: { temp: 3, feels: 4, cond: '흐림', humidity: 69, wind: '동풍 4km/h' },
+    today: { date: '2026-12-02', low: 3, high: 13, cond: '흐림, 밤부터 비', pop: 41, sunrise: '07:28', sunset: '17:13', popNote: '밤 11시쯤부터 비가 시작돼 내일 오전까지 이어집니다. 낮에 나가실 때 우산을 하나 챙겨 두세요.' },
+    air: { station: '용산구', at: '05:00', pm10: 23, pm10Grade: '좋음', pm25: 13, pm25Grade: '좋음' },
     tips: [
-      '화요일(12/1)은 아침 3°C에서 낮 13°C까지 올라 일교차가 큽니다. 얇은 겉옷을 하나 챙기세요.',
-      '초미세먼지(PM2.5)가 나쁨입니다. 오래 걷는 일정이 있다면 마스크를 꼭 챙기세요.',
-      '수요일 밤부터 목요일(12/3)에 비가 오고, 토요일(12/5)은 강한 비, 일요일(12/6)까지 비 소식이 이어집니다.'
+      '수요일(12/2)은 아침 3°C에서 낮 13°C까지 올라 일교차가 10도입니다. 얇은 겉옷을 하나 챙기세요.',
+      '미세먼지·초미세먼지 모두 좋음입니다. 마스크 없이 다니셔도 괜찮은 날입니다.',
+      '밤 11시부터 목요일(12/3) 오전까지 비가 옵니다. 목요일은 비, 토요일(12/5)은 강한 비, 일요일(12/6)까지 비 소식이 이어집니다.'
     ],
     days: [
-      { date: '2026-12-01', cond: '구름 조금', emoji: '⛅', low: 3, high: 13, pop: 0 },
-      { date: '2026-12-02', cond: '이슬비(밤 비)', emoji: '🌦', low: 2, high: 12, pop: 50 },
-      { date: '2026-12-03', cond: '비', emoji: '🌧', low: 4, high: 11, pop: 79 },
-      { date: '2026-12-04', cond: '구름 조금', emoji: '⛅', low: 1, high: 11, pop: 0 },
-      { date: '2026-12-05', cond: '강한 비', emoji: '🌧', low: 3, high: 12, pop: 80 },
-      { date: '2026-12-06', cond: '비', emoji: '🌧', low: 10, high: 13, pop: 90 }
+      { date: '2026-12-02', cond: '흐림, 밤부터 비', emoji: '🌦', low: 3, high: 13, pop: 41 },
+      { date: '2026-12-03', cond: '비', emoji: '🌧', low: 3, high: 11, pop: 88 },
+      { date: '2026-12-04', cond: '대체로 맑음', emoji: '🌤', low: 0, high: 9, pop: 0 },
+      { date: '2026-12-05', cond: '강한 비', emoji: '🌧', low: 4, high: 12, pop: 94 },
+      { date: '2026-12-06', cond: '비', emoji: '🌧', low: 10, high: 13, pop: 97 },
+      { date: '2026-12-07', cond: '비', emoji: '🌧', low: 10, high: 12, pop: 90 }
     ]
   };
 
@@ -894,21 +889,23 @@ textarea::placeholder,input::placeholder{color:#B7A691}
       '<section class="block" style="margin-top:12px">' +
         '<div class="brief">' +
           '<div class="b-top">' +
-            '<div class="b-title">새콤한아이의 브리핑<span class="b-bit">2026년 12월 1일 (화)</span></div>' +
-            '<span class="b-stamp">2026-12-01 05:15 기준</span>' +
+            '<div class="b-title">새콤한아이의 브리핑<span class="b-bit">2026년 12월 2일 (수)</span></div>' +
+            '<span class="b-stamp">2026-12-02 05:15 기준</span>' +
           '</div>' +
-          '<p class="b-lead">오늘은 일정이 거의 비어 있는 화요일입니다. 달력에 잡힌 건 ChatGPT Plus 결제일 하나뿐이라, 이번 주 마감과 결제일을 미리 정리해 두기 좋은 아침입니다.</p>' +
+          '<p class="b-lead">오늘은 일정이 비어 있는 수요일입니다. 어젯밤 비밀번호를 바꾸면서 끊겼던 Gmail·캘린더는 다시 연결됐고, 오피스 페이지의 구글 서치콘솔 등록과 색인 요청도 마쳤습니다. 다만 Genspark의 Google 연동은 아직 끊긴 상태입니다.</p>' +
           '<h4>오늘 · 이번 주</h4>' +
           '<ul>' +
-            '<li><span class="b-time">오늘</span>종일 일정은 <b>[구독] ChatGPT Plus 결제일($20)</b> 하나입니다. 그 밖에 잡힌 일정은 없습니다.</li>' +
-            '<li><span class="b-time">이번 주</span>12월 3일(목) 18:00 <b>국립부경대 소액수의견적 서류 제출</b> 마감이 가장 급합니다.</li>' +
+            '<li><span class="b-time">오늘</span>등록된 일정은 없습니다. 달력이 비어 있는 하루입니다.</li>' +
+            '<li><span class="b-time">내일</span>12월 3일(목) 18:00 <b>국립부경대 소액수의견적 서류 제출</b> 마감이 가장 급합니다. 세부견적서·사업자등록증(납품 불가 시 계약포기각서)을 메일로 보내야 합니다.</li>' +
             '<li><span class="b-time">주말</span>12월 5일(토)은 <b>카드·대출 결제일</b>, 12월 7일(월)은 <b>Claude Pro 결제일</b>입니다.</li>' +
             '<li><span class="b-time">다음 주</span>12월 8일(화)은 <b>봉우님 생일</b>이자 <b>LG유플러스 결제일</b>입니다.</li>' +
           '</ul>' +
-          '<h4>밤사이 들어온 소식</h4>' +
+          '<h4>어젯밤 이후, 확인할 것</h4>' +
           '<ul>' +
-            '<li><span class="b-time">청약</span><b>SH 2026년 제2차 보증금지원형 장기안심주택</b> 공고가 도착했습니다. 접수는 12월 14일 ~ 16일 사흘뿐입니다.</li>' +
-            '<li><span class="b-time">결제</span>어젯밤 <b>Lovable Pro 정기결제($25)</b>가 완료됐습니다.</li>' +
+            '<li><span class="b-time">서치콘솔</span>속성 등록·소유권 확인·색인 생성 요청까지 끝냈습니다. 사이트맵은 아직 “가져올 수 없음”으로 보여 하루이틀 뒤에 한 번 더 확인합니다.</li>' +
+            '<li><span class="b-time">재연결</span>비밀번호 변경으로 끊겼던 <b>Gmail·구글 캘린더</b>는 다시 연결됐습니다. 메일·일정 점검은 평소대로 돌아갑니다.</li>' +
+            '<li><span class="b-time">Genspark</span>Google 연동이 끊겼다는 안내 메일이 왔습니다. Genspark 자동화를 쓰고 계시면 재연결해 두셔야 합니다.</li>' +
+            '<li><span class="b-time">Bitget</span>거주 국가·지역 정보를 입력하라는 안내입니다. 마감은 없지만 본인인증 화면에서 한 번에 정리해 두시면 좋습니다.</li>' +
           '</ul>' +
           '<p class="b-note">매일 아침 구글 캘린더와 메일을 훑어 이 카드를 새로 씁니다.</p>' +
         '</div>' +
@@ -1294,7 +1291,7 @@ textarea::placeholder,input::placeholder{color:#B7A691}
       '<section class="block">' +
         '<div class="brief">' +
           '<div class="b-top">' +
-            '<div class="b-title">새콤한아이의 날씨 브리핑<span class="b-bit">현재 · 화요일</span></div>' +
+            '<div class="b-title">새콤한아이의 날씨 브리핑<span class="b-bit">현재 · ' + weekday(w.today.date) + '요일</span></div>' +
             '<span class="b-stamp">' + esc(w.updated) + ' 기준</span>' +
           '</div>' +
           '<div class="wx-now">' +
@@ -1307,11 +1304,11 @@ textarea::placeholder,input::placeholder{color:#B7A691}
             '</div>' +
           '</div>' +
           '<p class="b-lead">' + esc(w.lead) + '</p>' +
-          '<h4>' + weekday(w.tomorrow.date) + '요일 (' + slashMD(w.tomorrow.date) + ')</h4>' +
+          '<h4>' + weekday(w.today.date) + '요일 (' + slashMD(w.today.date) + ')</h4>' +
           '<ul>' +
-            '<li><span class="b-time">기온</span>최저 ' + w.tomorrow.low + '°C / 최고 ' + w.tomorrow.high + '°C, ' + esc(w.tomorrow.cond) + '</li>' +
-            '<li><span class="b-time">강수</span>강수확률 ' + w.tomorrow.pop + '% — 우산은 챙기지 않아도 됩니다.</li>' +
-            '<li><span class="b-time">해</span>일출 ' + esc(w.tomorrow.sunrise) + ' / 일몰 ' + esc(w.tomorrow.sunset) + '</li>' +
+            '<li><span class="b-time">기온</span>최저 ' + w.today.low + '°C / 최고 ' + w.today.high + '°C, ' + esc(w.today.cond) + '</li>' +
+            '<li><span class="b-time">강수</span>강수확률 ' + w.today.pop + '% — ' + esc(w.today.popNote) + '</li>' +
+            '<li><span class="b-time">해</span>일출 ' + esc(w.today.sunrise) + ' / 일몰 ' + esc(w.today.sunset) + '</li>' +
           '</ul>' +
           '<h4>대기질 · ' + esc(w.air.station) + ' 측정소 (' + esc(w.air.at) + ' 관측)</h4>' +
           '<ul>' +
@@ -1520,7 +1517,6 @@ textarea::placeholder,input::placeholder{color:#B7A691}
   function previewLife() {
     return '<p class="hc-lead">' + pvDD('2026-12-14') + ' <b>SH 보증금지원형 장기안심주택</b> 접수는 12/14~16, 사흘뿐입니다.</p>' +
       '<ul class="hc-list">' +
-        pvItem('12/1', 'ChatGPT Plus <b>$20</b>') +
         pvItem('12/5', '카드 · 대출 결제일 (카카오뱅크·신한·IBK)') +
         pvItem('12/7', 'Claude Pro <b>30,000원</b>') +
         pvItem('12/8', 'LG유플러스 통신요금 · 생일') +
@@ -1529,7 +1525,7 @@ textarea::placeholder,input::placeholder{color:#B7A691}
   }
 
   function previewWeather() {
-    var w = WEATHER, t = w.tomorrow;
+    var w = WEATHER, t = w.today;
     var rain = w.days.slice(1, 3).map(function (d) {
       return '<span class="hc-chip' + (d.pop >= 50 ? ' p' : '') + '">' + slashMD(d.date) + ' ' + d.emoji + ' ' + esc(d.cond) + ' ' + d.pop + '%</span>';
     }).join('');
