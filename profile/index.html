@@ -140,7 +140,7 @@ h1{
 }
 .chip.hl{color:var(--purple-deep);border-color:var(--purple-line);background:#FCFAFF}
 @media (max-width:460px){
-  .chips{max-width:292px;margin-left:auto;margin-right:auto}
+  .chips{display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;gap:7px}
   .chip{font-size:11px;padding:6px 10px}
 }
 
