@@ -1273,8 +1273,22 @@ textarea::placeholder,input::placeholder{color:#B7A691}
     try { window.sessionStorage.removeItem(PV_STORE); } catch (e) {}
   }
 
+  /* 입력값 후보: 그대로 / 앞뒤 공백 제거 / 역슬래시(\)·전각 원화기호(￦)를 원화기호(₩)로 바꾼 것.
+     모바일·한국어 키보드가 ₩ 를 \ 나 ￦ 로 넣는 경우가 많아 같은 비밀번호를 표기별로 시도한다.
+     비밀번호 평문은 이 파일에 두지 않고, 맞는지는 복호화 성공 여부로만 판정한다. */
+  function vaultCandidates(raw) {
+    var list = [];
+    function add(s) { if (s && list.indexOf(s) === -1) list.push(s); }
+    var s = String(raw == null ? '' : raw);
+    add(s);
+    var t = s.trim();
+    add(t);
+    add(t.replace(/[\\\uFFE6]/g, '\u20A9'));
+    return list;
+  }
+
   /* 비밀번호 → PBKDF2 키 → AES-GCM 복호화. 틀리면 decrypt 가 거부한다. */
-  function vaultUnlock(pw) {
+  function vaultDecrypt(pw) {
     var subtle = window.crypto && window.crypto.subtle;
     if (!subtle) return Promise.reject(new Error('no-webcrypto'));
     var enc = new TextEncoder();
@@ -1291,6 +1305,18 @@ textarea::placeholder,input::placeholder{color:#B7A691}
       .then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); });
   }
 
+  /* 후보를 첫 번째부터 차례로 시도하고, 하나라도 복호화되면 그 결과로 잠금을 푼다. */
+  function vaultUnlock(pw) {
+    var list = vaultCandidates(pw);
+    if (!list.length) return Promise.reject(new Error('empty'));
+    return list.reduce(function (chain, cand) {
+      return chain.catch(function (err) {
+        if (err && err.message === 'no-webcrypto') throw err;
+        return vaultDecrypt(cand);
+      });
+    }, Promise.reject(new Error('start')));
+  }
+
   vaultData = vaultRestore();
 
   function buildUnlock() {
@@ -1301,7 +1327,7 @@ textarea::placeholder,input::placeholder{color:#B7A691}
         '<p>봉우님과 비서만 보는 방입니다. 비밀번호를 넣으면 이 방의 내용이 열립니다.</p>' +
         '<form class="unlock-form" id="unlockForm" autocomplete="off" novalidate>' +
           '<div class="pw-wrap">' +
-            '<input class="pw-input" id="pwInput" type="password" inputmode="text" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="비밀번호" aria-label="비공개 방 비밀번호">' +
+            '<input class="pw-input" id="pwInput" type="password" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="비밀번호" aria-label="비공개 방 비밀번호">' +
             '<button class="pw-eye" id="pwEye" type="button" aria-label="비밀번호 보기" aria-pressed="false">👁️</button>' +
           '</div>' +
           '<button class="pw-go" id="pwGo" type="submit">잠금 해제</button>' +
