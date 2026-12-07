@@ -979,7 +979,7 @@ textarea::placeholder,input::placeholder{color:#B7A691}
         tags: ['입찰 실무', '영업 실무', '견적·사양 검토', '투찰 시뮬레이션'] }
     ];
     var cards = members.map(function (m) {
-      return '<div class="hero' + (m.p ? ' purple' : '') + '" style="margin-top:8px">' +
+      return '<div class="hero' + (m.p ? ' purple' : '') + '" style="margin-top:8px;align-items:flex-start">' +
           '<div class="ico" aria-hidden="true">' + m.emoji + '</div>' +
           '<div>' +
             '<h3>' + esc(m.name) + '</h3>' +
