@@ -224,6 +224,10 @@ main{display:flex;flex-direction:column;margin:auto 0;min-height:0}
 @media (min-width:360px) and (max-width:600px){
   .dock button,.dock a.docklink{flex:1 1 calc(20% - 4px)}
 }
+/* 아주 좁은 화면은 3칸 세 줄로 딱 맞춘다 */
+@media (max-width:359px){
+  .dock button,.dock a.docklink{flex:1 1 calc(33.333% - 4px)}
+}
 @media (max-width:380px){ .dock button{font-size:10px;padding:7px 1px} .dock button .di{font-size:15px} }
 
 .footnote{
