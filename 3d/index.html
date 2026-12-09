@@ -2792,8 +2792,8 @@ body.locked{overflow:hidden}
       var pp = papers(); pp.position.set(-0.55, 0, -0.28); g.add(pp);
       /* 작은 화분 */
       var pl = plant(0.5); pl.position.set(-1.18, 0, -0.34); g.add(pl);
-      /* 의자 */
-      var ch = makeChair(MAT.purpleLight); ch.position.set(0.42, 0, 1.02); ch.rotation.y = Math.PI + 0.55; g.add(ch);
+      /* 의자 (사장님 방향) */
+      var ch = makeChair(MAT.purpleLight); ch.position.set(0.42, 0, 1.02); ch.rotation.y = 0.32; g.add(ch);
       registerZone('office', g, new THREE.Vector3(-2.35, 2.15, -3.2));
       setRing('office', -1.35, -1.9, 0x9A7CF5, 1.45);
     })();
@@ -3308,7 +3308,7 @@ body.locked{overflow:hidden}
 
     var saecom = makeSaecom();
     saecom.position.set(-0.93, 0.46, -2.08);
-    saecom.rotation.y = Math.PI + 0.55;
+    saecom.rotation.y = 0.32;
     saecom.scale.setScalar(1.20);
     var saecomTag = makeNameTag('새콤한아이', 'rgba(107,78,230,0.88)');
     saecomTag.position.set(0, 1.88, 0);
@@ -3318,7 +3318,7 @@ body.locked{overflow:hidden}
 
     var bong = makeDot(0xFBF2E4, 0x6B4EE6, 0.9);
     bong.position.set(2.15, 0.46, -2.10);
-    bong.rotation.y = Math.PI + 0.52;
+    bong.rotation.y = 0.28;
     bong.scale.setScalar(1.12);
     var bongTag = makeNameTag('뽕 비서실장', 'rgba(34,30,48,0.86)');
     bongTag.position.set(0, 1.82, 0);
@@ -3328,7 +3328,7 @@ body.locked{overflow:hidden}
 
     var wabi = makeDot(0xEAF1E2, 0x4B8F5E, 0.9);
     wabi.position.set(4.60, 0.46, -0.35);
-    wabi.rotation.y = Math.PI + 0.30;
+    wabi.rotation.y = 0.15;
     wabi.scale.setScalar(1.12);
     var wabiTag = makeNameTag('와비', 'rgba(42,96,62,0.88)');
     wabiTag.position.set(0, 1.82, 0);
@@ -3336,12 +3336,12 @@ body.locked{overflow:hidden}
     wabi.traverse(function (o) { if (o.isMesh) { o.userData.room = 'team'; pickables.push(o); } });
     scene.add(wabi);
 
-    /* 뽕·와비 데스크 (서로 여유 있게 떨어뜨려 배치) */
+    /* 뽕·와비 데스크 (서로 여유 있게 떨어뜨려 배치, 의자는 사장님 방향) */
     (function teamDesks() {
       var g = group(0, 0, 0);
       [
-        { x: 2.15, z: -3.05, rotY: 0, chairRot: 0.52, monMode: 2 },
-        { x: 4.95, z: -1.25, rotY: -0.38, chairRot: 0.68, monMode: 1 }
+        { x: 2.15, z: -3.05, rotY: 0, chairRot: 0.28, monMode: 2 },
+        { x: 4.95, z: -1.25, rotY: -0.38, chairRot: 0.53, monMode: 1 }
       ].forEach(function (cfg, i) {
         var dg = new THREE.Group();
         dg.position.set(cfg.x, 0, cfg.z);
@@ -3356,7 +3356,7 @@ body.locked{overflow:hidden}
         var mg = mug(i ? 0xD9C8B3 : 0xF2E3CC); mg.position.set(0.55, 0, 0.05); dg.add(mg);
         var pp = papers(); pp.position.set(-0.52, 0, -0.15); dg.add(pp);
         var ch = makeChair(i ? MAT.fabric : MAT.fabricDeep);
-        ch.position.set(0, 0, 0.96); ch.rotation.y = Math.PI + cfg.chairRot; dg.add(ch);
+        ch.position.set(0, 0, 0.96); ch.rotation.y = cfg.chairRot; dg.add(ch);
         g.add(dg);
       });
       scene.add(g);
