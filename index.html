@@ -3454,7 +3454,7 @@ body.locked{overflow:hidden}
       if (e.target.closest && e.target.closest('.pin')) return;
       var key = pickAt(e.clientX, e.clientY);
       if (!key) return;
-      if (key === 'profile') { window.location.href = '../profile/'; return; }
+      if (key === 'profile') { window.location.href = './profile/'; return; }
       if (window.__bo && window.__bo.openRoom) window.__bo.openRoom(key);
     });
 
