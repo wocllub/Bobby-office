@@ -2780,22 +2780,23 @@ body.locked{overflow:hidden}
       zones[key].ring = rings[key];
     }
 
-    /* 1. 비서실 — 새콤한아이 중앙 데스크 (책상 앞에 두고 뒤 의자에 착석) */
+    /* 1. 비서실 — 새콤한아이 중앙 데스크 (사선으로 모니터를 바라보며 일하는 구도) */
+    var saecomGroup = group(-1.45, -2.55, -0.72);
     (function officeZone() {
-      var g = group(-1.35, -2.55, 0);
-      var desk = makeDesk(2.8, 1.30, { drawer: true });
+      var g = saecomGroup;
+      var desk = makeDesk(2.6, 1.25, { drawer: true });
       g.add(desk);
       var mon = makeMonitor(1.05, 0.68, 0);
-      mon.position.set(0.92, 1.20, 0.14); mon.rotation.y = Math.PI - 0.55; g.add(mon);
-      var kb = keyboard(); kb.position.set(-0.15, 0, -0.18); g.add(kb);
-      var mg = mug(0xF2E3CC); mg.position.set(0.35, 0, -0.10); g.add(mg);
-      var pp = papers(); pp.position.set(-0.75, 0, 0.12); g.add(pp);
+      mon.position.set(-0.28, 1.20, 0.24); mon.rotation.y = Math.PI - 0.18; g.add(mon);
+      var kb = keyboard(); kb.position.set(-0.08, 0, -0.14); g.add(kb);
+      var mg = mug(0xF2E3CC); mg.position.set(0.42, 0, -0.06); g.add(mg);
+      var pp = papers(); pp.position.set(0.65, 0, 0.18); g.add(pp);
       /* 작은 화분 */
-      var pl = plant(0.5); pl.position.set(-1.18, 0, 0.34); g.add(pl);
-      /* 의자 (책상 뒤에서 사장님 방향 착석) */
-      var ch = makeChair(MAT.purpleLight); ch.position.set(-0.15, 0, -0.95); ch.rotation.y = 0.28; g.add(ch);
+      var pl = plant(0.5); pl.position.set(-1.02, 0, 0.32); g.add(pl);
+      /* 의자 (책상 정면의 모니터를 사선으로 바라봄) */
+      var ch = makeChair(MAT.purpleLight); ch.position.set(0, 0, -0.95); ch.rotation.y = 0; g.add(ch);
       registerZone('office', g, new THREE.Vector3(-2.35, 2.15, -3.2));
-      setRing('office', -1.35, -2.55, 0x9A7CF5, 1.5);
+      setRing('office', -1.45, -2.55, 0x9A7CF5, 1.5);
     })();
 
     /* 2. 메모·일정 — 코르크 보드 데스크 */
@@ -3307,41 +3308,40 @@ body.locked{overflow:hidden}
     }
 
     var saecom = makeSaecom();
-    saecom.position.set(-1.50, 0.46, -3.50);
-    saecom.rotation.y = 0.28;
+    saecom.position.set(0, 0.46, -0.95);
+    saecom.rotation.y = -0.12;
     saecom.scale.setScalar(1.20);
     var saecomTag = makeNameTag('새콤한아이', 'rgba(107,78,230,0.88)');
     saecomTag.position.set(0, 1.88, 0);
     saecom.add(saecomTag);
     saecom.traverse(function (o) { if (o.isMesh) { o.userData.room = 'office'; pickables.push(o); } });
-    scene.add(saecom);
+    saecomGroup.add(saecom);
 
     var bong = makeDot(0xFBF2E4, 0x6B4EE6, 0.9);
-    bong.position.set(2.15, 0.46, -3.47);
-    bong.rotation.y = 0.22;
+    bong.position.set(0, 0.46, -0.92);
+    bong.rotation.y = -0.12;
     bong.scale.setScalar(1.12);
     var bongTag = makeNameTag('뽕 비서실장', 'rgba(34,30,48,0.86)');
     bongTag.position.set(0, 1.82, 0);
     bong.add(bongTag);
     bong.traverse(function (o) { if (o.isMesh) { o.userData.room = 'team'; pickables.push(o); } });
-    scene.add(bong);
 
     var wabi = makeDot(0xEAF1E2, 0x4B8F5E, 0.9);
-    wabi.position.set(5.29, 0.46, -1.70);
-    wabi.rotation.y = 0.15;
+    wabi.position.set(0, 0.46, -0.92);
+    wabi.rotation.y = -0.12;
     wabi.scale.setScalar(1.12);
     var wabiTag = makeNameTag('와비', 'rgba(42,96,62,0.88)');
     wabiTag.position.set(0, 1.82, 0);
     wabi.add(wabiTag);
     wabi.traverse(function (o) { if (o.isMesh) { o.userData.room = 'team'; pickables.push(o); } });
-    scene.add(wabi);
 
-    /* 뽕·와비 데스크 (각자 책상을 앞에 두고 뒤 의자에서 사장님 방향 착석) */
+    /* 뽕·와비 데스크 (사선 구도로 모니터를 바라보며 일하는 배치) */
     (function teamDesks() {
       var g = group(0, 0, 0);
+      var chars = [bong, wabi];
       [
-        { x: 2.15, z: -2.55, rotY: 0, chairRot: 0.22, monMode: 2 },
-        { x: 4.95, z: -0.85, rotY: -0.38, chairRot: 0.53, monMode: 1 }
+        { x: 2.15, z: -2.65, rotY: -0.78, monMode: 2 },
+        { x: 4.85, z: -0.95, rotY: -0.82, monMode: 1 }
       ].forEach(function (cfg, i) {
         var dg = new THREE.Group();
         dg.position.set(cfg.x, 0, cfg.z);
@@ -3349,14 +3349,15 @@ body.locked{overflow:hidden}
         var d = makeDesk(1.75, 1.0, { drawer: true });
         dg.add(d);
         var mon = makeMonitor(0.84, 0.52, cfg.monMode);
-        mon.position.set(0.60, 1.12, 0.12);
-        mon.rotation.y = Math.PI - 0.55;
+        mon.position.set(-0.26, 1.12, 0.22);
+        mon.rotation.y = Math.PI - 0.18;
         dg.add(mon);
-        var kb = keyboard(); kb.position.set(-0.08, 0, -0.15); dg.add(kb);
-        var mg = mug(i ? 0xD9C8B3 : 0xF2E3CC); mg.position.set(0.32, 0, -0.10); dg.add(mg);
-        var pp = papers(); pp.position.set(-0.52, 0, 0.12); dg.add(pp);
+        var kb = keyboard(); kb.position.set(-0.06, 0, -0.14); dg.add(kb);
+        var mg = mug(i ? 0xD9C8B3 : 0xF2E3CC); mg.position.set(0.36, 0, -0.06); dg.add(mg);
+        var pp = papers(); pp.position.set(0.50, 0, 0.16); dg.add(pp);
         var ch = makeChair(i ? MAT.fabric : MAT.fabricDeep);
-        ch.position.set(0, 0, -0.92); ch.rotation.y = cfg.chairRot; dg.add(ch);
+        ch.position.set(0, 0, -0.92); ch.rotation.y = 0; dg.add(ch);
+        dg.add(chars[i]);
         g.add(dg);
       });
       scene.add(g);
