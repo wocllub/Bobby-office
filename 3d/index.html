@@ -2793,7 +2793,7 @@ body.locked{overflow:hidden}
       /* 작은 화분 */
       var pl = plant(0.5); pl.position.set(-1.28, 0, -0.34); g.add(pl);
       /* 의자 */
-      var ch = makeChair(MAT.purpleLight); ch.position.set(0.42, 0, 1.05); ch.rotation.y = Math.PI; g.add(ch);
+      var ch = makeChair(MAT.purpleLight); ch.position.set(0.42, 0, 1.02); ch.rotation.y = Math.PI + 0.55; g.add(ch);
       registerZone('office', g, new THREE.Vector3(-0.85, 2.05, -2.9));
       setRing('office', 0.1, -1.9, 0x9A7CF5, 1.5);
     })();
@@ -3307,31 +3307,31 @@ body.locked{overflow:hidden}
     }
 
     var saecom = makeSaecom();
-    saecom.position.set(-0.85, 0.02, -1.75);
-    saecom.rotation.y = 0.25;
-    saecom.scale.setScalar(1.42);
+    saecom.position.set(0.52, 0.46, -2.13);
+    saecom.rotation.y = Math.PI + 0.55;
+    saecom.scale.setScalar(1.20);
     var saecomTag = makeNameTag('새콤한아이', 'rgba(107,78,230,0.88)');
-    saecomTag.position.set(0, 1.92, 0);
+    saecomTag.position.set(0, 1.88, 0);
     saecom.add(saecomTag);
     saecom.traverse(function (o) { if (o.isMesh) { o.userData.room = 'office'; pickables.push(o); } });
     scene.add(saecom);
 
     var bong = makeDot(0xFBF2E4, 0x6B4EE6, 0.9);
-    bong.position.set(1.85, 0.02, -1.85);
-    bong.rotation.y = -0.18;
-    bong.scale.setScalar(1.32);
+    bong.position.set(2.65, 0.46, -2.18);
+    bong.rotation.y = Math.PI + 0.52;
+    bong.scale.setScalar(1.12);
     var bongTag = makeNameTag('뽕 비서실장', 'rgba(34,30,48,0.86)');
-    bongTag.position.set(0, 1.85, 0);
+    bongTag.position.set(0, 1.82, 0);
     bong.add(bongTag);
     bong.traverse(function (o) { if (o.isMesh) { o.userData.room = 'team'; pickables.push(o); } });
     scene.add(bong);
 
     var wabi = makeDot(0xEAF1E2, 0x4B8F5E, 0.9);
-    wabi.position.set(3.35, 0.02, -1.55);
-    wabi.rotation.y = -0.35;
-    wabi.scale.setScalar(1.32);
+    wabi.position.set(4.45, 0.46, -2.08);
+    wabi.rotation.y = Math.PI + 0.62;
+    wabi.scale.setScalar(1.12);
     var wabiTag = makeNameTag('와비', 'rgba(42,96,62,0.88)');
-    wabiTag.position.set(0, 1.85, 0);
+    wabiTag.position.set(0, 1.82, 0);
     wabi.add(wabiTag);
     wabi.traverse(function (o) { if (o.isMesh) { o.userData.room = 'team'; pickables.push(o); } });
     scene.add(wabi);
@@ -3339,19 +3339,19 @@ body.locked{overflow:hidden}
     /* 뽕·와비 데스크 */
     (function teamDesks() {
       var g = group(0, 0, 0);
-      [[2.9, -3.15, 0], [5.0, -3.05, 0]].forEach(function (p, i) {
-        var d = makeDesk(2.0, 1.05, { drawer: true });
+      [[2.65, -3.15, 0.52], [4.45, -3.05, 0.62]].forEach(function (p, i) {
+        var d = makeDesk(1.75, 1.0, { drawer: true });
         d.position.set(p[0], 0, p[1]);
         g.add(d);
-        var mon = makeMonitor(0.92, 0.58, i ? 1 : 2);
-        mon.position.set(p[0] - 0.52, 1.16, p[1] - 0.2);
-        mon.rotation.y = 0.02 * (i ? -1 : 1);
+        var mon = makeMonitor(0.88, 0.55, i ? 1 : 2);
+        mon.position.set(p[0] - 0.35, 1.14, p[1] - 0.18);
+        mon.rotation.y = 0.04 * (i ? -1 : 1);
         g.add(mon);
         var kb = keyboard(); kb.position.set(p[0], 0, p[1] + 0.1); g.add(kb);
-        var mg = mug(i ? 0xD9C8B3 : 0xF2E3CC); mg.position.set(p[0] + 0.62, 0, p[1] + 0.05); g.add(mg);
-        var pp = papers(); pp.position.set(p[0] - 0.62, 0, p[1] - 0.15); g.add(pp);
+        var mg = mug(i ? 0xD9C8B3 : 0xF2E3CC); mg.position.set(p[0] + 0.55, 0, p[1] + 0.05); g.add(mg);
+        var pp = papers(); pp.position.set(p[0] - 0.52, 0, p[1] - 0.15); g.add(pp);
         var ch = makeChair(i ? MAT.fabric : MAT.fabricDeep);
-        ch.position.set(p[0], 0, p[1] + 0.95); ch.rotation.y = Math.PI; g.add(ch);
+        ch.position.set(p[0], 0, p[1] + 0.97); ch.rotation.y = Math.PI + p[2]; g.add(ch);
       });
       scene.add(g);
       g.traverse(function (o) { if (o.isMesh) { o.userData.room = 'team'; pickables.push(o); } });
@@ -3614,18 +3614,18 @@ body.locked{overflow:hidden}
       }
       applyCamera();
 
-      /* 캐릭터 아이들 애니메이션 */
-      var bobA = Math.sin(t * 1.5) * 0.022;
-      saecom.position.y = 0.02 + bobA;
-      saecom.userData.body.rotation.z = Math.sin(t * 1.1) * 0.018;
+      /* 캐릭터 아이들 애니메이션 (의자 좌판 위 착석) */
+      var bobA = Math.sin(t * 1.5) * 0.012;
+      saecom.position.y = 0.46 + bobA;
+      saecom.userData.body.rotation.z = Math.sin(t * 1.1) * 0.014;
       saecom.userData.arms[0].rotation.z = 0.35 + Math.sin(t * 1.6) * 0.14;
       saecom.userData.arms[1].rotation.z = -0.35 - Math.sin(t * 1.6 + 0.8) * 0.14;
       saecom.userData.cape.rotation.x = 0.06 + Math.sin(t * 1.2) * 0.03;
 
       [bong, wabi].forEach(function (c, i) {
         var ph = i * 1.7;
-        c.position.y = 0.02 + Math.sin(t * 1.35 + ph) * 0.028;
-        c.userData.body.rotation.z = Math.sin(t * 0.95 + ph) * 0.022;
+        c.position.y = 0.46 + Math.sin(t * 1.35 + ph) * 0.014;
+        c.userData.body.rotation.z = Math.sin(t * 0.95 + ph) * 0.016;
         c.userData.arms[0].rotation.z = 0.5 + Math.sin(t * 1.5 + ph) * 0.16;
         c.userData.arms[1].rotation.z = -0.5 - Math.sin(t * 1.5 + ph + 0.9) * 0.16;
         c.userData.hat.rotation.z = Math.sin(t * 1.3 + ph) * 0.05;
