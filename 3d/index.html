@@ -3280,22 +3280,60 @@ body.locked{overflow:hidden}
       return g;
     }
 
+    function makeNameTag(text, bgHex) {
+      var c = document.createElement('canvas');
+      c.width = 256; c.height = 72;
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = bgHex || 'rgba(28,24,42,0.82)';
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(8, 10, 240, 52, 26);
+      else ctx.rect(8, 10, 240, 52);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.38)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 28px "Noto Sans KR", Pretendard, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, 128, 37);
+      var tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      var mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+      var sp = new THREE.Sprite(mat);
+      sp.scale.set(1.35, 0.38, 1);
+      sp.renderOrder = 10;
+      return sp;
+    }
+
     var saecom = makeSaecom();
-    saecom.position.set(-1.95, 0.02, -2.72);
-    saecom.rotation.y = 0.22;
-    saecom.scale.setScalar(1.26);
+    saecom.position.set(-0.85, 0.02, -1.75);
+    saecom.rotation.y = 0.25;
+    saecom.scale.setScalar(1.42);
+    var saecomTag = makeNameTag('새콤한아이', 'rgba(107,78,230,0.88)');
+    saecomTag.position.set(0, 1.92, 0);
+    saecom.add(saecomTag);
+    saecom.traverse(function (o) { if (o.isMesh) { o.userData.room = 'office'; pickables.push(o); } });
     scene.add(saecom);
 
     var bong = makeDot(0xFBF2E4, 0x6B4EE6, 0.9);
-    bong.position.set(2.9, 0.02, -3.95);
-    bong.rotation.y = -0.28;
-    bong.scale.setScalar(1.14);
+    bong.position.set(1.85, 0.02, -1.85);
+    bong.rotation.y = -0.18;
+    bong.scale.setScalar(1.32);
+    var bongTag = makeNameTag('뽕 비서실장', 'rgba(34,30,48,0.86)');
+    bongTag.position.set(0, 1.85, 0);
+    bong.add(bongTag);
+    bong.traverse(function (o) { if (o.isMesh) { o.userData.room = 'team'; pickables.push(o); } });
     scene.add(bong);
 
     var wabi = makeDot(0xEAF1E2, 0x4B8F5E, 0.9);
-    wabi.position.set(5.0, 0.02, -3.75);
-    wabi.rotation.y = -0.42;
-    wabi.scale.setScalar(1.14);
+    wabi.position.set(3.35, 0.02, -1.55);
+    wabi.rotation.y = -0.35;
+    wabi.scale.setScalar(1.32);
+    var wabiTag = makeNameTag('와비', 'rgba(42,96,62,0.88)');
+    wabiTag.position.set(0, 1.85, 0);
+    wabi.add(wabiTag);
+    wabi.traverse(function (o) { if (o.isMesh) { o.userData.room = 'team'; pickables.push(o); } });
     scene.add(wabi);
 
     /* 뽕·와비 데스크 */
@@ -3320,7 +3358,7 @@ body.locked{overflow:hidden}
     })();
 
     /* ── 궤도 컨트롤 ──────────────────────────────────────── */
-    var target = new THREE.Vector3(0.1, 1.55, -1.2);
+    var target = new THREE.Vector3(0.45, 1.50, -1.1);
     var sph = new THREE.Spherical(20, 1.06, 0.52);
     var want = new THREE.Spherical(20, 1.06, 0.52);
     var defaults = { r: 20, phi: 1.06, theta: 0.52, fov: 38 };
@@ -3513,10 +3551,10 @@ body.locked{overflow:hidden}
       renderer.setSize(w, h, false);
       camera.aspect = aspect;
       var wide = aspect > 1.25;
-      defaults.r = wide ? (aspect > 1.9 ? 17.9 : 18.8) : 20.6;
-      defaults.phi = wide ? 1.05 : 1.18;
-      defaults.theta = wide ? 0.44 : 0.40;
-      defaults.fov = wide ? 38 : 52;
+      defaults.r = wide ? (aspect > 1.9 ? 17.9 : 18.8) : 22.8;
+      defaults.phi = wide ? 1.05 : 1.15;
+      defaults.theta = wide ? 0.44 : 0.38;
+      defaults.fov = wide ? 38 : 54;
       camera.fov = defaults.fov;
       camera.updateProjectionMatrix();
       pinData.forEach(function (p) {
