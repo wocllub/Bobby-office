@@ -676,6 +676,11 @@ textarea::placeholder,input::placeholder{color:#B7A691}
   .muse-banner .mb-acts{flex:0 0 auto;gap:5px}
   .muse-banner .mb-acts .mb-btn{flex:0 0 auto;height:26px;padding:0 8px;font-size:10px}
 }
+@media (max-width:380px){
+  .muse-banner{flex-wrap:wrap;gap:7px 9px}
+  .muse-banner .mb-acts{flex:1 1 100%}
+  .muse-banner .mb-acts .mb-btn{flex:1 1 0}
+}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
