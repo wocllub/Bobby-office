@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://wocllub.github.io/Bobby-office/sitemap.xml
+
+#DaumWebMasterTool:66c2cda4ca2aa5e51fa66a4d9c5483a5726d6f4468ce8dc081c8b2ef81be7329:B5EkreSpcB4xXMZcGTwTDQ==
