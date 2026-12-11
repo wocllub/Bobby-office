@@ -433,66 +433,6 @@ h1{
 }
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* ── Muse 초대 카드 ─────────────────────── */
-.muse-invite{
-  position:relative;
-  padding:15px 15px 13px;border-radius:20px;
-  background:
-    radial-gradient(120% 150% at 100% 0%, rgba(167,139,250,.22) 0%, rgba(167,139,250,0) 62%),
-    linear-gradient(150deg, rgba(32,28,62,.90) 0%, rgba(15,21,40,.94) 62%, rgba(12,17,30,.95) 100%);
-  border:1px solid rgba(167,139,250,.32);
-  box-shadow:0 26px 48px -36px rgba(0,0,0,.96), inset 0 1px 0 rgba(255,255,255,.06);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  animation:rise .55s cubic-bezier(.22,.7,.3,1) both;
-  overflow:hidden;
-}
-.muse-invite::before{
-  content:"";position:absolute;left:16%;right:16%;top:-1px;height:1px;
-  background:linear-gradient(90deg, rgba(167,139,250,0), rgba(167,139,250,.85), rgba(34,211,238,.7), rgba(34,211,238,0));
-}
-.muse-invite .mi-top{display:flex;align-items:flex-start;gap:12px}
-.muse-invite .mi-ico{
-  flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
-  background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.30);color:#C9B4FF;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
-}
-.muse-invite .mi-ico svg{width:19px;height:19px;display:block}
-.muse-invite .title{font-size:14px}
-.muse-invite .desc b{color:#D9C8FF;font-weight:700}
-.muse-invite .mi-acts{
-  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-  margin-top:12px;padding-top:11px;border-top:1px dashed rgba(126,160,214,.20);
-}
-.muse-invite .mi-code{
-  display:inline-flex;align-items:baseline;gap:7px;flex:1 1 auto;min-width:0;
-}
-.muse-invite .mi-code i{
-  font-style:normal;font-family:var(--mono);font-size:8.5px;font-weight:700;
-  letter-spacing:.2em;text-transform:uppercase;color:#8199B6;
-}
-.muse-invite .mi-code b{
-  font-family:var(--mono);font-size:14.5px;font-weight:700;letter-spacing:.14em;color:#CFBBFF;
-  text-shadow:0 0 18px rgba(167,139,250,.6);
-}
-.muse-invite .mi-go{
-  flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
-  height:28px;padding:0 11px;border-radius:999px;text-decoration:none;
-  font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.02em;
-  color:#F3EEFF;border:1px solid rgba(167,139,250,.45);
-  background:linear-gradient(160deg, rgba(139,104,246,.92), rgba(91,63,208,.92));
-  box-shadow:0 10px 22px -16px rgba(120,90,255,.95), inset 0 1px 0 rgba(255,255,255,.18);
-  transition:transform .16s ease, box-shadow .18s ease, background .18s ease;
-}
-.muse-invite .mi-go svg{width:11px;height:11px}
-.muse-invite .mi-go:hover{transform:translateY(-1px);box-shadow:0 0 20px -6px rgba(167,139,250,.85), inset 0 1px 0 rgba(255,255,255,.22)}
-.muse-invite .mi-go:active{transform:scale(.98)}
-.muse-invite .mi-go:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(167,139,250,.35)}
-@media (max-width:400px){
-  .muse-invite{padding:13px 13px 12px}
-  .muse-invite .title{font-size:13px}
-  .muse-invite .mi-code b{font-size:13.5px}
-}
-
 /* ── 등장 애니메이션 ───────────────────────── */
 .card:nth-child(1){animation-delay:.10s}
 .card:nth-child(2){animation-delay:.15s}
@@ -638,31 +578,6 @@ h1{
 
   </nav>
 
-  <div class="rule" aria-hidden="true"><span>Invite</span></div>
-
-  <section class="muse-invite" aria-label="Muse 초대">
-    <div class="mi-top">
-      <span class="mi-ico" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.6 4.9.4-3.7 3.2 1.1 4.8L12 13.6 7.8 16.2l1.1-4.8L5.2 8.2l4.9-.4L12 3.2z"/><path d="M12 18.4v2.4"/><path d="M9.4 20.8h5.2"/></svg>
-      </span>
-      <div class="body">
-        <span class="title">Muse 초대 · Meta의 개인 AI 에이전트</span>
-        <span class="desc">초대 링크로 가입하면 <b>무료 2달치</b> 혜택 — 가입 후 <b>48시간 안에</b> 설정에서 코드를 넣으면 서로 <b>Muse 토큰 10억 개</b>를 받습니다.</span>
-      </div>
-    </div>
-    <div class="mi-acts">
-      <span class="mi-code"><i>code</i><b>OPG998</b></span>
-      <button class="copy" id="copyMuse" type="button" aria-label="Muse 추천 코드 OPG998 복사">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5.5 15V6a2.5 2.5 0 0 1 2.5-2.5h8"/></svg>
-        <span>복사</span>
-      </button>
-      <a class="mi-go" href="https://muse.ai/join" target="_blank" rel="noopener noreferrer" aria-label="Muse 가입 페이지 열기 (새 창)">
-        muse.ai/join
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
-      </a>
-    </div>
-  </section>
-
   <div class="rule" aria-hidden="true"><span>Awards</span></div>
 
   <section class="awards" aria-label="수상 이력">
@@ -744,64 +659,6 @@ h1{
   // 키보드 접근성: Enter/Space로도 복사
   btn.addEventListener('keydown', function(e){
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); }
-  });
-})();
-</script>
-<script>
-(function(){
-  var CODE = 'OPG998';
-  var btn = document.getElementById('copyMuse');
-  if (!btn) return;
-  var toastEl = document.getElementById('toast');
-  var timer;
-
-  function show(msg){
-    if (!toastEl) return;
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
-    clearTimeout(timer);
-    timer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
-  }
-
-  function fallback(){
-    var t = document.createElement('textarea');
-    t.value = CODE;
-    t.setAttribute('readonly','');
-    t.style.position = 'fixed';
-    t.style.top = '-1000px';
-    t.style.opacity = '0';
-    document.body.appendChild(t);
-    t.select();
-    var ok = false;
-    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
-    document.body.removeChild(t);
-    return ok;
-  }
-
-  function done(){
-    btn.classList.add('done');
-    btn.querySelector('span').textContent = '복사됨';
-    show('추천 코드 OPG998을 복사했어요');
-    setTimeout(function(){
-      btn.classList.remove('done');
-      btn.querySelector('span').textContent = '복사';
-    }, 2000);
-  }
-
-  function failed(){
-    show('추천 코드: OPG998');
-  }
-
-  btn.addEventListener('click', function(e){
-    e.preventDefault();
-    e.stopPropagation();
-    if (navigator.clipboard && window.isSecureContext){
-      navigator.clipboard.writeText(CODE).then(done, function(){
-        if (fallback()) done(); else failed();
-      });
-    } else {
-      if (fallback()) done(); else failed();
-    }
   });
 })();
 </script>
