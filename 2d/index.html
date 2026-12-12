@@ -1685,7 +1685,8 @@ textarea::placeholder,input::placeholder{color:#B7A691}
       if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
     });
     $$('.pin').forEach(function (h) {
-      h.classList.toggle('on', h.getAttribute('data-room') === key);
+      /* 방을 닫은 뒤(key=null) data-room이 없는 프로필 핀이 켜지지 않도록 key가 있을 때만 */
+      h.classList.toggle('on', !!key && h.getAttribute('data-room') === key);
     });
   }
 
