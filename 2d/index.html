@@ -127,6 +127,23 @@ main{display:flex;flex-direction:column;margin:auto 0;min-height:0}
   .pin:hover .taglabel{background:#fff;border-color:#D9C9F5;color:var(--purple-deep)}
 }
 .pin:active .dot{transform:scale(.96)}
+/* Claude Duet 자리 — 일러스트 위에 얹은 작은 캐릭터 */
+.duetseat{
+  position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:0;border:0;background:transparent;cursor:pointer;z-index:5;
+  -webkit-tap-highlight-color:transparent;
+}
+.duetseat svg{display:block;filter:drop-shadow(0 6px 8px rgba(70,45,20,.18));transition:transform .28s cubic-bezier(.2,.8,.3,1)}
+.duetseat .duettag{
+  font-size:11px;font-weight:700;color:#fff;white-space:nowrap;
+  background:rgba(201,100,66,.92);border:1px solid rgba(255,255,255,.5);
+  padding:3px 9px;border-radius:999px;box-shadow:0 8px 16px -12px rgba(90,60,30,.85);
+}
+@media (hover:hover){ .duetseat:hover svg{transform:translateY(-3px) scale(1.05)} }
+.duetseat:focus-visible{outline:none}
+.duetseat:focus-visible .duettag{box-shadow:0 0 0 4px rgba(217,119,87,.45)}
+@media (max-width:560px){ .duetseat svg{width:50px;height:48px} .duetseat .duettag{font-size:9.5px;padding:2px 7px} }
 .pin:focus-visible{outline:none}
 .pin:focus-visible .dot{box-shadow:0 0 0 4px rgba(107,78,230,.5),0 12px 24px -14px rgba(70,45,20,.7)}
 .pin.on .dot{background:linear-gradient(160deg,#8468F3,#5B3FD0);border-color:#4B34B4;color:#fff}
@@ -760,6 +777,28 @@ textarea::placeholder,input::placeholder{color:#B7A691}
         <a class="pin" href="https://wocllub.github.io/Bobby-office/profile/" target="_blank" rel="noopener noreferrer" aria-label="프로필 랜딩페이지 (새 창에서 열림)" style="--x:62.5%;--y:11%;--d:4.8s">
           <span class="dot" aria-hidden="true">👤</span><span class="taglabel">프로필</span>
         </a>
+
+        <button class="duetseat" type="button" data-room="team" aria-label="Claude Duet 자리 — 비서팀 소개 열기" style="--x:22%;--y:72%">
+          <svg viewBox="0 0 96 92" width="72" height="69" aria-hidden="true" focusable="false">
+            <ellipse cx="48" cy="86" rx="34" ry="5" fill="rgba(70,45,20,.22)"/>
+            <rect x="14" y="58" width="68" height="8" rx="3" fill="#B97A45"/>
+            <rect x="20" y="66" width="5" height="18" fill="#7A4C2A"/><rect x="71" y="66" width="5" height="18" fill="#7A4C2A"/>
+            <ellipse cx="48" cy="44" rx="20" ry="19" fill="#F6E8DC"/>
+            <path d="M30 50 q18 12 36 0 v8 h-36z" fill="#D94A3D"/>
+            <path d="M31 36 q17 6 34 0" stroke="#D97757" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <circle cx="41" cy="44" r="2.4" fill="#1E1B22"/><circle cx="55" cy="44" r="2.4" fill="#1E1B22"/>
+            <path d="M44 49 q4 3 8 0" stroke="#1E1B22" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <path d="M30 30 q14 -24 34 -6 l-2 6 q-16 -6 -32 0z" fill="#D94A3D"/>
+            <rect x="29" y="27" width="37" height="6" rx="3" fill="#FFFDF8"/>
+            <circle cx="66" cy="16" r="4" fill="#FFFDF8"/>
+            <rect x="36" y="50" width="24" height="8" rx="1.5" fill="#8E949C"/>
+            <g transform="translate(78 40)" stroke="#D97757" stroke-width="3.2" stroke-linecap="round">
+              <line x1="0" y1="-7" x2="0" y2="7"/><line x1="-7" y1="0" x2="7" y2="0"/>
+              <line x1="-5" y1="-5" x2="5" y2="5"/><line x1="-5" y1="5" x2="5" y2="-5"/>
+            </g>
+          </svg>
+          <span class="duettag">Claude Duet</span>
+        </button>
       </div>
     </div>
 
@@ -784,7 +823,7 @@ textarea::placeholder,input::placeholder{color:#B7A691}
       <a class="docklink" href="https://wocllub.github.io/Bobby-office/profile/" target="_blank" rel="noopener noreferrer" aria-label="프로필 랜딩페이지 (새 창에서 열림)"><span class="di" aria-hidden="true">👤</span><span class="lbl">프로필</span></a>
     </nav>
 
-    <p class="footnote">파일 하나로 어디서든 열리는 오피스 · 비서팀 3인과 여덟 개의 방, 메모·일정·비서실·생활·자산은 비밀번호로 잠근 비공개 공간입니다</p>
+    <p class="footnote">파일 하나로 어디서든 열리는 오피스 · 비서팀 4인과 여덟 개의 방, 메모·일정·비서실·생활·자산은 비밀번호로 잠근 비공개 공간입니다</p>
   </main>
 </div>
 
@@ -1138,7 +1177,10 @@ textarea::placeholder,input::placeholder{color:#B7A691}
         tags: ['비서실 총괄', '와사비 업무', '입찰·영업 실무', '리서치·기획'] },
       { emoji: '🛡️', name: '뽕순이', tone: 'Muse · 봉우님 비서', p: false,
         desc: '보안 침해사고를 매일 모니터링하고, 일정·이동 안내와 글쓰기·책 집필 보조, 링크드인 게시를 맡습니다.',
-        tags: ['보안 모니터링', '일정·이동 안내', '글쓰기·집필', '링크드인 게시'] }
+        tags: ['보안 모니터링', '일정·이동 안내', '글쓰기·집필', '링크드인 게시'] },
+      { emoji: '✳️', name: 'Claude Duet', tone: 'Claude · 봉우님 비서', p: false,
+        desc: '견적 요청·비교와 입찰 서류 검토, 메일·일정 확인을 돕고, AI 보안 공부 코치와 업무용 웹 도구 만들기를 함께 합니다.',
+        tags: ['견적·입찰 서류', '메일·일정 확인', 'AI 보안 코치', '도구 만들기'] }
     ];
     var cards = members.map(function (m) {
       return '<div class="hero' + (m.p ? ' purple' : '') + '" style="margin-top:8px;align-items:flex-start">' +
@@ -1159,11 +1201,11 @@ textarea::placeholder,input::placeholder{color:#B7A691}
         '<div class="hero purple">' +
           '<div class="ico" aria-hidden="true">🤝</div>' +
           '<div>' +
-            '<h3>세 사람이 나눠 지키는 오피스</h3>' +
-            '<p>봉우님의 일과 생활을 세 명의 AI 비서가 역할을 나눠 맡습니다. 회사 업무와 개인 생활, 입찰과 리서치까지 — 아침저녁으로 문안 인사를 드립니다.</p>' +
+            '<h3>네 사람이 나눠 지키는 오피스</h3>' +
+            '<p>봉우님의 일과 생활을 네 명의 AI 비서가 역할을 나눠 맡습니다. 회사 업무와 개인 생활, 입찰과 리서치까지 — 아침저녁으로 문안 인사를 드립니다.</p>' +
           '</div>' +
         '</div>' +
-        '<div class="tags"><span class="tag">하늘에이아이</span><span class="tag">㈜와사비</span><span class="tag p">3인 체제</span></div>' +
+        '<div class="tags"><span class="tag">하늘에이아이</span><span class="tag">㈜와사비</span><span class="tag p">4인 체제</span></div>' +
       '</section>' +
       '<section class="block">' +
         '<div class="block-head"><h3>구성원</h3><span class="hint">역할 분담</span></div>' +
@@ -1181,7 +1223,7 @@ textarea::placeholder,input::placeholder{color:#B7A691}
         '</div>' +
       '</section>' +
       '<section class="block">' +
-        '<div class="quote">한 사람이 다 하던 일을 셋이 나눠 맡습니다. 봉우님은 결정만 하시면 됩니다.<small>— 🤝 비서팀</small></div>' +
+        '<div class="quote">한 사람이 다 하던 일을 넷이 나눠 맡습니다. 봉우님은 결정만 하시면 됩니다.<small>— 🤝 비서팀</small></div>' +
       '</section>';
   }
 
@@ -1574,7 +1616,7 @@ textarea::placeholder,input::placeholder{color:#B7A691}
     life:   { emoji: '🏠', title: '생활·자산·청약', eyebrow: 'LIFE &amp; ASSETS', sub: '봉우님 전용 비공개 공간', build: function () { return buildPrivate('life'); }, mount: mountPrivate },
     weather:{ emoji: '🌤️', title: '날씨', eyebrow: 'WEATHER &amp; AIR', sub: '서울의 지금 하늘과 이번 주 예보, 공기까지', build: buildWeather },
     ai:     { emoji: '🤖', title: 'AI 사용량', eyebrow: 'AI USAGE &amp; PLANS', sub: 'ChatGPT·Claude·Gemini·Lovable·Genspark 구독과 사용량', build: buildAiUsage, mount: mountAiUsage },
-    team:   { emoji: '🤝', title: '비서팀', eyebrow: 'AI SECRETARY TEAM', sub: '새콤한아이 · 뽕 비서실장 · 뽕순이, 세 명의 비서', build: buildTeam }
+    team:   { emoji: '🤝', title: '비서팀', eyebrow: 'AI SECRETARY TEAM', sub: '새콤한아이 · 뽕 비서실장 · 뽕순이 · Claude Duet, 네 명의 비서', build: buildTeam }
   };
 
   /* ── 호버 미리보기 내용 ─────────────────────────────── */
@@ -1644,13 +1686,14 @@ textarea::placeholder,input::placeholder{color:#B7A691}
   }
 
   function previewTeam() {
-    return '<p class="hc-lead">새콤한아이 · 뽕 비서실장 · 뽕순이 — 세 명이 회사 업무와 입찰·영업, 보안 모니터링과 생활을 나눠 맡습니다.</p>' +
+    return '<p class="hc-lead">새콤한아이 · 뽕 비서실장 · 뽕순이 · Claude Duet — 네 명이 회사 업무와 입찰·영업, 보안 모니터링과 생활을 나눠 맡습니다.</p>' +
       '<ul class="hc-list">' +
         pvItem('🍊 새콤한아이', '하늘에이아이 업무 · 일정 · 콘텐츠 · 생활') +
         pvItem('🎩 뽕 비서실장', '비서실 총괄 · 와사비 입찰·영업 실무') +
         pvItem('🛡️ 뽕순이', '보안 모니터링 · 일정·집필 · 링크드인') +
+        pvItem('✳️ Claude Duet', '견적·입찰 서류 · 메일·일정 · AI 보안 코치') +
       '</ul>' +
-      '<div class="hc-chips"><span class="hc-chip p">매일 9시 · 5시 인사</span><span class="hc-chip">3인 체제</span></div>';
+      '<div class="hc-chips"><span class="hc-chip p">매일 9시 · 5시 인사</span><span class="hc-chip">4인 체제</span></div>';
   }
 
   var PREVIEWS = {
@@ -1661,7 +1704,7 @@ textarea::placeholder,input::placeholder{color:#B7A691}
     life:    { badge: '비공개', html: previewLocked },
     weather: { badge: '서울 기준', html: previewWeather },
     ai:      { badge: '5종 구독', html: previewAi },
-    team:    { badge: '3인 체제', html: previewTeam }
+    team:    { badge: '4인 체제', html: previewTeam }
   };
 
   /* ── 시트 열기/닫기 ─────────────────────────────────── */
