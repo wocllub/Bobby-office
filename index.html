@@ -1028,7 +1028,7 @@ body.locked{overflow:hidden}
     <div class="scene-msg" id="sceneMsg">
       <div class="spin" aria-hidden="true"></div>
       <h3>3D 사무실을 준비하고 있습니다</h3>
-      <p>우드 바닥과 창가, 세 명의 산타 비서를 불러오는 중입니다.</p>
+      <p>우드 바닥과 창가, 네 명의 산타 비서를 불러오는 중입니다.</p>
     </div>
   </div>
 
@@ -1914,7 +1914,7 @@ body.locked{overflow:hidden}
   }
 
   function previewTeam() {
-    return '<p class="hc-lead">새콤한아이 · 뽕 비서실장 · 와비 — 세 명이 회사 업무와 입찰, 생활을 나눠 맡습니다.</p>' +
+    return '<p class="hc-lead">새콤한아이 · 뽕 비서실장 · 와비 · 뽕순이 — 네 명이 회사 업무와 입찰, 보안 모니터링과 생활을 나눠 맡습니다.</p>' +
       '<ul class="hc-list">' +
         pvItem('🍊 새콤한아이', '하늘에이아이 업무 · 일정 · 콘텐츠 · 생활') +
         pvItem('🎩 뽕 비서실장', '비서실 총괄 · 와사비 업무 · 입찰 브리핑') +
@@ -3634,6 +3634,50 @@ body.locked{overflow:hidden}
         dg.add(chars[i]);
         g.add(dg);
       });
+      scene.add(g);
+      g.traverse(function (o) { if (o.isMesh) { o.userData.room = 'team'; pickables.push(o); } });
+    })();
+
+    /* 뽕순이 복층 보안 관제실 — raised deck + desk + character */
+    (function ppongsuniLoft() {
+      var g = group(6.75, -1.15, -0.82);
+      g.add(box(3.1, 0.18, 2.5, MAT.wood, 0, 0.62, 0));
+      [[-1.4, -1.1], [1.4, -1.1], [-1.4, 1.1], [1.4, 1.1]].forEach(function (p) {
+        g.add(cyl(0.06, 0.06, 0.62, 10, MAT.darkwood, p[0], 0.31, p[1]));
+      });
+      g.add(box(1.0, 0.14, 0.42, MAT.woodLight, -0.9, 0.45, 1.42));
+      g.add(box(1.0, 0.14, 0.42, MAT.woodLight, -0.9, 0.29, 1.78));
+      g.add(box(1.0, 0.14, 0.42, MAT.woodLight, -0.9, 0.13, 2.14));
+      var rail = cyl(0.03, 0.03, 3.0, 8, MAT.gold, 0, 1.42, -1.18);
+      rail.rotation.z = Math.PI / 2; g.add(rail);
+      [-1.45, 0, 1.45].forEach(function (x) {
+        g.add(cyl(0.025, 0.025, 0.72, 8, MAT.gold, x, 1.06, -1.18));
+      });
+      g.add(box(2.3, 1.1, 0.08, M(0x16283F, { roughness: 0.55 }), 0, 2.25, -1.08));
+      [[-0.75, 2.45, 0xE24B44], [-0.25, 2.2, 0xF2C14E], [0.3, 2.5, 0x54C9A8], [0.8, 2.15, 0xE24B44], [0.05, 1.95, 0x7FB2E5]].forEach(function (p) {
+        g.add(sph(0.055, M(p[2], { roughness: 0.35 }), p[0], p[1], -1.0, 10));
+      });
+      var dg = new THREE.Group();
+      dg.position.set(0, 0.71, 0.05);
+      dg.add(makeDesk(1.75, 1.0, { drawer: true }));
+      var mon = makeMonitor(0.84, 0.52, 2);
+      mon.position.set(-0.26, 1.12, 0.22);
+      mon.rotation.y = Math.PI - 0.18;
+      dg.add(mon);
+      var kb = keyboard(); kb.position.set(-0.06, 0, -0.14); dg.add(kb);
+      var mg = mug(0xF2E3CC); mg.position.set(0.36, 0, -0.06); dg.add(mg);
+      var pp = papers(); pp.position.set(0.50, 0, 0.16); dg.add(pp);
+      var ch = makeChair(MAT.fabricDeep);
+      ch.position.set(0, 0, -0.92); dg.add(ch);
+      var ppong = makeDot(0xF3D9A4, 0x1F3A5F, 0.9);
+      ppong.position.set(0, 0.46, -0.92);
+      ppong.rotation.y = -0.12;
+      ppong.scale.setScalar(1.12);
+      var ppongTag = makeNameTag('뽕순이', 'rgba(31,58,95,0.9)');
+      ppongTag.position.set(0, 1.82, 0);
+      ppong.add(ppongTag);
+      dg.add(ppong);
+      g.add(dg);
       scene.add(g);
       g.traverse(function (o) { if (o.isMesh) { o.userData.room = 'team'; pickables.push(o); } });
     })();
