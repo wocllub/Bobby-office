@@ -76,7 +76,7 @@ main{display:flex;flex-direction:column;margin:auto 0;min-height:0}
 @media (max-width:430px){ .clock{font-size:11px;padding:6px 9px} .masthead h1{font-size:17px} .seal{width:42px;height:42px;font-size:21px} }
 
 /* ── map ────────────────────────────────── */
-.mapframe{position:relative;width:min(100%,720px,calc((100dvh - 258px) * 1.2496));margin:0 auto}
+.mapframe{position:relative;width:min(100%,720px,calc((100dvh - 300px) * 1.2496));margin:0 auto}
 @supports not (height: 100dvh){ .mapframe{width:min(100%,720px)} }
 .map{
   position:relative;width:100%;aspect-ratio:1402 / 1122;border-radius:26px;
@@ -280,6 +280,92 @@ main{display:flex;flex-direction:column;margin:auto 0;min-height:0}
   width:min(100%,720px);margin:12px auto 0;text-align:center;
   font-size:11px;color:#A5947F;letter-spacing:.02em;line-height:1.6;
 }
+
+/* ── 방문자 카운터 · 방명록 ───────────────── */
+.visbar{
+  display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;
+  width:min(100%,720px);margin:14px auto 0;
+}
+.visb-count{
+  display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+  padding:6px 12px;border-radius:999px;
+  background:rgba(255,253,249,.92);border:1px solid var(--line);
+  box-shadow:inset 0 1px 0 #fff,0 10px 20px -16px rgba(120,86,50,.7);
+  font-size:11.5px;color:var(--ink-soft);letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;
+}
+.visb-count .ve{font-size:12.5px;line-height:1}
+.visb-count b{color:var(--purple-deep);font-weight:800;letter-spacing:0}
+.visb-count .vsep{width:1px;height:11px;background:var(--line);flex:0 0 auto}
+.visb-gb{
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  padding:6px 13px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(107,78,230,.4);
+  background:linear-gradient(160deg,#8468F3,#5B3FD0);color:#fff;
+  font-size:11.5px;font-weight:700;letter-spacing:-.01em;
+  box-shadow:0 10px 20px -15px rgba(76,48,180,.95);
+  transition:filter .18s ease,transform .15s ease;
+}
+.visb-gb:hover{filter:brightness(1.07)}
+.visb-gb:active{transform:translateY(1px)}
+.visb-gb:focus-visible{outline:2px solid rgba(107,78,230,.6);outline-offset:2px}
+@media (max-width:430px){
+  .visbar{gap:6px;margin-top:12px}
+  .visb-count{font-size:10.5px;padding:5px 10px;gap:6px}
+  .visb-count .ve{font-size:11px}
+  .visb-gb{font-size:10.5px;padding:5px 11px}
+}
+
+/* 방명록 모달 */
+.gback{
+  position:fixed;inset:0;z-index:70;background:rgba(48,36,26,.44);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  opacity:0;transition:opacity .26s ease;
+}
+.gback[hidden],.gbsheet[hidden]{display:none !important}
+.gback.show{opacity:1}
+.gbsheet{
+  position:fixed;z-index:80;left:50%;top:50%;
+  width:min(420px,calc(100% - 28px));max-height:min(88dvh,560px);overflow:auto;
+  padding:20px 20px 18px;border-radius:22px;
+  background:linear-gradient(180deg,#FFFDF9,#FBF7F1);
+  border:1px solid #ECE0CD;
+  box-shadow:0 34px 80px -28px rgba(90,64,40,.55);
+  transform:translate(-50%,-46%);opacity:0;
+  transition:opacity .26s ease,transform .28s cubic-bezier(.2,.8,.3,1);
+}
+.gbsheet.show{opacity:1;transform:translate(-50%,-50%)}
+.gbsheet-head{display:flex;align-items:flex-start;gap:11px}
+.gbemoji{
+  flex:0 0 auto;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;
+  font-size:19px;background:linear-gradient(150deg,#8468F3,#5B3FD0);
+  box-shadow:0 10px 20px -12px rgba(76,48,180,.85),inset 0 1px 0 rgba(255,255,255,.4);
+}
+.gbsheet-head .eyebrow{font-size:9.5px;font-weight:800;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.gbsheet-head h2{margin:2px 0 0;font-size:16.5px;letter-spacing:-.02em}
+.gbsheet-head p.sub{margin:4px 0 0;font-size:11.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.gbclose{margin-left:auto;flex:0 0 auto;width:30px;height:30px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-soft);font-size:13px;cursor:pointer;line-height:1}
+.gbclose:hover{background:var(--cream-2)}
+.gbstats{
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  margin:15px 0 0;padding:11px 12px;border-radius:14px;
+  background:linear-gradient(180deg,#F7F2FF,#F3EEFB);border:1px solid #E4DAFA;
+  font-size:11.5px;color:#5B4A86;font-variant-numeric:tabular-nums;
+}
+.gbstats b{color:var(--purple-deep);font-weight:800;font-size:13px;letter-spacing:0}
+.gbstats .vsep{width:1px;height:11px;background:#DCCFF7;flex:0 0 auto}
+.gbbtn{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  margin:12px 0 0;padding:12px 16px;border-radius:14px;
+  background:linear-gradient(160deg,#8468F3,#5B3FD0);color:#fff;text-decoration:none;
+  font-size:13px;font-weight:800;letter-spacing:-.01em;
+  box-shadow:0 16px 30px -18px rgba(76,48,180,1);
+  transition:filter .18s ease,transform .15s ease;
+}
+.gbbtn:hover{filter:brightness(1.06)}
+.gbbtn:active{transform:translateY(1px)}
+.gbbtn:focus-visible{outline:2px solid rgba(107,78,230,.6);outline-offset:2px}
+.gbnote{margin:9px 0 0;text-align:center;font-size:10.5px;color:var(--muted);line-height:1.5}
 
 /* ── scrim + sheet ──────────────────────── */
 .scrim{
@@ -677,6 +763,15 @@ textarea::placeholder,input::placeholder{color:#B7A691}
       </div>
     </div>
 
+    <div class="visbar" role="group" aria-label="방문자 현황과 방명록">
+      <div class="visb-count" id="visCount" title="누적 방문자 — 사람과 AI 에이전트를 나눠 셉니다">
+        <span><span class="ve" aria-hidden="true">👤</span> 사람 <b id="visHuman">—</b></span>
+        <span class="vsep" aria-hidden="true"></span>
+        <span><span class="ve" aria-hidden="true">🤖</span> 에이전트 <b id="visAgent">—</b></span>
+      </div>
+      <button class="visb-gb" id="gbOpen" type="button" aria-haspopup="dialog"><span aria-hidden="true">👣</span> 방명록</button>
+    </div>
+
     <nav class="dock" aria-label="방 바로가기">
       <button type="button" data-room="memo" aria-label="메모·일정 (비공개)"><span class="di" aria-hidden="true">📝</span><span class="lbl">메모·일정<span class="lk" aria-hidden="true">🔒</span></span></button>
       <button type="button" data-room="office" aria-label="비서실 (비공개)"><span class="di" aria-hidden="true">💼</span><span class="lbl">비서실<span class="lk" aria-hidden="true">🔒</span></span></button>
@@ -707,6 +802,27 @@ textarea::placeholder,input::placeholder{color:#B7A691}
     <button class="close" id="closeBtn" type="button" aria-label="닫기">✕</button>
   </div>
   <div class="sheet-body" id="sheetBody"></div>
+</section>
+
+<div class="gback" id="gbBack" hidden></div>
+
+<section class="gbsheet" id="gbSheet" role="dialog" aria-modal="true" aria-labelledby="gbTitle" hidden>
+  <div class="gbsheet-head">
+    <div class="gbemoji" aria-hidden="true">👣</div>
+    <div>
+      <div class="eyebrow">VISITOR BOOK</div>
+      <h2 id="gbTitle">방문자 방명록</h2>
+      <p class="sub">뮤즈·피클·지인, 그리고 AI 에이전트까지 — 다녀간 흔적을 한 줄 남겨 주세요</p>
+    </div>
+    <button class="gbclose" id="gbClose" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="gbstats" aria-label="누적 방문자">
+    <span><span aria-hidden="true">👤</span> 사람 <b id="gbmHuman">—</b></span>
+    <span class="vsep" aria-hidden="true"></span>
+    <span><span aria-hidden="true">🤖</span> 에이전트 <b id="gbmAgent">—</b></span>
+  </div>
+  <a class="gbbtn" id="gbForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdq05eHuVRiA4FvhUC-RTO-nEOnEKRANA22N8wK4VkzOM1J-w/viewform" target="_blank" rel="noopener noreferrer">구글 폼으로 방명록 남기기 <span aria-hidden="true">→</span></a>
+  <p class="gbnote">새 창에서 열립니다 · 로그인 없이 작성 · 사람 / AI 에이전트 구분 선택</p>
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1851,6 +1967,119 @@ textarea::placeholder,input::placeholder{color:#B7A691}
     startY = null;
     if (dy > 90) closeSheet();
   });
+
+
+  /* ── 방문자 카운터(사람 / AI 에이전트) + 방명록 ────────── */
+  (function () {
+    var COUNT_API = 'https://abacus.jasoncameron.dev';   /* 무료·무로그인·CORS 지원 카운터 */
+    var COUNT_NS = 'bobby-office-bongwoo';
+    var COUNT_KEY = { human: 'visitors-human', agent: 'visitors-agent' };
+    var VISIT_KEY = 'bo.visitor.v1';                     /* 한 방문(세션)에 한 번만 집계 */
+    var visCount = document.getElementById('visCount');
+    var visHuman = document.getElementById('visHuman');
+    var visAgent = document.getElementById('visAgent');
+    var gbHuman = document.getElementById('gbmHuman');
+    var gbAgent = document.getElementById('gbmAgent');
+
+    function fmtNum(n) {
+      var v = Number(n);
+      if (!isFinite(v)) return '—';
+      try { return v.toLocaleString('ko-KR'); } catch (e) { return String(v); }
+    }
+    function paint(kind, value) {
+      var t = fmtNum(value);
+      if (kind === 'agent') { if (visAgent) visAgent.textContent = t; if (gbAgent) gbAgent.textContent = t; }
+      else { if (visHuman) visHuman.textContent = t; if (gbHuman) gbHuman.textContent = t; }
+    }
+    function flagDead() {
+      if (visCount) visCount.title = '방문자 집계 서버에 연결하지 못했습니다 — 잠시 후 새로고침하면 다시 시도합니다';
+    }
+    /* 헤드리스·자동화·AI 에이전트 흔적 판별 */
+    function looksAutomated() {
+      try { if (window.navigator && window.navigator.webdriver) return true; } catch (e) {}
+      var nav = window.navigator || {};
+      var ua = String(nav.userAgent || '').toLowerCase();
+      var marks = ['bot', 'crawler', 'crawl', 'spider', 'headless', 'phantom', 'puppeteer', 'playwright',
+        'selenium', 'lighthouse', 'python-requests', 'python-urllib', 'aiohttp', 'httpx', 'curl/', 'wget',
+        'node-fetch', 'axios', 'undici', 'go-http-client', 'okhttp', 'java/', 'libwww', 'scrapy', 'gptbot',
+        'chatgpt', 'openai', 'claude', 'anthropic', 'perplexity', 'ccbot', 'bytespider', 'amazonbot',
+        'applebot', 'googlebot', 'bingbot', 'yandex', 'baidu', 'duckduckbot', 'facebookexternalhit',
+        'slackbot', 'discordbot', 'telegrambot', 'kakaotalk', 'twitterbot', 'linkedinbot', 'embedly',
+        'whatsapp', 'petalbot', 'semrush', 'ahrefs', 'mj12', 'dotbot', 'zoominfo', 'dataforseo', 'serpstat',
+        'electron', 'jsdom', 'node.js'];
+      for (var i = 0; i < marks.length; i++) { if (ua.indexOf(marks[i]) >= 0) return true; }
+      if (!nav.languages || nav.languages.length === 0) return true;
+      if (nav.hardwareConcurrency === 0) return true;
+      return false;
+    }
+    function call(path) {
+      return window.fetch(COUNT_API + path, { cache: 'no-store', mode: 'cors', credentials: 'omit' })
+        .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); });
+    }
+    function readOther(kind) {
+      var other = kind === 'agent' ? 'human' : 'agent';
+      return call('/get/' + COUNT_NS + '/' + COUNT_KEY[other])
+        .then(function (d) { paint(other, d.value); })
+        .catch(function () {});
+    }
+    function start() {
+      var kind = looksAutomated() ? 'agent' : 'human';
+      var seen = null;
+      try { seen = window.sessionStorage.getItem(VISIT_KEY); } catch (e) {}
+      if (seen) {   /* 같은 방문에서는 다시 세지 않고 숫자만 갱신 */
+        call('/get/' + COUNT_NS + '/' + COUNT_KEY[kind])
+          .then(function (d) { paint(kind, d.value); }).catch(flagDead);
+        readOther(kind);
+        return;
+      }
+      call('/hit/' + COUNT_NS + '/' + COUNT_KEY[kind]).then(function (d) {
+        paint(kind, d.value);
+        try { window.sessionStorage.setItem(VISIT_KEY, kind); } catch (e) {}
+        readOther(kind);
+      }).catch(function () {   /* 증가 실패 → 읽기만이라도 시도 */
+        call('/get/' + COUNT_NS + '/' + COUNT_KEY[kind])
+          .then(function (d) { paint(kind, d.value); }).catch(flagDead);
+        readOther(kind);
+      });
+    }
+
+    /* 방명록 모달 */
+    var gbSheet = document.getElementById('gbSheet');
+    var gbBack = document.getElementById('gbBack');
+    var gbOpen = document.getElementById('gbOpen');
+    var gbCloseBtn = document.getElementById('gbClose');
+    var lastFocus = null;
+    function openGb() {
+      if (!gbSheet || !gbBack) return;
+      lastFocus = document.activeElement;
+      gbBack.hidden = false;
+      gbSheet.hidden = false;
+      void gbBack.offsetWidth;
+      gbBack.classList.add('show');
+      gbSheet.classList.add('show');
+      if (gbCloseBtn) gbCloseBtn.focus();
+    }
+    function closeGb() {
+      if (!gbSheet || !gbBack || gbSheet.hidden) return;
+      gbSheet.classList.remove('show');
+      gbBack.classList.remove('show');
+      window.setTimeout(function () { gbSheet.hidden = true; gbBack.hidden = true; }, 260);
+      if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+    }
+    if (gbOpen) gbOpen.addEventListener('click', openGb);
+    if (gbCloseBtn) gbCloseBtn.addEventListener('click', closeGb);
+    if (gbBack) gbBack.addEventListener('click', closeGb);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && gbSheet && !gbSheet.hidden) closeGb();
+    });
+    if (gbSheet) {
+      gbSheet.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a') : null;
+        if (a) window.setTimeout(closeGb, 500);
+      });
+    }
+    start();
+  })();
 
   /* 이미지 드래그·롱프레스 방지 */
   var img = document.getElementById('mapImg');
