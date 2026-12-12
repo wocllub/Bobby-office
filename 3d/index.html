@@ -128,6 +128,23 @@ main{display:flex;flex-direction:column;margin:auto 0;min-height:0}
   .pin:hover .taglabel{background:#fff;border-color:#D9C9F5;color:var(--purple-deep)}
 }
 .pin:active .dot{transform:scale(.96)}
+/* Claude Duet 자리 — 일러스트 위에 얹은 작은 캐릭터 */
+.duetseat{
+  position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:0;border:0;background:transparent;cursor:pointer;z-index:5;
+  -webkit-tap-highlight-color:transparent;
+}
+.duetseat svg{display:block;filter:drop-shadow(0 6px 8px rgba(70,45,20,.18));transition:transform .28s cubic-bezier(.2,.8,.3,1)}
+.duetseat .duettag{
+  font-size:11px;font-weight:700;color:#fff;white-space:nowrap;
+  background:rgba(201,100,66,.92);border:1px solid rgba(255,255,255,.5);
+  padding:3px 9px;border-radius:999px;box-shadow:0 8px 16px -12px rgba(90,60,30,.85);
+}
+@media (hover:hover){ .duetseat:hover svg{transform:translateY(-3px) scale(1.05)} }
+.duetseat:focus-visible{outline:none}
+.duetseat:focus-visible .duettag{box-shadow:0 0 0 4px rgba(217,119,87,.45)}
+@media (max-width:560px){ .duetseat svg{width:50px;height:48px} .duetseat .duettag{font-size:9.5px;padding:2px 7px} }
 .pin:focus-visible{outline:none}
 .pin:focus-visible .dot{box-shadow:0 0 0 4px rgba(107,78,230,.5),0 12px 24px -14px rgba(70,45,20,.7)}
 .pin.on .dot{background:linear-gradient(160deg,#8468F3,#5B3FD0);border-color:#4B34B4;color:#fff}
@@ -3709,7 +3726,9 @@ body.locked{overflow:hidden}
       g.traverse(function (o) { if (o.isMesh) { o.userData.room = 'team'; pickables.push(o); } });
     })();
 
-    /* Claude Duet — 라운지 뒤편 오른쪽 데스크 (Claude 코랄 목도리 · ✳ 마크) */
+    /* Claude Duet — 비서팀 라운지 앞 데스크 (Claude 코랄 목도리 · ✳ 마크)
+       PR의 (3.75, -0.65)는 전면 관제월(x 4.0~8.3, z≈0.8)과 뽕순이 관제 단상에
+       가려지고, 보드 왼쪽 빈 바닥도 원탁 의자와 겹쳐 라운지 앞 빈 바닥으로 옮겼다. */
     var duet = makeDot(0xF6E8DC, 0xD97757, 0.9);
     duet.position.set(0, 0.46, -0.92);
     duet.rotation.y = -0.12;
@@ -3720,8 +3739,8 @@ body.locked{overflow:hidden}
     (function duetDesk() {
       var g = group(0, 0, 0);
       var dg = new THREE.Group();
-      dg.position.set(3.75, 0, -0.65);
-      dg.rotation.y = 0.45;
+      dg.position.set(1.10, 0, 5.05);
+      dg.rotation.y = 0.35;
       dg.add(makeDesk(1.75, 1.0, { drawer: true }));
       var mon = makeMonitor(0.84, 0.52, 2);
       mon.position.set(-0.26, 1.12, 0.22);
