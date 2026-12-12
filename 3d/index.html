@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>이봉우 님의 3D 오피스 · 새콤한아이와 비서팀</title>
-<meta name="description" content="새콤한아이·뽕 비서실장·와비가 산타복을 입고 일하는 3D 비서 사무실. 드래그로 둘러보고 방 핀을 눌러 메모·일정, 비서실, 콘텐츠 스튜디오, AI 리서치, 생활·자산, 날씨, AI 사용량, 비서팀, 프로필을 엽니다.">
+<meta name="description" content="새콤한아이·뽕 비서실장·뽕순이가 산타복을 입고 일하는 3D 비서 사무실. 드래그로 둘러보고 방 핀을 눌러 메모·일정, 비서실, 콘텐츠 스튜디오, AI 리서치, 생활·자산, 날씨, AI 사용량, 비서팀, 프로필을 엽니다.">
 <meta name="theme-color" content="#1A1512">
 <meta property="og:title" content="이봉우 님의 3D 오피스">
 <meta property="og:description" content="새콤한아이와 비서팀이 지키는 3D 사무실 — 방 핀을 눌러 들어가 보세요.">
@@ -1001,7 +1001,7 @@ body.locked{overflow:hidden}
       <button class="pin" type="button" data-room="studio" data-anchor="-6.5,2.55,1.4" aria-label="콘텐츠 스튜디오 방 열기">
         <span class="dot" aria-hidden="true">✍️</span><span class="taglabel">콘텐츠</span>
       </button>
-      <button class="pin" type="button" data-room="lab" data-anchor="5.6,3.1,-4.3" aria-label="AI 리서치·강의 방 열기">
+      <button class="pin" type="button" data-room="lab" data-anchor="4.3,3.55,-5.05" aria-label="AI 리서치·강의 방 열기">
         <span class="dot" aria-hidden="true">🎓</span><span class="taglabel">AI 리서치</span>
       </button>
       <button class="pin" type="button" data-room="life" data-anchor="-3.2,2.15,4.0" aria-label="생활·자산·청약 (비공개) 방 열기">
@@ -1401,11 +1401,11 @@ body.locked{overflow:hidden}
         desc: '하늘에이아이 주식회사 업무와 개인 일정, 콘텐츠 발행, 생활 관리를 맡습니다.',
         tags: ['회사 업무', '일정·메일', '콘텐츠 발행', '생활 관리'] },
       { emoji: '🎩', name: '뽕 비서실장', tone: 'ChatGPT Dots · 비서실 총괄', p: false,
-        desc: '비서실을 총괄하며 ㈜와사비 업무와 일정, 나라장터 입찰 브리핑, 리서치·기획을 맡습니다.',
-        tags: ['비서실 총괄', '와사비 업무', '나라장터 입찰', '리서치·기획'] },
-      { emoji: '🌿', name: '와비', tone: 'ChatGPT Dots · 입찰·영업 실무', p: false,
-        desc: '㈜와사비 입찰과 영업 실무를 맡아 견적·사양을 검토하고 투찰 시뮬레이션을 돌립니다.',
-        tags: ['입찰 실무', '영업 실무', '견적·사양 검토', '투찰 시뮬레이션'] }
+        desc: '비서실을 총괄하며 ㈜와사비 업무와 일정, 나라장터 입찰·영업 실무(견적·사양 검토, 투찰 시뮬레이션), 리서치·기획까지 맡습니다.',
+        tags: ['비서실 총괄', '와사비 업무', '입찰·영업 실무', '리서치·기획'] },
+      { emoji: '🛡️', name: '뽕순이', tone: 'Muse · 봉우님 비서', p: false,
+        desc: '보안 침해사고를 매일 모니터링하고, 일정·이동 안내와 글쓰기·책 집필 보조, 링크드인 게시를 맡습니다.',
+        tags: ['보안 모니터링', '일정·이동 안내', '글쓰기·집필', '링크드인 게시'] }
     ];
     var cards = members.map(function (m) {
       return '<div class="hero' + (m.p ? ' purple' : '') + '" style="margin-top:8px;align-items:flex-start">' +
@@ -1440,7 +1440,7 @@ body.locked{overflow:hidden}
         '<div class="block-head"><h3>협업 방식</h3></div>' +
         '<div class="rows">' +
           '<div class="row"><span class="ri" aria-hidden="true">🌅</span><div><b>매일 오전 9시 출근 인사</b>' +
-            '<p>비서실장과 와비가 출근 문안 인사를 드리고, 새콤한아이가 그날의 일정과 할 일을 정리해 이어 붙입니다.</p></div></div>' +
+            '<p>비서실장이 출근 문안 인사를 드리고, 새콤한아이가 그날의 일정과 할 일을 정리해 이어 붙입니다.</p></div></div>' +
           '<div class="row"><span class="ri" aria-hidden="true">🌙</span><div><b>매일 오후 5시 퇴근 인사</b>' +
             '<p>퇴근 문안 인사로 하루를 마감하고, 남은 일과 다음 날 준비를 서로 넘겨받습니다.</p></div></div>' +
           '<div class="row"><span class="ri" aria-hidden="true">🔁</span><div><b>두 회사 일정·쟁점 조율</b>' +
@@ -1841,7 +1841,7 @@ body.locked{overflow:hidden}
     life:   { emoji: '🏠', title: '생활·자산·청약', eyebrow: 'LIFE &amp; ASSETS', sub: '봉우님 전용 비공개 공간', build: function () { return buildPrivate('life'); }, mount: mountPrivate },
     weather:{ emoji: '🌤️', title: '날씨', eyebrow: 'WEATHER &amp; AIR', sub: '서울의 지금 하늘과 이번 주 예보, 공기까지', build: buildWeather },
     ai:     { emoji: '🤖', title: 'AI 사용량', eyebrow: 'AI USAGE &amp; PLANS', sub: 'ChatGPT·Claude·Gemini·Lovable·Genspark 구독과 사용량', build: buildAiUsage, mount: mountAiUsage },
-    team:   { emoji: '🤝', title: '비서팀', eyebrow: 'AI SECRETARY TEAM', sub: '새콤한아이 · 뽕 비서실장 · 와비, 세 명의 비서', build: buildTeam }
+    team:   { emoji: '🤝', title: '비서팀', eyebrow: 'AI SECRETARY TEAM', sub: '새콤한아이 · 뽕 비서실장 · 뽕순이, 세 명의 비서', build: buildTeam }
   };
 
   /* ── 호버 미리보기 내용 ─────────────────────────────── */
@@ -1911,11 +1911,11 @@ body.locked{overflow:hidden}
   }
 
   function previewTeam() {
-    return '<p class="hc-lead">새콤한아이 · 뽕 비서실장 · 와비 — 세 명이 회사 업무와 입찰, 생활을 나눠 맡습니다.</p>' +
+    return '<p class="hc-lead">새콤한아이 · 뽕 비서실장 · 뽕순이 — 세 명이 회사 업무와 입찰·영업, 보안 모니터링과 생활을 나눠 맡습니다.</p>' +
       '<ul class="hc-list">' +
         pvItem('🍊 새콤한아이', '하늘에이아이 업무 · 일정 · 콘텐츠 · 생활') +
-        pvItem('🎩 뽕 비서실장', '비서실 총괄 · 와사비 업무 · 입찰 브리핑') +
-        pvItem('🌿 와비', '와사비 입찰·영업 실무 · 투찰 시뮬레이션') +
+        pvItem('🎩 뽕 비서실장', '비서실 총괄 · 와사비 입찰·영업 실무') +
+        pvItem('🛡️ 뽕순이', '보안 모니터링 · 일정·집필 · 링크드인') +
       '</ul>' +
       '<div class="hc-chips"><span class="hc-chip p">매일 9시 · 5시 인사</span><span class="hc-chip">3인 체제</span></div>';
   }
@@ -2677,6 +2677,47 @@ body.locked{overflow:hidden}
       return tex(c);
     }
 
+    function securityScreenTexture() {
+      var c = cv(512, 224), g = c.getContext('2d');
+      g.fillStyle = '#0B1622'; g.fillRect(0, 0, 512, 224);
+      g.strokeStyle = 'rgba(84,201,168,0.12)'; g.lineWidth = 1;
+      for (var gx = 0; gx < 512; gx += 26) { g.beginPath(); g.moveTo(gx, 0); g.lineTo(gx, 224); g.stroke(); }
+      for (var gy = 0; gy < 224; gy += 26) { g.beginPath(); g.moveTo(0, gy); g.lineTo(512, gy); g.stroke(); }
+      g.fillStyle = 'rgba(84,201,168,0.22)'; g.fillRect(0, 0, 512, 24);
+      g.fillStyle = '#9BE9D2'; g.font = 'bold 13px sans-serif'; g.textBaseline = 'middle';
+      g.fillText('SECURITY OPERATIONS  ·  관제', 12, 13);
+      g.fillStyle = '#54C9A8'; g.beginPath(); g.arc(492, 12, 4, 0, Math.PI * 2); g.fill();
+      /* 좌측 타일 */
+      [['#8B6BF0', 18, 38], ['#F2B45A', 18, 92], ['#54C9A8', 18, 146]].forEach(function (t) {
+        g.fillStyle = 'rgba(255,255,255,0.05)'; g.fillRect(t[1], t[2], 150, 44);
+        g.fillStyle = t[0]; g.fillRect(t[1], t[2], 3, 44);
+        g.fillStyle = 'rgba(255,255,255,0.20)';
+        g.fillRect(t[1] + 12, t[2] + 12, 70, 6);
+        g.fillRect(t[1] + 12, t[2] + 26, 44, 5);
+        g.fillStyle = t[0]; g.globalAlpha = 0.85;
+        g.fillRect(t[1] + 12, t[2] + 12, 22, 6);
+        g.globalAlpha = 1;
+      });
+      /* 우측 추이 그래프 */
+      g.strokeStyle = '#54C9A8'; g.lineWidth = 2; g.beginPath();
+      var pts = [[188, 150], [222, 132], [256, 140], [290, 108], [324, 118], [358, 86], [392, 96], [426, 64], [460, 74], [494, 48]];
+      pts.forEach(function (p, i) { if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); });
+      g.stroke();
+      g.strokeStyle = 'rgba(139,107,240,0.75)'; g.beginPath();
+      var pts2 = [[188, 170], [222, 162], [256, 166], [290, 150], [324, 158], [358, 138], [392, 146], [426, 128], [460, 136], [494, 118]];
+      pts2.forEach(function (p, i) { if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); });
+      g.stroke();
+      /* 우측 막대 */
+      for (var b = 0; b < 6; b++) {
+        var bh = 10 + ((b * 7) % 26);
+        g.fillStyle = b % 2 ? 'rgba(242,180,90,0.75)' : 'rgba(84,201,168,0.65)';
+        g.fillRect(192 + b * 16, 208 - bh, 10, bh);
+      }
+      g.fillStyle = 'rgba(255,255,255,0.35)'; g.font = '11px sans-serif';
+      g.fillText('MONITORING · 24/7', 18, 208);
+      return tex(c);
+    }
+
     function sealTexture() {
       var c = cv(256, 320), g = c.getContext('2d');
       var bg = g.createLinearGradient(0, 0, 256, 320);
@@ -3121,7 +3162,7 @@ body.locked{overflow:hidden}
       g.add(cyl(0.05, 0.06, 0.52, 10, MAT.dark, -0.35, 0.27, 1.25));
       var rug2 = new THREE.Mesh(new THREE.CircleGeometry(1.15, 28), M(0xDCE6D8, { roughness: 0.98 }));
       rug2.rotation.x = -Math.PI / 2; rug2.position.set(-0.2, 0.006, 1.1); rug2.receiveShadow = true; g.add(rug2);
-      registerZone('lab', g, new THREE.Vector3(5.6, 3.1, -4.3));
+      registerZone('lab', g, new THREE.Vector3(3.95, 3.55, -5.05));
       setRing('lab', 5.6, -3.35, 0xF2B45A, 1.25);
     })();
 
@@ -3234,7 +3275,7 @@ body.locked{overflow:hidden}
       setRing('ai', -7.3, -0.9, 0x8B6BF0, 1.2);
     })();
 
-    /* 7. 비서팀 — 라운지 테이블 + 뽕·와비 데스크 */
+    /* 7. 비서팀 — 라운지 테이블 + 뽕 비서실장 데스크 */
     (function teamZone() {
       var g = group(1.25, 2.35, 0);
       var rug = new THREE.Mesh(new THREE.CircleGeometry(2.15, 40), M(0xE9DCC6, { roughness: 0.98 }));
@@ -3597,40 +3638,169 @@ body.locked{overflow:hidden}
     bong.add(bongTag);
     bong.traverse(function (o) { if (o.isMesh) { o.userData.room = 'team'; pickables.push(o); } });
 
-    var wabi = makeDot(0xEAF1E2, 0x4B8F5E, 0.9);
-    wabi.position.set(0, 0.46, -0.92);
-    wabi.rotation.y = -0.12;
-    wabi.scale.setScalar(1.12);
-    var wabiTag = makeNameTag('와비', 'rgba(42,96,62,0.88)');
-    wabiTag.position.set(0, 1.82, 0);
-    wabi.add(wabiTag);
-    wabi.traverse(function (o) { if (o.isMesh) { o.userData.room = 'team'; pickables.push(o); } });
-
-    /* 뽕·와비 데스크 (사선 구도로 모니터를 바라보며 일하는 배치) */
-    (function teamDesks() {
+    /* 뽕 비서실장 데스크 (사선 구도로 모니터를 바라보며 일하는 배치) */
+    (function teamDesk() {
       var g = group(0, 0, 0);
-      var chars = [bong, wabi];
-      [
-        { x: 2.15, z: -2.65, rotY: -0.78, monMode: 2 },
-        { x: 4.85, z: -0.95, rotY: -0.82, monMode: 1 }
-      ].forEach(function (cfg, i) {
-        var dg = new THREE.Group();
-        dg.position.set(cfg.x, 0, cfg.z);
-        dg.rotation.y = cfg.rotY;
-        var d = makeDesk(1.75, 1.0, { drawer: true });
-        dg.add(d);
-        var mon = makeMonitor(0.84, 0.52, cfg.monMode);
-        mon.position.set(-0.26, 1.12, 0.22);
-        mon.rotation.y = Math.PI - 0.18;
-        dg.add(mon);
-        var kb = keyboard(); kb.position.set(-0.06, 0, -0.14); dg.add(kb);
-        var mg = mug(i ? 0xD9C8B3 : 0xF2E3CC); mg.position.set(0.36, 0, -0.06); dg.add(mg);
-        var pp = papers(); pp.position.set(0.50, 0, 0.16); dg.add(pp);
-        var ch = makeChair(i ? MAT.fabric : MAT.fabricDeep);
-        ch.position.set(0, 0, -0.92); ch.rotation.y = 0; dg.add(ch);
-        dg.add(chars[i]);
-        g.add(dg);
+      var dg = new THREE.Group();
+      dg.position.set(2.15, 0, -2.65);
+      dg.rotation.y = -0.78;
+      dg.add(makeDesk(1.75, 1.0, { drawer: true }));
+      var mon = makeMonitor(0.84, 0.52, 2);
+      mon.position.set(-0.26, 1.12, 0.22);
+      mon.rotation.y = Math.PI - 0.18;
+      dg.add(mon);
+      var kb = keyboard(); kb.position.set(-0.06, 0, -0.14); dg.add(kb);
+      var mg = mug(0xF2E3CC); mg.position.set(0.36, 0, -0.06); dg.add(mg);
+      var pp = papers(); pp.position.set(0.50, 0, 0.16); dg.add(pp);
+      var ch = makeChair(MAT.fabricDeep);
+      ch.position.set(0, 0, -0.92); ch.rotation.y = 0; dg.add(ch);
+      dg.add(bong);
+      g.add(dg);
+      scene.add(g);
+      g.traverse(function (o) { if (o.isMesh) { o.userData.room = 'team'; pickables.push(o); } });
+    })();
+
+    /* 뽕순이 2층 보안 관제실 — 메자닌 데크 · 계단 · 듀얼 모니터 · 월스크린 */
+    var ppongsuni = null;
+    (function ppongsuniControlRoom() {
+      var DY = 1.58;                    /* 데크 상판 높이 */
+      var CX = 6.35, CZ = -1.95;        /* 데크 중심 */
+      var DW = 2.9, DD = 2.0;           /* 데크 크기 */
+      var g = new THREE.Group();
+
+      /* 데크 상판 · 금색 앞테 */
+      g.add(rbox(DW, 0.1, DD, 0.03, MAT.wood, CX, DY - 0.05, CZ));
+      g.add(box(DW, 0.04, 0.04, MAT.gold, CX, DY + 0.004, CZ + DD / 2 - 0.02));
+      /* 지지 기둥 */
+      [[CX - DW / 2 + 0.12, CZ - DD / 2 + 0.12], [CX + DW / 2 - 0.12, CZ - DD / 2 + 0.12],
+       [CX - DW / 2 + 0.12, CZ + DD / 2 - 0.12], [CX + DW / 2 - 0.12, CZ + DD / 2 - 0.12]].forEach(function (p) {
+        g.add(cyl(0.05, 0.05, DY - 0.1, 10, MAT.darkwood, p[0], (DY - 0.1) / 2, p[1]));
       });
+      /* 왼쪽 난간 — 방 쪽으로 열린 면에만 가는 난간을 둔다 */
+      (function sideRail() {
+        var x = CX - DW / 2 + 0.06;
+        var z0 = CZ - DD / 2 + 0.1, z1 = CZ + DD / 2 - 0.06;
+        var bar = cyl(0.022, 0.022, z1 - z0, 8, MAT.gold, x, DY + 0.62, (z0 + z1) / 2);
+        bar.rotation.x = Math.PI / 2;
+        g.add(bar);
+        for (var i = 0; i <= 2; i++) {
+          g.add(cyl(0.017, 0.017, 0.62, 8, MAT.gold, x, DY + 0.31, z0 + (z1 - z0) * i / 2));
+        }
+      })();
+      /* 계단 — 데크 앞에서 방 안으로 내려간다 */
+      (function stairs() {
+        var z0 = CZ + DD / 2;
+        for (var i = 1; i <= 8; i++) {
+          var top = DY - 0.187 * i;
+          var sz = z0 + 0.3 * i - 0.15;
+          g.add(box(0.9, top, 0.3, MAT.woodLight, CX + 0.62, top / 2, sz));
+          g.add(box(0.94, 0.03, 0.33, MAT.wood, CX + 0.62, top + 0.015, sz));
+        }
+        var bar = cyl(0.02, 0.02, 2.86, 8, MAT.gold, CX + 1.10, (DY + 0.09) / 2 + 0.62, z0 + 1.2);
+        bar.rotation.x = Math.PI - Math.atan2(2.4, 1.49);
+        g.add(bar);
+        g.add(cyl(0.018, 0.018, 0.62, 8, MAT.gold, CX + 1.10, DY + 0.31, z0 - 0.06));
+        g.add(cyl(0.018, 0.018, 0.62, 8, MAT.gold, CX + 1.10, 0.31, z0 + 2.34));
+      })();
+      /* 데크 아래 수납과 보안 콘솔 */
+      g.add(box(1.5, 0.62, 0.42, MAT.darkwood, CX - 0.52, 0.31, CZ - DD / 2 + 0.28));
+      g.add(box(1.54, 0.05, 0.46, MAT.wood, CX - 0.52, 0.645, CZ - DD / 2 + 0.28));
+      [-0.46, -0.14, 0.18, 0.5].forEach(function (dx, i) {
+        var led = new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 6),
+          new THREE.MeshBasicMaterial({ color: i % 2 ? 0x54C9A8 : 0xF2B45A, toneMapped: false }));
+        led.position.set(CX - 0.52 + dx, 0.47, CZ - DD / 2 + 0.50);
+        g.add(led);
+      });
+
+      /* 데스크 · 듀얼 모니터 */
+      var dg = new THREE.Group();
+      dg.position.set(CX - 0.14, DY, CZ + 0.30);
+      dg.rotation.y = -0.10;
+      dg.add(makeDesk(1.7, 0.95, { drawer: false }));
+      var mon = makeMonitor(0.82, 0.52, 2);
+      mon.position.set(-0.26, 1.14, 0.19);
+      mon.rotation.y = Math.PI - 0.16;
+      dg.add(mon);
+      var mon2 = makeMonitor(0.56, 0.38, 1);
+      mon2.position.set(0.44, 1.06, 0.13);
+      mon2.rotation.y = Math.PI - 0.62;
+      dg.add(mon2);
+      var kb = keyboard(); kb.position.set(-0.02, 0, -0.13); dg.add(kb);
+      var mg = mug(0xF2E3CC); mg.position.set(0.34, 0, -0.26); dg.add(mg);
+      var pp = papers(); pp.position.set(0.52, 0, -0.12); dg.add(pp);
+      var ch = makeChair(MAT.fabricDeep); ch.position.set(0, 0, -0.86); dg.add(ch);
+
+      /* 뽕순이 — 귀큰개 캐릭터(안경) */
+      var dog = new THREE.Group();
+      dog.position.set(0, 0.50, -0.82);
+      dog.rotation.y = 0.06;
+      var fur = M(0xE8B06A, { roughness: 0.92 });
+      var furDark = M(0xD79A52, { roughness: 0.92 });
+      var cream = M(0xFFF2DC, { roughness: 0.92 });
+      var body = new THREE.Group();
+      var torso = sph(0.34, fur, 0, 0.34, 0, 20); torso.scale.set(1, 1.06, 0.92); body.add(torso);
+      var belly = sph(0.25, cream, 0, 0.30, 0.15, 16); belly.scale.set(1, 1.05, 0.62); body.add(belly);
+      [-1, 1].forEach(function (s) {
+        var foot = sph(0.12, cream, 0.19 * s, 0.05, 0.3, 12);
+        foot.scale.set(1, 0.6, 1.3); body.add(foot);
+      });
+      var head = new THREE.Group(); head.position.set(0, 0.86, 0.02);
+      var skull = sph(0.30, fur, 0, 0, 0, 22); skull.scale.set(1, 0.95, 0.95); head.add(skull);
+      [-1, 1].forEach(function (s) {
+        var ear = sph(0.15, furDark, 0.30 * s, -0.03, -0.02, 16);
+        ear.scale.set(0.45, 1.7, 0.5); ear.rotation.z = 0.2 * s; head.add(ear);
+      });
+      var muzzle = sph(0.15, cream, 0, -0.11, 0.23, 16);
+      muzzle.scale.set(1.25, 0.8, 0.75); head.add(muzzle);
+      head.add(sph(0.055, M(0x6B4230, { roughness: 0.5 }), 0, -0.05, 0.35, 12));
+      head.add(box(0.1, 0.016, 0.02, M(0x8A4B3A, { roughness: 0.6 }), 0, -0.13, 0.33));
+      var lenses = [];
+      [-1, 1].forEach(function (s) {
+        var lens = sph(0.072, M(0x1B2430, { roughness: 0.22, metalness: 0.25 }), 0.115 * s, 0.06, 0.24, 14);
+        lens.scale.set(0.95, 0.95, 0.42); head.add(lens); lenses.push(lens);
+        var rim = new THREE.Mesh(new THREE.TorusGeometry(0.079, 0.011, 6, 18), MAT.gold);
+        rim.position.set(0.115 * s, 0.06, 0.245); head.add(rim);
+        var cheek = sph(0.035, M(0xF0A9A0, { roughness: 0.75 }), 0.185 * s, -0.03, 0.21, 10);
+        cheek.scale.set(1, 0.7, 0.4); head.add(cheek);
+      });
+      head.add(box(0.1, 0.014, 0.02, MAT.gold, 0, 0.062, 0.26));
+      var hat = santaHat(0.62);
+      hat.position.set(0, 0.235, -0.02);
+      hat.rotation.z = 0.12;
+      head.add(hat);
+      body.add(head);
+      var arms = [];
+      [-1, 1].forEach(function (s) {
+        var arm = sph(0.10, fur, 0.29 * s, 0.30, 0.22, 12);
+        arm.scale.set(0.62, 0.95, 1.55);
+        arm.rotation.x = -0.55; arm.rotation.z = -0.15 * s;
+        body.add(arm); arms.push(arm);
+        var paw = sph(0.075, cream, 0.25 * s, 0.19, 0.4, 12);
+        body.add(paw);
+      });
+      dog.add(body);
+      dog.userData = { body: body, head: head, arms: arms, lenses: lenses };
+      var ppongTag = makeNameTag('뽕순이', 'rgba(31,58,95,0.9)');
+      ppongTag.position.set(0, 1.52, 0);
+      dog.add(ppongTag);
+      dg.add(dog);
+      g.add(dg);
+      ppongsuni = dog;
+
+      /* 월스크린 — 데크 뒤 천장에 매단 관제 화면 */
+      var sw = 1.95, sh = 0.85, sy = 3.16, sz = CZ - DD / 2 - 0.16;
+      var scr = new THREE.Group();
+      scr.add(rbox(sw, sh, 0.07, 0.02, M(0x16283F, { roughness: 0.55 }), 0, 0, 0));
+      var face = new THREE.Mesh(new THREE.PlaneGeometry(sw - 0.1, sh - 0.1),
+        new THREE.MeshBasicMaterial({ map: securityScreenTexture(), toneMapped: false }));
+      face.position.z = 0.045; scr.add(face);
+      scr.position.set(CX + 0.30, sy, sz);
+      g.add(scr);
+      [-0.74, 0.74].forEach(function (dx) {
+        var rodH = WALL_H - (sy + sh / 2);
+        g.add(cyl(0.012, 0.012, rodH, 6, MAT.metal, CX + 0.30 + dx, (WALL_H + sy + sh / 2) / 2, sz));
+      });
+
       scene.add(g);
       g.traverse(function (o) { if (o.isMesh) { o.userData.room = 'team'; pickables.push(o); } });
     })();
@@ -3900,7 +4070,7 @@ body.locked{overflow:hidden}
       saecom.userData.arms[1].rotation.z = -0.35 - Math.sin(t * 1.6 + 0.8) * 0.14;
       saecom.userData.cape.rotation.x = 0.06 + Math.sin(t * 1.2) * 0.03;
 
-      [bong, wabi].forEach(function (c, i) {
+      [bong].forEach(function (c, i) {
         var ph = i * 1.7;
         c.position.y = 0.46 + Math.sin(t * 1.35 + ph) * 0.014;
         c.userData.body.rotation.z = Math.sin(t * 0.95 + ph) * 0.016;
@@ -3909,10 +4079,20 @@ body.locked{overflow:hidden}
         c.userData.hat.rotation.z = Math.sin(t * 1.3 + ph) * 0.05;
       });
 
+      /* 뽕순이 — 호흡과 타이핑, 고개 짓 */
+      if (ppongsuni) {
+        ppongsuni.userData.body.rotation.z = Math.sin(t * 1.15) * 0.018;
+        ppongsuni.userData.head.rotation.y = Math.sin(t * 0.5) * 0.12;
+        ppongsuni.userData.head.rotation.x = Math.sin(t * 0.75 + 1) * 0.05;
+        ppongsuni.userData.arms[0].position.z = 0.22 + Math.sin(t * 3.4) * 0.018;
+        ppongsuni.userData.arms[1].position.z = 0.22 + Math.sin(t * 3.4 + 1.6) * 0.018;
+        ppongsuni.position.y = 0.50 + Math.sin(t * 1.4) * 0.012;
+      }
+
       /* 눈 깜빡임 */
       var blink = (Math.sin(t * 2.1) > 0.985) || (Math.sin(t * 3.7 + 1) > 0.99);
       var es = blink ? 0.12 : 1;
-      [saecom, bong, wabi].forEach(function (c) {
+      [saecom, bong].forEach(function (c) {
         c.userData.eyes.forEach(function (e) { e.scale.y = (c === saecom ? 1.18 : 1.15) * es; });
       });
 
