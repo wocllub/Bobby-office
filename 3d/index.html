@@ -2281,7 +2281,11 @@ body.locked{overflow:hidden}
     }
     function call(path) {
       return window.fetch(COUNT_API + path, { cache: 'no-store', mode: 'cors', credentials: 'omit' })
-        .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); });
+        .then(function (res) {
+          if (res.status === 404) return { value: 0 };   /* 아직 한 번도 없던 카운터는 0으로 */
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        });
     }
     function readOther(kind) {
       var other = kind === 'agent' ? 'human' : 'agent';
