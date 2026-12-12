@@ -1952,7 +1952,8 @@ body.locked{overflow:hidden}
       if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
     });
     $$('.pin').forEach(function (h) {
-      h.classList.toggle('on', h.getAttribute('data-room') === key);
+      /* 방을 닫은 뒤(key=null) data-room이 없는 프로필 핀이 켜지지 않도록 key가 있을 때만 */
+      h.classList.toggle('on', !!key && h.getAttribute('data-room') === key);
     });
   }
 
@@ -2677,44 +2678,88 @@ body.locked{overflow:hidden}
       return tex(c);
     }
 
+    /* 2층 관제 월스크린 — 12/12 일일 보안 침해사고 브리핑 (뽕순이·Muse) */
+    var SECURITY_NEWS = [
+      { n: '1', c: '#E2574C', tag: '국내', text: '롯데온 · 회원 714만 명 정보 유출' },
+      { n: '2', c: '#F2B45A', tag: '해외', text: '6개국 출입국 시스템 침해 · 여권·비자' },
+      { n: '3', c: '#8B6BF0', tag: '해외', text: '美 17개 주 실업보험 마비 · AI 공격 의심' },
+      { n: '4', c: '#54C9A8', tag: '미확인', text: '케냐항공 · 랜섬웨어 244GB 주장' }
+    ];
+    function roundRect(g, x, y, w, h, r) {
+      g.beginPath();
+      if (g.roundRect) { g.roundRect(x, y, w, h, r); return; }
+      g.moveTo(x + r, y); g.lineTo(x + w - r, y); g.quadraticCurveTo(x + w, y, x + w, y + r);
+      g.lineTo(x + w, y + h - r); g.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      g.lineTo(x + r, y + h); g.quadraticCurveTo(x, y + h, x, y + h - r);
+      g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y); g.closePath();
+    }
     function securityScreenTexture() {
-      var c = cv(512, 224), g = c.getContext('2d');
-      g.fillStyle = '#0B1622'; g.fillRect(0, 0, 512, 224);
-      g.strokeStyle = 'rgba(84,201,168,0.12)'; g.lineWidth = 1;
-      for (var gx = 0; gx < 512; gx += 26) { g.beginPath(); g.moveTo(gx, 0); g.lineTo(gx, 224); g.stroke(); }
-      for (var gy = 0; gy < 224; gy += 26) { g.beginPath(); g.moveTo(0, gy); g.lineTo(512, gy); g.stroke(); }
-      g.fillStyle = 'rgba(84,201,168,0.22)'; g.fillRect(0, 0, 512, 24);
-      g.fillStyle = '#9BE9D2'; g.font = 'bold 13px sans-serif'; g.textBaseline = 'middle';
-      g.fillText('SECURITY OPERATIONS  ·  관제', 12, 13);
-      g.fillStyle = '#54C9A8'; g.beginPath(); g.arc(492, 12, 4, 0, Math.PI * 2); g.fill();
-      /* 좌측 타일 */
-      [['#8B6BF0', 18, 38], ['#F2B45A', 18, 92], ['#54C9A8', 18, 146]].forEach(function (t) {
-        g.fillStyle = 'rgba(255,255,255,0.05)'; g.fillRect(t[1], t[2], 150, 44);
-        g.fillStyle = t[0]; g.fillRect(t[1], t[2], 3, 44);
-        g.fillStyle = 'rgba(255,255,255,0.20)';
-        g.fillRect(t[1] + 12, t[2] + 12, 70, 6);
-        g.fillRect(t[1] + 12, t[2] + 26, 44, 5);
-        g.fillStyle = t[0]; g.globalAlpha = 0.85;
-        g.fillRect(t[1] + 12, t[2] + 12, 22, 6);
+      var W = 1024, H = 448;
+      var c = cv(W, H), g = c.getContext('2d');
+      var bg = g.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#07131F'); bg.addColorStop(0.55, '#0B1B2A'); bg.addColorStop(1, '#060F19');
+      g.fillStyle = bg; g.fillRect(0, 0, W, H);
+      /* 격자 */
+      g.strokeStyle = 'rgba(84,201,168,0.075)'; g.lineWidth = 1;
+      for (var gx = 0; gx < W; gx += 32) { g.beginPath(); g.moveTo(gx + 0.5, 0); g.lineTo(gx + 0.5, H); g.stroke(); }
+      for (var gy = 0; gy < H; gy += 32) { g.beginPath(); g.moveTo(0, gy + 0.5); g.lineTo(W, gy + 0.5); g.stroke(); }
+      /* 헤더 바 */
+      g.fillStyle = 'rgba(84,201,168,0.13)'; g.fillRect(0, 0, W, 52);
+      g.fillStyle = 'rgba(84,201,168,0.5)'; g.fillRect(0, 51, W, 1);
+      g.textBaseline = 'middle'; g.textAlign = 'left';
+      g.fillStyle = '#9BE9D2'; g.font = 'bold 21px "Noto Sans KR", sans-serif';
+      g.fillText('SECURITY OPERATIONS', 22, 27);
+      var hw = g.measureText('SECURITY OPERATIONS').width;
+      g.fillStyle = 'rgba(155,233,210,0.55)'; g.font = '500 19px "Noto Sans KR", sans-serif';
+      g.fillText('· 관제', 22 + hw + 12, 27);
+      /* 상태 · 날짜 */
+      g.textAlign = 'right';
+      g.fillStyle = 'rgba(226,245,255,0.72)'; g.font = '600 18px "Noto Sans KR", sans-serif';
+      var dt = '12/12 (토) · 13:20';
+      g.fillText(dt, W - 40, 27);
+      var dw = g.measureText(dt).width;
+      g.fillStyle = '#54C9A8'; g.beginPath(); g.arc(W - 40 - dw - 14, 27, 5, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = 'rgba(84,201,168,0.45)'; g.lineWidth = 1.5;
+      g.beginPath(); g.arc(W - 40 - dw - 14, 27, 9, 0, Math.PI * 2); g.stroke();
+      /* 제목 */
+      g.textAlign = 'left';
+      g.fillStyle = '#F4FBFF'; g.font = 'bold 31px "Noto Sans KR", sans-serif';
+      g.fillText('일일 보안 침해사고 브리핑', 22, 82);
+      g.textAlign = 'right';
+      g.fillStyle = '#7FD9C2'; g.font = '600 17px "Noto Sans KR", sans-serif';
+      g.fillText('by 뽕순이 · Muse', W - 22, 84);
+      /* 뉴스 행 */
+      var y0 = 104, rowH = 66, gap = 7;
+      SECURITY_NEWS.forEach(function (it, i) {
+        var y = y0 + i * (rowH + gap);
+        g.fillStyle = 'rgba(255,255,255,0.045)'; roundRect(g, 22, y, W - 44, rowH, 10); g.fill();
+        g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 1; g.stroke();
+        g.fillStyle = it.c; roundRect(g, 22, y + 9, 5, rowH - 18, 2.5); g.fill();
+        /* 번호 배지 */
+        g.fillStyle = 'rgba(255,255,255,0.06)'; roundRect(g, 42, y + 13, 38, 38, 10); g.fill();
+        g.fillStyle = it.c; g.font = 'bold 22px "Noto Sans KR", sans-serif'; g.textAlign = 'center';
+        g.fillText(it.n, 61, y + 33);
+        /* 본문 */
+        g.textAlign = 'left';
+        g.fillStyle = '#EAF4FF'; g.font = 'bold 27px "Noto Sans KR", sans-serif';
+        g.fillText(it.text, 98, y + rowH / 2 + 1);
+        /* 태그 */
+        var tw = 26 + it.tag.length * 15;
+        g.fillStyle = it.c; g.globalAlpha = 0.16; roundRect(g, W - 46 - tw, y + 18, tw, 30, 15); g.fill();
         g.globalAlpha = 1;
+        g.strokeStyle = it.c; g.globalAlpha = 0.5; g.lineWidth = 1; g.stroke(); g.globalAlpha = 1;
+        g.fillStyle = it.c; g.font = 'bold 16px "Noto Sans KR", sans-serif'; g.textAlign = 'center';
+        g.fillText(it.tag, W - 46 - tw / 2, y + 34);
       });
-      /* 우측 추이 그래프 */
-      g.strokeStyle = '#54C9A8'; g.lineWidth = 2; g.beginPath();
-      var pts = [[188, 150], [222, 132], [256, 140], [290, 108], [324, 118], [358, 86], [392, 96], [426, 64], [460, 74], [494, 48]];
-      pts.forEach(function (p, i) { if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); });
-      g.stroke();
-      g.strokeStyle = 'rgba(139,107,240,0.75)'; g.beginPath();
-      var pts2 = [[188, 170], [222, 162], [256, 166], [290, 150], [324, 158], [358, 138], [392, 146], [426, 128], [460, 136], [494, 118]];
-      pts2.forEach(function (p, i) { if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); });
-      g.stroke();
-      /* 우측 막대 */
-      for (var b = 0; b < 6; b++) {
-        var bh = 10 + ((b * 7) % 26);
-        g.fillStyle = b % 2 ? 'rgba(242,180,90,0.75)' : 'rgba(84,201,168,0.65)';
-        g.fillRect(192 + b * 16, 208 - bh, 10, bh);
-      }
-      g.fillStyle = 'rgba(255,255,255,0.35)'; g.font = '11px sans-serif';
-      g.fillText('MONITORING · 24/7', 18, 208);
+      /* 하단 요약 */
+      g.textAlign = 'left';
+      g.fillStyle = 'rgba(255,255,255,0.42)'; g.font = '600 15px "Noto Sans KR", sans-serif';
+      g.fillText('MONITORING · 24/7', 22, H - 20);
+      g.fillStyle = 'rgba(226,245,255,0.62)'; g.font = '600 16px "Noto Sans KR", sans-serif';
+      g.fillText('오늘 4건 · 인증과 접근 통제의 작은 틈', 196, H - 20);
+      g.textAlign = 'right';
+      g.fillStyle = 'rgba(255,255,255,0.34)'; g.font = '500 13px "Noto Sans KR", sans-serif';
+      g.fillText('출처 연합뉴스 · Gizmodo · CNN · People Daily', W - 22, H - 20);
       return tex(c);
     }
 
@@ -3781,24 +3826,34 @@ body.locked{overflow:hidden}
       dog.add(body);
       dog.userData = { body: body, head: head, arms: arms, lenses: lenses };
       var ppongTag = makeNameTag('뽕순이', 'rgba(31,58,95,0.9)');
-      ppongTag.position.set(0, 1.52, 0);
+      ppongTag.position.set(0, 0.20, -0.30);
+      ppongTag.scale.set(1.18, 0.33, 1);
       dog.add(ppongTag);
       dg.add(dog);
       g.add(dg);
       ppongsuni = dog;
 
-      /* 월스크린 — 데크 뒤 천장에 매단 관제 화면 */
-      var sw = 1.95, sh = 0.85, sy = 3.16, sz = CZ - DD / 2 - 0.16;
+      /* 월스크린 — 데크 뒤 천장에 매단 관제 화면 (뽕순이 뒤 대형 브리핑 보드) */
+      var sw = 2.66, sh = 1.22, sy = 3.44, sz = CZ - DD / 2 - 1.00;
+      var sbx = CX - 0.33;
       var scr = new THREE.Group();
       scr.add(rbox(sw, sh, 0.07, 0.02, M(0x16283F, { roughness: 0.55 }), 0, 0, 0));
       var face = new THREE.Mesh(new THREE.PlaneGeometry(sw - 0.1, sh - 0.1),
         new THREE.MeshBasicMaterial({ map: securityScreenTexture(), toneMapped: false }));
       face.position.z = 0.045; scr.add(face);
-      scr.position.set(CX + 0.30, sy, sz);
+      scr.position.set(sbx, sy, sz);
       g.add(scr);
-      [-0.74, 0.74].forEach(function (dx) {
+      /* 하단 기기 랙 · 상태 LED */
+      g.add(box(sw - 0.2, 0.05, 0.09, MAT.metal, sbx, sy - sh / 2 - 0.05, sz + 0.02));
+      [-0.75, 0, 0.75].forEach(function (dx, i) {
+        var led = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 6),
+          new THREE.MeshBasicMaterial({ color: [0xE2574C, 0x54C9A8, 0xF2B45A][i], toneMapped: false }));
+        led.position.set(sbx + dx * (sw / 2.4), sy - sh / 2 - 0.05, sz + 0.07);
+        g.add(led);
+      });
+      [-1.06, 1.06].forEach(function (dx) {
         var rodH = WALL_H - (sy + sh / 2);
-        g.add(cyl(0.012, 0.012, rodH, 6, MAT.metal, CX + 0.30 + dx, (WALL_H + sy + sh / 2) / 2, sz));
+        g.add(cyl(0.012, 0.012, rodH, 6, MAT.metal, sbx + dx, (WALL_H + sy + sh / 2) / 2, sz));
       });
 
       scene.add(g);
