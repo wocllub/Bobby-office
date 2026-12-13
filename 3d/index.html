@@ -334,6 +334,41 @@ main{display:flex;flex-direction:column;margin:auto 0;min-height:0}
   .visb-gb{font-size:10.5px;padding:5px 11px}
 }
 
+/* 보안 사고 현황판(관제월) 크게 보기 팝업 */
+.sbback{
+  position:fixed;inset:0;z-index:70;background:rgba(10,18,28,.58);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  opacity:0;transition:opacity .26s ease;
+}
+.sbback[hidden],.sbsheet[hidden]{display:none !important}
+.sbback.show{opacity:1}
+.sbsheet{
+  position:fixed;z-index:80;left:50%;top:50%;
+  width:min(980px,calc(100% - 20px));max-height:calc(100dvh - 24px);overflow:auto;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:16px 16px 14px;border-radius:20px;
+  background:linear-gradient(180deg,#0E2134,#08141F);color:#EAF4FF;
+  border:1px solid rgba(84,201,168,.35);
+  box-shadow:0 34px 80px -28px rgba(0,0,0,.75);
+  transform:translate(-50%,-46%);opacity:0;
+  transition:opacity .26s ease,transform .28s cubic-bezier(.2,.8,.3,1);
+}
+.sbsheet.show{opacity:1;transform:translate(-50%,-50%)}
+.sbhead{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.sbhead .sbicon{flex:0 0 auto;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:rgba(84,201,168,.16);border:1px solid rgba(84,201,168,.4)}
+.sbhead .eyebrow{font-size:9.5px;font-weight:800;letter-spacing:.14em;color:#7FD9C2}
+.sbhead h2{margin:2px 0 0;font-size:16.5px;letter-spacing:-.02em;color:#F4FBFF}
+.sbclose{margin-left:auto;flex:0 0 auto;width:34px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#EAF4FF;font-size:14px;cursor:pointer;line-height:1}
+.sbclose:hover{background:rgba(255,255,255,.16)}
+.sbclose:focus-visible{outline:2px solid #54C9A8;outline-offset:2px}
+.sbimg{display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#07131F}
+.sblist{list-style:none;margin:12px 0 0;padding:0;display:none;gap:8px}
+.sblist li{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-left:4px solid var(--sbc,#54C9A8)}
+.sblist .sbn{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--sbc,#54C9A8);background:rgba(255,255,255,.07)}
+.sblist .sbt{flex:1 1 auto;font-size:15.5px;font-weight:700;line-height:1.5;word-break:keep-all}
+.sblist .sbtag{flex:0 0 auto;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;color:var(--sbc,#54C9A8);border:1px solid var(--sbc,#54C9A8);margin-top:2px}
+.sbnote{margin:10px 0 0;font-size:11px;color:rgba(226,245,255,.55);text-align:center;word-break:keep-all}
+@media (max-width:640px){ .sblist{display:grid} }
 /* 방명록 모달 */
 .gback{
   position:fixed;inset:0;z-index:70;background:rgba(48,36,26,.44);
@@ -1107,6 +1142,22 @@ body.locked{overflow:hidden}
   </div>
   <a class="gbbtn" id="gbForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdq05eHuVRiA4FvhUC-RTO-nEOnEKRANA22N8wK4VkzOM1J-w/viewform" target="_blank" rel="noopener noreferrer">구글 폼으로 방명록 남기기 <span aria-hidden="true">→</span></a>
   <p class="gbnote">새 창에서 열립니다 · 로그인 없이 작성 · 사람 / AI 에이전트 구분 선택</p>
+</section>
+
+<div class="sbback" id="sbBack" hidden></div>
+
+<section class="sbsheet" id="sbSheet" role="dialog" aria-modal="true" aria-labelledby="sbTitle" hidden>
+  <div class="sbhead">
+    <div class="sbicon" aria-hidden="true">🛡️</div>
+    <div>
+      <div class="eyebrow">SECURITY OPERATIONS</div>
+      <h2 id="sbTitle">보안 사고 현황판</h2>
+    </div>
+    <button class="sbclose" id="sbClose" type="button" aria-label="닫기">✕</button>
+  </div>
+  <img class="sbimg" id="sbImg" alt="" decoding="async">
+  <ol class="sblist" id="sbList" aria-label="오늘의 보안 사고"></ol>
+  <p class="sbnote">바깥을 누르거나 ✕ · ESC로 닫기</p>
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -3841,6 +3892,7 @@ body.locked{overflow:hidden}
 
     /* 뽕순이 보안 관제 데스크 — 방 앞쪽(정면 우측) 관제 코너 · 전면 관제월 */
     var ppongsuni = null;
+    var secBoardFace = null;   /* 보안 사고 현황판 화면 — 클릭하면 팝업으로 크게 */
     (function ppongsuniControlRoom() {
       var CX = 6.10, CZ = 2.05;         /* 관제 코너 중심 (앞쪽 우측) */
       var PY = 0.26;                    /* 낮은 단상 높이 */
@@ -3971,6 +4023,9 @@ body.locked{overflow:hidden}
 
       scene.add(g);
       g.traverse(function (o) { if (o.isMesh) { o.userData.room = 'team'; pickables.push(o); } });
+      /* 현황판 화면·테두리는 방 열기 대신 '크게 보기' 팝업 */
+      scr.traverse(function (o) { if (o.isMesh) o.userData.room = 'secboard'; });
+      secBoardFace = face;
     })();
 
     /* ── 궤도 컨트롤 ──────────────────────────────────────── */
@@ -4049,6 +4104,53 @@ body.locked{overflow:hidden}
 
     function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
+    /* 보안 사고 현황판 크게 보기 — 관제월 텍스처(같은 캔버스)를 그대로 띄움 */
+    var sbSheet = document.getElementById('sbSheet');
+    var sbBack = document.getElementById('sbBack');
+    var sbClose = document.getElementById('sbClose');
+    var sbImg = document.getElementById('sbImg');
+    var sbList = document.getElementById('sbList');
+    var sbLastFocus = null;
+    function openSecBoard() {
+      if (!sbSheet || !sbBack || !sbSheet.hidden) return;
+      var src = secBoardFace && secBoardFace.material && secBoardFace.material.map && secBoardFace.material.map.image;
+      if (sbImg && src && src.toDataURL) {
+        try { sbImg.src = src.toDataURL('image/png'); } catch (err) {}
+      }
+      if (sbImg) sbImg.alt = '일일 보안 침해사고 브리핑 · ' + SECURITY_NEWS.map(function (it) { return it.text; }).join(' / ');
+      if (sbList) {
+        sbList.textContent = '';
+        SECURITY_NEWS.forEach(function (it) {
+          var li = document.createElement('li');
+          li.style.setProperty('--sbc', it.c);
+          var n = document.createElement('span'); n.className = 'sbn'; n.textContent = it.n;
+          var t = document.createElement('span'); t.className = 'sbt'; t.textContent = it.text;
+          var tg = document.createElement('span'); tg.className = 'sbtag'; tg.textContent = it.tag;
+          li.appendChild(n); li.appendChild(t); li.appendChild(tg);
+          sbList.appendChild(li);
+        });
+      }
+      sbLastFocus = document.activeElement;
+      sbBack.hidden = false;
+      sbSheet.hidden = false;
+      void sbBack.offsetWidth;
+      sbBack.classList.add('show');
+      sbSheet.classList.add('show');
+      if (sbClose) sbClose.focus();
+    }
+    function closeSecBoard() {
+      if (!sbSheet || !sbBack || sbSheet.hidden) return;
+      sbSheet.classList.remove('show');
+      sbBack.classList.remove('show');
+      window.setTimeout(function () { sbSheet.hidden = true; sbBack.hidden = true; }, 260);
+      if (sbLastFocus && sbLastFocus.focus) { try { sbLastFocus.focus(); } catch (err) {} }
+    }
+    if (sbClose) sbClose.addEventListener('click', closeSecBoard);
+    if (sbBack) sbBack.addEventListener('click', closeSecBoard);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && sbSheet && !sbSheet.hidden) closeSecBoard();
+    });
+
     /* 클릭 → 방 열기 / 호버 강조 */
     var ray = new THREE.Raycaster();
     var ndc = new THREE.Vector2();
@@ -4063,6 +4165,7 @@ body.locked{overflow:hidden}
       if (e.target.closest && e.target.closest('.pin')) return;
       var key = pickAt(e.clientX, e.clientY);
       if (!key) return;
+      if (key === 'secboard') { openSecBoard(); return; }
       if (key === 'profile') { window.location.href = '../profile/'; return; }
       if (window.__bo && window.__bo.openRoom) window.__bo.openRoom(key);
     });
