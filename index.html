@@ -3659,10 +3659,12 @@ body.locked{overflow:hidden}
       return g;
     }
 
-    function makeNameTag(text, bgHex) {
+    function makeNameTag(text, bgHex, res) {
+      var k = res || 1;   /* 해상도 배율 — 크게 띄우는 이름표가 흐려지지 않게 */
       var c = document.createElement('canvas');
-      c.width = 256; c.height = 72;
+      c.width = 256 * k; c.height = 72 * k;
       var ctx = c.getContext('2d');
+      ctx.scale(k, k);
       ctx.fillStyle = bgHex || 'rgba(28,24,42,0.82)';
       ctx.beginPath();
       if (ctx.roundRect) ctx.roundRect(8, 10, 240, 52, 26);
@@ -3733,8 +3735,9 @@ body.locked{overflow:hidden}
     duet.position.set(0, 0.46, -0.92);
     duet.rotation.y = -0.12;
     duet.scale.setScalar(1.12);
-    var duetTag = makeNameTag('Claude Duet', 'rgba(201,100,66,0.92)');
-    duetTag.position.set(0, 1.82, 0);
+    var duetTag = makeNameTag('Claude Duet', 'rgba(201,100,66,0.97)', 2);
+    duetTag.scale.set(2.3, 0.65, 1);      /* 휴대폰에서도 읽히게 기본(1.35×0.38)보다 약 1.7배 */
+    duetTag.position.set(0, 2.12, 0);     /* 산타 모자 위로 띄워 캐릭터와 겹치지 않게 */
     duet.add(duetTag);
     (function duetDesk() {
       var g = group(0, 0, 0);
