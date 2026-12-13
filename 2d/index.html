@@ -74,6 +74,18 @@ main{display:flex;flex-direction:column;margin:auto 0;min-height:0}
   white-space:nowrap;box-shadow:inset 0 1px 0 #fff;
 }
 @media (max-width:430px){ .clock{font-size:11px;padding:6px 9px} .masthead h1{font-size:17px} .seal{width:42px;height:42px;font-size:21px} }
+/* 3D 오피스로 돌아가는 버튼 (3D의 '2D 오피스' 버튼과 짝) */
+.mast-right{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.go3d{
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;text-decoration:none;
+  padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:-.01em;color:#fff;
+  background:linear-gradient(160deg,#8468F3,#5B3FD0);border:1px solid rgba(76,48,180,.35);
+  box-shadow:0 10px 22px -14px rgba(76,48,180,.9);transition:transform .15s ease,background .18s ease;
+}
+.go3d:hover{background:linear-gradient(160deg,#9077F7,#6347D8)}
+.go3d:active{transform:translateY(1px)}
+.go3d:focus-visible{outline:2px solid rgba(107,78,230,.6);outline-offset:2px}
+@media (max-width:560px){ .mast-right .clock{display:none} .go3d{padding:7px 11px;font-size:11.5px} }
 
 /* ── map ────────────────────────────────── */
 .mapframe{position:relative;width:min(100%,720px,calc((100dvh - 300px) * 1.2496));margin:0 auto}
@@ -743,7 +755,10 @@ textarea::placeholder,input::placeholder{color:#B7A691}
           <p class="who">새콤한아이와 비서팀이 지키는 여덟 개의 방</p>
         </div>
       </div>
-      <div class="clock" id="clock">—</div>
+      <div class="mast-right">
+        <div class="clock" id="clock">—</div>
+        <a class="go3d" href="../" aria-label="3D 오피스로 이동">🧊 3D 오피스</a>
+      </div>
     </header>
 
     <div class="mapframe">
@@ -821,6 +836,7 @@ textarea::placeholder,input::placeholder{color:#B7A691}
       <button type="button" data-room="ai"><span class="di" aria-hidden="true">🤖</span><span class="lbl">AI 사용량</span></button>
       <button type="button" data-room="team"><span class="di" aria-hidden="true">🤝</span><span class="lbl">비서팀</span></button>
       <a class="docklink" href="https://wocllub.github.io/Bobby-office/profile/" target="_blank" rel="noopener noreferrer" aria-label="프로필 랜딩페이지 (새 창에서 열림)"><span class="di" aria-hidden="true">👤</span><span class="lbl">프로필</span></a>
+      <a class="docklink" href="../" aria-label="3D 오피스로 이동"><span class="di" aria-hidden="true">🧊</span><span class="lbl">3D 오피스</span></a>
     </nav>
 
     <p class="footnote">파일 하나로 어디서든 열리는 오피스 · 비서팀 4인과 여덟 개의 방, 메모·일정·비서실·생활·자산은 비밀번호로 잠근 비공개 공간입니다</p>
