@@ -74,6 +74,18 @@ main{display:flex;flex-direction:column;margin:auto 0;min-height:0}
   white-space:nowrap;box-shadow:inset 0 1px 0 #fff;
 }
 @media (max-width:430px){ .clock{font-size:11px;padding:6px 9px} .masthead h1{font-size:17px} .seal{width:42px;height:42px;font-size:21px} }
+/* 3D 오피스로 돌아가는 버튼 (3D의 '2D 오피스' 버튼과 짝) */
+.mast-right{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.go3d{
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;text-decoration:none;
+  padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:-.01em;color:#fff;
+  background:linear-gradient(160deg,#8468F3,#5B3FD0);border:1px solid rgba(76,48,180,.35);
+  box-shadow:0 10px 22px -14px rgba(76,48,180,.9);transition:transform .15s ease,background .18s ease;
+}
+.go3d:hover{background:linear-gradient(160deg,#9077F7,#6347D8)}
+.go3d:active{transform:translateY(1px)}
+.go3d:focus-visible{outline:2px solid rgba(107,78,230,.6);outline-offset:2px}
+@media (max-width:560px){ .mast-right .clock{display:none} .go3d{padding:7px 11px;font-size:11.5px} }
 
 /* ── map ────────────────────────────────── */
 .mapframe{position:relative;width:min(100%,720px,calc((100dvh - 300px) * 1.2496));margin:0 auto}
@@ -743,7 +755,10 @@ textarea::placeholder,input::placeholder{color:#B7A691}
           <p class="who">새콤한아이와 비서팀이 지키는 여덟 개의 방</p>
         </div>
       </div>
-      <div class="clock" id="clock">—</div>
+      <div class="mast-right">
+        <div class="clock" id="clock">—</div>
+        <a class="go3d" href="../" aria-label="3D 오피스로 이동">🧊 3D 오피스</a>
+      </div>
     </header>
 
     <div class="mapframe">
@@ -821,6 +836,7 @@ textarea::placeholder,input::placeholder{color:#B7A691}
       <button type="button" data-room="ai"><span class="di" aria-hidden="true">🤖</span><span class="lbl">AI 사용량</span></button>
       <button type="button" data-room="team"><span class="di" aria-hidden="true">🤝</span><span class="lbl">비서팀</span></button>
       <a class="docklink" href="https://wocllub.github.io/Bobby-office/profile/" target="_blank" rel="noopener noreferrer" aria-label="프로필 랜딩페이지 (새 창에서 열림)"><span class="di" aria-hidden="true">👤</span><span class="lbl">프로필</span></a>
+      <a class="docklink" href="../" aria-label="3D 오피스로 이동"><span class="di" aria-hidden="true">🧊</span><span class="lbl">3D 오피스</span></a>
     </nav>
 
     <p class="footnote">파일 하나로 어디서든 열리는 오피스 · 비서팀 4인과 여덟 개의 방, 메모·일정·비서실·생활·자산은 비밀번호로 잠근 비공개 공간입니다</p>
@@ -1015,24 +1031,24 @@ textarea::placeholder,input::placeholder{color:#B7A691}
 
   /* ── 날씨 시드 ─────────────────────────────────────── */
   var WEATHER = {
-    updated: '2026-12-12 05:15',
-    lead: '지금 서울은 0°C, 체감 -1°C인 구름 조금 토요일 새벽입니다. 오늘은 최저 -1°C·최고 6°C로 아침은 영하로 떨어졌다가 낮 14~15시에 5~6°C까지 오르고 강수확률은 0%입니다. 일출 07:36·일몰 17:14로 해가 짧으니 낮 일정은 밝을 때 마무리하세요. 내일(12/13)은 1~7°C 흐림, 수요일(12/16)·목요일(12/17)은 비 예보가 78%·86%로 들어와 있습니다. 공기는 미세먼지 36·초미세먼지 31 µg/m³로 보통입니다.',
-    now: { temp: 0, feels: -1, cond: '구름 조금', humidity: 81, wind: '서풍 6km/h' },
-    today: { date: '2026-12-12', low: -1, high: 6, cond: '구름 조금', pop: 0, sunrise: '07:36', sunset: '17:14', popNote: '밤 11시까지 시간별 강수확률이 모두 0%라 우산은 필요 없습니다. 다만 아침 6~8시는 영하 1°C까지 떨어지니 나설 때 따뜻하게 입으세요.' },
-    air: { station: '용산구', at: '05:00', pm10: 36, pm10Grade: '보통', pm25: 31, pm25Grade: '보통' },
+    updated: '2026-12-21 05:20',
+    lead: '지금 서울은 -6°C, 체감 -6°C인 맑은 월요일 새벽입니다. 오늘은 최저 -6°C·최고 3°C로, 오후에 눈발이 날릴 수 있고 강수확률은 43%입니다. 일출 07:42·일몰 17:17으로 해는 9시간 35분뿐입니다. 내일(12/22)은 최저 0°C·최고 6°C로 대체로 흐리고 강수확률 0%, 수요일(12/23)은 1~8°C로 흐리고 강수확률 35%입니다. 성탄절(12/25) 눈발 뒤 주말에는 크게 추워져 토요일(12/26)이 최저 -12°C·최고 -5°C입니다. 공기는 미세먼지 39 µg/m³·초미세먼지 26 µg/m³ 모두 보통이고, 내일 예보는 미세먼지 보통·초미세먼지 나쁨입니다.',
+    now: { temp: -6, feels: -6, cond: '맑음', humidity: 68, wind: '동풍 3km/h' },
+    today: { date: '2026-12-21', low: -6, high: 3, cond: '눈발', pop: 43, sunrise: '07:42', sunset: '17:17', popNote: '시간별 강수확률은 15시 3%·16시 6%로 가장 높고 나머지 시간은 모두 0%입니다. 아침 9시까지 -4~-6°C로 매우 춥고, 낮 14~17시에 3°C까지 올라 가장 덜 춥습니다.' },
+    air: { station: '용산구', at: '04:00', pm10: 39, pm10Grade: '보통', pm25: 26, pm25Grade: '보통' },
     tips: [
-      '토요일(12/12)은 최저 -1°C·최고 6°C입니다. 아침 6~8시 영하 1°C로 가장 춥고 낮 15시에 6°C까지 오르니, 아침엔 두꺼운 겉옷을 입고 낮에 벗을 수 있게 챙기세요. 강수확률은 0%입니다.',
-      '일출 07:36·일몰 17:14로 해가 짧습니다. 오후 외부 일정은 17시 전에 마무리하고, 밤 20시 3°C까지 떨어지니 귀가길 여유를 두세요.',
-      '미세먼지 36·초미세먼지 31 µg/m³로 모두 보통입니다. 내일(12/13)은 1~7°C 흐림, 수요일(12/16)·목요일(12/17)은 비 예보 78%·86%라 우산을 현관에 두세요.'
+      '월요일(12/21)은 최저 -6°C·최고 3°C로 아침까지 영하권입니다. 새벽 -6°C·체감 -6°C에 습도 68%, 동풍 3km/h로 바람은 약하지만 기온 자체가 낮으니 목도리·장갑·두꺼운 외투를 챙기고, 그늘진 보도와 계단의 빙판을 조심하세요.',
+      '강수확률 43%로 오후 눈발이 잡혀 있습니다. 시간별로는 15시 3%·16시 6%로 가장 높고 나머지 시간은 0%라, 오후 4시 무렵 잠깐 날릴 수 있는 정도입니다. 일출 07:42·일몰 17:17로 해가 9시간 35분뿐이고, 아침 9시까지 -4~-6°C에 머물다 낮 14~17시에 3°C까지 올라 가장 덜 추우니 외출은 오후에 잡으세요. 내일(12/22)은 0~6°C로 대체로 흐리고 강수확률 0%입니다.',
+      '미세먼지 39 µg/m³·초미세먼지 26 µg/m³ 모두 보통입니다(1시간·24시간 평균 모두 보통). 내일(12/22) 예보는 미세먼지 보통·초미세먼지 나쁨이니 호흡기가 민감하면 내일은 마스크를 챙기고, 환기는 오늘 짧게 나누어 하세요. 성탄절(12/25) 눈발 뒤 토요일(12/26) 아침은 -12°C까지 떨어지니 난방과 수도 동파 대비도 해 두세요.'
     ],
     days: [
-      { date: '2026-12-12', cond: '구름 조금', emoji: '⛅', low: -1, high: 6, pop: 0 },
-      { date: '2026-12-13', cond: '흐림', emoji: '☁️', low: 1, high: 7, pop: 0 },
-      { date: '2026-12-14', cond: '대체로 흐림', emoji: '🌥', low: 3, high: 8, pop: 0 },
-      { date: '2026-12-15', cond: '대체로 흐림', emoji: '🌥', low: 2, high: 7, pop: 0 },
-      { date: '2026-12-16', cond: '비', emoji: '🌧', low: 2, high: 6, pop: 78 },
-      { date: '2026-12-17', cond: '비', emoji: '🌧', low: 4, high: 7, pop: 86 },
-      { date: '2026-12-18', cond: '대체로 맑음', emoji: '🌤', low: -2, high: 4, pop: 0 }
+      { date: '2026-12-21', cond: '눈발', emoji: '🌨', low: -6, high: 3, pop: 43 },
+      { date: '2026-12-22', cond: '대체로 흐림', emoji: '🌥', low: 0, high: 6, pop: 0 },
+      { date: '2026-12-23', cond: '흐림', emoji: '☁️', low: 1, high: 8, pop: 35 },
+      { date: '2026-12-24', cond: '대체로 흐림', emoji: '🌥', low: 0, high: 5, pop: 27 },
+      { date: '2026-12-25', cond: '눈발', emoji: '🌨', low: -8, high: 3, pop: 53 },
+      { date: '2026-12-26', cond: '맑음', emoji: '☀️', low: -12, high: -5, pop: 0 },
+      { date: '2026-12-27', cond: '눈발', emoji: '🌨', low: -11, high: -1, pop: 35 }
     ]
   };
 

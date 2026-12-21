@@ -334,6 +334,41 @@ main{display:flex;flex-direction:column;margin:auto 0;min-height:0}
   .visb-gb{font-size:10.5px;padding:5px 11px}
 }
 
+/* 보안 사고 현황판(관제월) 크게 보기 팝업 */
+.sbback{
+  position:fixed;inset:0;z-index:70;background:rgba(10,18,28,.58);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  opacity:0;transition:opacity .26s ease;
+}
+.sbback[hidden],.sbsheet[hidden]{display:none !important}
+.sbback.show{opacity:1}
+.sbsheet{
+  position:fixed;z-index:80;left:50%;top:50%;
+  width:min(980px,calc(100% - 20px));max-height:calc(100dvh - 24px);overflow:auto;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:16px 16px 14px;border-radius:20px;
+  background:linear-gradient(180deg,#0E2134,#08141F);color:#EAF4FF;
+  border:1px solid rgba(84,201,168,.35);
+  box-shadow:0 34px 80px -28px rgba(0,0,0,.75);
+  transform:translate(-50%,-46%);opacity:0;
+  transition:opacity .26s ease,transform .28s cubic-bezier(.2,.8,.3,1);
+}
+.sbsheet.show{opacity:1;transform:translate(-50%,-50%)}
+.sbhead{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.sbhead .sbicon{flex:0 0 auto;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:rgba(84,201,168,.16);border:1px solid rgba(84,201,168,.4)}
+.sbhead .eyebrow{font-size:9.5px;font-weight:800;letter-spacing:.14em;color:#7FD9C2}
+.sbhead h2{margin:2px 0 0;font-size:16.5px;letter-spacing:-.02em;color:#F4FBFF}
+.sbclose{margin-left:auto;flex:0 0 auto;width:34px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#EAF4FF;font-size:14px;cursor:pointer;line-height:1}
+.sbclose:hover{background:rgba(255,255,255,.16)}
+.sbclose:focus-visible{outline:2px solid #54C9A8;outline-offset:2px}
+.sbimg{display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#07131F}
+.sblist{list-style:none;margin:12px 0 0;padding:0;display:none;gap:8px}
+.sblist li{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-left:4px solid var(--sbc,#54C9A8)}
+.sblist .sbn{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--sbc,#54C9A8);background:rgba(255,255,255,.07)}
+.sblist .sbt{flex:1 1 auto;font-size:15.5px;font-weight:700;line-height:1.5;word-break:keep-all}
+.sblist .sbtag{flex:0 0 auto;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;color:var(--sbc,#54C9A8);border:1px solid var(--sbc,#54C9A8);margin-top:2px}
+.sbnote{margin:10px 0 0;font-size:11px;color:rgba(226,245,255,.55);text-align:center;word-break:keep-all}
+@media (max-width:640px){ .sblist{display:grid} }
 /* 방명록 모달 */
 .gback{
   position:fixed;inset:0;z-index:70;background:rgba(48,36,26,.44);
@@ -997,7 +1032,7 @@ body.locked{overflow:hidden}
       <div class="seal" aria-hidden="true">ㅅ</div>
       <div>
         <h1>이봉우 님의 3D 오피스</h1>
-        <p class="who">새콤한아이와 비서팀이 지키는 아홉 개의 방</p>
+        <p class="who">새콤한아이와 비서팀이 지키는 여덟 개의 방</p>
       </div>
     </div>
     <div class="topbar-right">
@@ -1012,13 +1047,13 @@ body.locked{overflow:hidden}
       <button class="pin" type="button" data-room="memo" data-anchor="-4.3,2.75,-3.5" aria-label="메모·일정 (비공개) 방 열기">
         <span class="dot" aria-hidden="true">📝<i class="lockmark">🔒</i></span><span class="taglabel">메모·일정<i class="lk">🔒</i></span>
       </button>
-      <button class="pin" type="button" data-room="office" data-anchor="0.1,2.35,-3.0" aria-label="비서실 (비공개) 방 열기">
+      <button class="pin" type="button" data-room="office" data-anchor="-0.5,3.5,-3.6" aria-label="비서실 (비공개) 방 열기">
         <span class="dot" aria-hidden="true">💼<i class="lockmark">🔒</i></span><span class="taglabel">비서실<i class="lk">🔒</i></span>
       </button>
       <button class="pin" type="button" data-room="studio" data-anchor="-6.5,2.55,1.4" aria-label="콘텐츠 스튜디오 방 열기">
         <span class="dot" aria-hidden="true">✍️</span><span class="taglabel">콘텐츠</span>
       </button>
-      <button class="pin" type="button" data-room="lab" data-anchor="4.3,3.55,-5.05" aria-label="AI 리서치·강의 방 열기">
+      <button class="pin" type="button" data-room="lab" data-anchor="4.3,4.6,-5.05" aria-label="AI 리서치·강의 방 열기">
         <span class="dot" aria-hidden="true">🎓</span><span class="taglabel">AI 리서치</span>
       </button>
       <button class="pin" type="button" data-room="life" data-anchor="-3.2,2.15,4.0" aria-label="생활·자산·청약 (비공개) 방 열기">
@@ -1030,7 +1065,7 @@ body.locked{overflow:hidden}
       <button class="pin" type="button" data-room="ai" data-anchor="-7.3,2.95,-1.9" aria-label="AI 사용량 방 열기">
         <span class="dot" aria-hidden="true">🤖</span><span class="taglabel">AI 사용량</span>
       </button>
-      <button class="pin" type="button" data-room="team" data-anchor="1.25,2.15,2.9" aria-label="비서팀 소개 열기">
+      <button class="pin" type="button" data-room="team" data-anchor="2.8,1.2,4.6" aria-label="비서팀 소개 열기">
         <span class="dot" aria-hidden="true">🤝</span><span class="taglabel">비서팀</span>
       </button>
       <a class="pin" href="./profile/" data-anchor="4.9,2.7,3.4" aria-label="프로필 랜딩페이지 열기">
@@ -1107,6 +1142,22 @@ body.locked{overflow:hidden}
   </div>
   <a class="gbbtn" id="gbForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdq05eHuVRiA4FvhUC-RTO-nEOnEKRANA22N8wK4VkzOM1J-w/viewform" target="_blank" rel="noopener noreferrer">구글 폼으로 방명록 남기기 <span aria-hidden="true">→</span></a>
   <p class="gbnote">새 창에서 열립니다 · 로그인 없이 작성 · 사람 / AI 에이전트 구분 선택</p>
+</section>
+
+<div class="sbback" id="sbBack" hidden></div>
+
+<section class="sbsheet" id="sbSheet" role="dialog" aria-modal="true" aria-labelledby="sbTitle" hidden>
+  <div class="sbhead">
+    <div class="sbicon" aria-hidden="true">🛡️</div>
+    <div>
+      <div class="eyebrow">SECURITY OPERATIONS</div>
+      <h2 id="sbTitle">보안 사고 현황판</h2>
+    </div>
+    <button class="sbclose" id="sbClose" type="button" aria-label="닫기">✕</button>
+  </div>
+  <img class="sbimg" id="sbImg" alt="" decoding="async">
+  <ol class="sblist" id="sbList" aria-label="오늘의 보안 사고"></ol>
+  <p class="sbnote">바깥을 누르거나 ✕ · ESC로 닫기</p>
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1260,24 +1311,24 @@ body.locked{overflow:hidden}
 
   /* ── 날씨 시드 ─────────────────────────────────────── */
   var WEATHER = {
-    updated: '2026-12-12 05:15',
-    lead: '지금 서울은 0°C, 체감 -1°C인 구름 조금 토요일 새벽입니다. 오늘은 최저 -1°C·최고 6°C로 아침은 영하로 떨어졌다가 낮 14~15시에 5~6°C까지 오르고 강수확률은 0%입니다. 일출 07:36·일몰 17:14로 해가 짧으니 낮 일정은 밝을 때 마무리하세요. 내일(12/13)은 1~7°C 흐림, 수요일(12/16)·목요일(12/17)은 비 예보가 78%·86%로 들어와 있습니다. 공기는 미세먼지 36·초미세먼지 31 µg/m³로 보통입니다.',
-    now: { temp: 0, feels: -1, cond: '구름 조금', humidity: 81, wind: '서풍 6km/h' },
-    today: { date: '2026-12-12', low: -1, high: 6, cond: '구름 조금', pop: 0, sunrise: '07:36', sunset: '17:14', popNote: '밤 11시까지 시간별 강수확률이 모두 0%라 우산은 필요 없습니다. 다만 아침 6~8시는 영하 1°C까지 떨어지니 나설 때 따뜻하게 입으세요.' },
-    air: { station: '용산구', at: '05:00', pm10: 36, pm10Grade: '보통', pm25: 31, pm25Grade: '보통' },
+    updated: '2026-12-21 05:20',
+    lead: '지금 서울은 -6°C, 체감 -6°C인 맑은 월요일 새벽입니다. 오늘은 최저 -6°C·최고 3°C로, 오후에 눈발이 날릴 수 있고 강수확률은 43%입니다. 일출 07:42·일몰 17:17으로 해는 9시간 35분뿐입니다. 내일(12/22)은 최저 0°C·최고 6°C로 대체로 흐리고 강수확률 0%, 수요일(12/23)은 1~8°C로 흐리고 강수확률 35%입니다. 성탄절(12/25) 눈발 뒤 주말에는 크게 추워져 토요일(12/26)이 최저 -12°C·최고 -5°C입니다. 공기는 미세먼지 39 µg/m³·초미세먼지 26 µg/m³ 모두 보통이고, 내일 예보는 미세먼지 보통·초미세먼지 나쁨입니다.',
+    now: { temp: -6, feels: -6, cond: '맑음', humidity: 68, wind: '동풍 3km/h' },
+    today: { date: '2026-12-21', low: -6, high: 3, cond: '눈발', pop: 43, sunrise: '07:42', sunset: '17:17', popNote: '시간별 강수확률은 15시 3%·16시 6%로 가장 높고 나머지 시간은 모두 0%입니다. 아침 9시까지 -4~-6°C로 매우 춥고, 낮 14~17시에 3°C까지 올라 가장 덜 춥습니다.' },
+    air: { station: '용산구', at: '04:00', pm10: 39, pm10Grade: '보통', pm25: 26, pm25Grade: '보통' },
     tips: [
-      '토요일(12/12)은 최저 -1°C·최고 6°C입니다. 아침 6~8시 영하 1°C로 가장 춥고 낮 15시에 6°C까지 오르니, 아침엔 두꺼운 겉옷을 입고 낮에 벗을 수 있게 챙기세요. 강수확률은 0%입니다.',
-      '일출 07:36·일몰 17:14로 해가 짧습니다. 오후 외부 일정은 17시 전에 마무리하고, 밤 20시 3°C까지 떨어지니 귀가길 여유를 두세요.',
-      '미세먼지 36·초미세먼지 31 µg/m³로 모두 보통입니다. 내일(12/13)은 1~7°C 흐림, 수요일(12/16)·목요일(12/17)은 비 예보 78%·86%라 우산을 현관에 두세요.'
+      '월요일(12/21)은 최저 -6°C·최고 3°C로 아침까지 영하권입니다. 새벽 -6°C·체감 -6°C에 습도 68%, 동풍 3km/h로 바람은 약하지만 기온 자체가 낮으니 목도리·장갑·두꺼운 외투를 챙기고, 그늘진 보도와 계단의 빙판을 조심하세요.',
+      '강수확률 43%로 오후 눈발이 잡혀 있습니다. 시간별로는 15시 3%·16시 6%로 가장 높고 나머지 시간은 0%라, 오후 4시 무렵 잠깐 날릴 수 있는 정도입니다. 일출 07:42·일몰 17:17로 해가 9시간 35분뿐이고, 아침 9시까지 -4~-6°C에 머물다 낮 14~17시에 3°C까지 올라 가장 덜 추우니 외출은 오후에 잡으세요. 내일(12/22)은 0~6°C로 대체로 흐리고 강수확률 0%입니다.',
+      '미세먼지 39 µg/m³·초미세먼지 26 µg/m³ 모두 보통입니다(1시간·24시간 평균 모두 보통). 내일(12/22) 예보는 미세먼지 보통·초미세먼지 나쁨이니 호흡기가 민감하면 내일은 마스크를 챙기고, 환기는 오늘 짧게 나누어 하세요. 성탄절(12/25) 눈발 뒤 토요일(12/26) 아침은 -12°C까지 떨어지니 난방과 수도 동파 대비도 해 두세요.'
     ],
     days: [
-      { date: '2026-12-12', cond: '구름 조금', emoji: '⛅', low: -1, high: 6, pop: 0 },
-      { date: '2026-12-13', cond: '흐림', emoji: '☁️', low: 1, high: 7, pop: 0 },
-      { date: '2026-12-14', cond: '대체로 흐림', emoji: '🌥', low: 3, high: 8, pop: 0 },
-      { date: '2026-12-15', cond: '대체로 흐림', emoji: '🌥', low: 2, high: 7, pop: 0 },
-      { date: '2026-12-16', cond: '비', emoji: '🌧', low: 2, high: 6, pop: 78 },
-      { date: '2026-12-17', cond: '비', emoji: '🌧', low: 4, high: 7, pop: 86 },
-      { date: '2026-12-18', cond: '대체로 맑음', emoji: '🌤', low: -2, high: 4, pop: 0 }
+      { date: '2026-12-21', cond: '눈발', emoji: '🌨', low: -6, high: 3, pop: 43 },
+      { date: '2026-12-22', cond: '대체로 흐림', emoji: '🌥', low: 0, high: 6, pop: 0 },
+      { date: '2026-12-23', cond: '흐림', emoji: '☁️', low: 1, high: 8, pop: 35 },
+      { date: '2026-12-24', cond: '대체로 흐림', emoji: '🌥', low: 0, high: 5, pop: 27 },
+      { date: '2026-12-25', cond: '눈발', emoji: '🌨', low: -8, high: 3, pop: 53 },
+      { date: '2026-12-26', cond: '맑음', emoji: '☀️', low: -12, high: -5, pop: 0 },
+      { date: '2026-12-27', cond: '눈발', emoji: '🌨', low: -11, high: -1, pop: 35 }
     ]
   };
 
@@ -3206,17 +3257,76 @@ body.locked{overflow:hidden}
       setRing('memo', -4.3, -2.7, 0x9A7CF5, 1.3);
     })();
 
-    /* 3. AI 리서치·강의 — 책장 + 화이트보드 */
+    /* 3-0. 복층 서재 — 오른쪽 뒤 AI 리서치 자리를 2층으로 올린다.
+       바닥판 x[3.5, 8.8] · z[-6.39, -2.75] · 높이 LOFT_Y, 오른쪽 끝 계단으로 앞쪽(+z) 바닥과 이어진다. */
+    var LOFT_Y = 1.95;
+    (function studyLoft() {
+      var X0 = 3.5, X1 = HX, Z0 = -HZ + 0.11, Z1 = -2.75;
+      var SX0 = 7.95, SX1 = 8.75;          /* 계단 폭 (오른쪽 끝) */
+      var g = new THREE.Group();
+      var cx = (X0 + X1) / 2, cz = (Z0 + Z1) / 2;
+      /* 바닥판 + 앞 테두리 */
+      g.add(box(X1 - X0, 0.16, Z1 - Z0, MAT.wood, cx, LOFT_Y - 0.08, cz));
+      g.add(box(X1 - X0, 0.2, 0.06, MAT.darkwood, cx, LOFT_Y - 0.1, Z1 + 0.03));
+      g.add(box(0.06, 0.2, Z1 - Z0, MAT.darkwood, X0 - 0.03, LOFT_Y - 0.1, cz));
+      g.add(box(X1 - X0, 0.03, 0.03, MAT.gold, cx, LOFT_Y + 0.005, Z1 + 0.05));
+      /* 기둥 */
+      [[X0 + 0.1, Z1 - 0.1], [6.2, Z1 - 0.1], [X1 - 0.1, Z1 - 0.1], [X0 + 0.1, -4.6]].forEach(function (p) {
+        g.add(box(0.14, LOFT_Y - 0.16, 0.14, MAT.darkwood, p[0], (LOFT_Y - 0.16) / 2, p[1]));
+      });
+      /* 난간 — 앞쪽(계단 자리 제외)과 왼쪽 */
+      var RH = 0.92;
+      function railRun(ax, az, bx, bz) {
+        var len = Math.hypot(bx - ax, bz - az), n = Math.max(2, Math.round(len / 0.42));
+        var top = box(len + 0.06, 0.05, 0.07, MAT.darkwood, (ax + bx) / 2, LOFT_Y + RH, (az + bz) / 2);
+        top.rotation.y = -Math.atan2(bz - az, bx - ax);
+        g.add(top);
+        for (var i = 0; i <= n; i++) {
+          var t = i / n;
+          g.add(cyl(0.022, 0.022, RH, 8, i === 0 || i === n ? MAT.darkwood : MAT.gold,
+            ax + (bx - ax) * t, LOFT_Y + RH / 2, az + (bz - az) * t));
+        }
+      }
+      railRun(X0, Z1, SX0 - 0.04, Z1);
+      railRun(X0, Z0 + 0.15, X0, Z1);
+      /* 계단 — 바닥판 앞 끝(Z1)에서 앞쪽으로 내려온다 */
+      var N = 10, RISE = LOFT_Y / N, TREAD = 0.25, SW = SX1 - SX0, SCX = (SX0 + SX1) / 2;
+      for (var s = 0; s < N; s++) {
+        var h = (s + 1) * RISE;
+        var z = Z1 + (N - 1 - s) * TREAD + TREAD / 2;
+        g.add(box(SW, h, TREAD, MAT.woodLight, SCX, h / 2, z));
+        g.add(box(SW + 0.04, 0.035, TREAD + 0.02, MAT.wood, SCX, h + 0.017, z));
+      }
+      /* 계단 손잡이 (왼쪽) */
+      var run = N * TREAD, hl = Math.hypot(run, LOFT_Y);
+      var hand = box(0.06, 0.05, hl, MAT.darkwood, SX0 - 0.03, LOFT_Y / 2 + RH, Z1 + run / 2);
+      hand.rotation.x = Math.atan2(LOFT_Y, run);
+      g.add(hand);
+      g.add(cyl(0.03, 0.03, RH + 0.1, 8, MAT.darkwood, SX0 - 0.03, (RH + 0.1) / 2, Z1 + run - 0.12));
+      /* 아래층 — 낮은 수납장 · 화분 · 스탠드 */
+      g.add(rbox(2.6, 0.78, 0.5, 0.05, MAT.woodLight));
+      g.children[g.children.length - 1].position.set(5.9, 0.39, Z0 + 0.3);
+      [5.0, 5.9, 6.8].forEach(function (x) {
+        g.add(box(0.8, 0.02, 0.02, MAT.gold, x, 0.6, Z0 + 0.56));
+      });
+      var p1 = plant(0.95); p1.position.set(X0 + 0.45, 0, Z1 - 0.45); g.add(p1);
+      var p2 = plant(0.8); p2.position.set(7.6, 0, Z0 + 0.4); g.add(p2);
+      scene.add(g);
+      g.traverse(function (o) { if (o.isMesh) { o.userData.room = 'lab'; pickables.push(o); } });
+    })();
+
+    /* 3. AI 리서치·강의 — 책장 + 화이트보드 (복층 서재 2층) */
     (function labZone() {
       var g = group(5.35, -4.95, -0.10);
-      var shelf = bookshelf(2.9, 2.5, 0.62);
+      g.position.y = LOFT_Y;
+      var shelf = bookshelf(2.9, 2.1, 0.62);
       shelf.position.set(-0.15, 0, -0.55); g.add(shelf);
       var wb = new THREE.Group();
       wb.add(rbox(1.85, 1.2, 0.06, 0.03, MAT.metal, 0, 0, 0));
       var face = new THREE.Mesh(new THREE.PlaneGeometry(1.76, 1.11),
         new THREE.MeshStandardMaterial({ map: boardTexture(), roughness: 0.5 }));
       face.position.z = 0.04; wb.add(face);
-      wb.position.set(-1.95, 1.75, 0.70); wb.rotation.y = 1.15;
+      wb.position.set(-1.65, 1.45, 0.55); wb.rotation.y = 1.15;
       g.add(wb);
       var legs = [[-0.75, 1.05], [0.75, 1.05]];
       legs.forEach(function (p) {
@@ -3224,12 +3334,13 @@ body.locked{overflow:hidden}
         g.add(l);
       });
       /* 강의용 스툴 */
-      var stool = cyl(0.32, 0.3, 0.09, 18, MAT.fabricDeep, -0.35, 0.55, 1.25); g.add(stool);
-      g.add(cyl(0.05, 0.06, 0.52, 10, MAT.dark, -0.35, 0.27, 1.25));
-      var rug2 = new THREE.Mesh(new THREE.CircleGeometry(1.15, 28), M(0xDCE6D8, { roughness: 0.98 }));
-      rug2.rotation.x = -Math.PI / 2; rug2.position.set(-0.2, 0.006, 1.1); rug2.receiveShadow = true; g.add(rug2);
-      registerZone('lab', g, new THREE.Vector3(3.95, 3.55, -5.05));
-      setRing('lab', 5.6, -3.35, 0xF2B45A, 1.25);
+      var stool = cyl(0.32, 0.3, 0.09, 18, MAT.fabricDeep, -0.35, 0.55, 1.0); g.add(stool);
+      g.add(cyl(0.05, 0.06, 0.52, 10, MAT.dark, -0.35, 0.27, 1.0));
+      var rug2 = new THREE.Mesh(new THREE.CircleGeometry(0.95, 28), M(0xDCE6D8, { roughness: 0.98 }));
+      rug2.rotation.x = -Math.PI / 2; rug2.position.set(-0.2, 0.006, 0.85); rug2.receiveShadow = true; g.add(rug2);
+      registerZone('lab', g, new THREE.Vector3(3.95, 4.6, -5.05));
+      setRing('lab', 5.6, -4.1, 0xF2B45A, 1.05);
+      rings.lab.position.y = LOFT_Y + 0.012;   /* 2층 바닥 위에 표시 */
     })();
 
     /* 4. 생활·자산·청약 — 소파 + 금고 */
@@ -3659,6 +3770,11 @@ body.locked{overflow:hidden}
       return g;
     }
 
+    /* 캐릭터 이름표 — 휴대폰(세로 화면)에서는 resize()가 boost 배율만큼 키운다 */
+    var nameTags = [];
+    function boostTag(sp, boost) {
+      nameTags.push({ sp: sp, x: sp.scale.x, y: sp.scale.y, boost: boost || 1.7 });
+    }
     function makeNameTag(text, bgHex, res) {
       var k = res || 1;   /* 해상도 배율 — 크게 띄우는 이름표가 흐려지지 않게 */
       var c = document.createElement('canvas');
@@ -3691,9 +3807,10 @@ body.locked{overflow:hidden}
     saecom.position.set(0, 0.46, -0.95);
     saecom.rotation.y = -0.12;
     saecom.scale.setScalar(1.20);
-    var saecomTag = makeNameTag('새콤한아이', 'rgba(107,78,230,0.88)');
+    var saecomTag = makeNameTag('새콤한아이', 'rgba(107,78,230,0.92)', 2);
     saecomTag.position.set(0, 1.88, 0);
     saecom.add(saecomTag);
+    boostTag(saecomTag);
     saecom.traverse(function (o) { if (o.isMesh) { o.userData.room = 'office'; pickables.push(o); } });
     saecomGroup.add(saecom);
 
@@ -3701,9 +3818,11 @@ body.locked{overflow:hidden}
     bong.position.set(0, 0.46, -0.92);
     bong.rotation.y = -0.12;
     bong.scale.setScalar(1.12);
-    var bongTag = makeNameTag('뽕 비서실장', 'rgba(34,30,48,0.86)');
+    /* 뒤쪽 관제월(남색)과 겹쳐도 읽히게 초록 이름표 */
+    var bongTag = makeNameTag('뽕 비서실장', 'rgba(16,140,108,0.94)', 2);
     bongTag.position.set(0, 1.82, 0);
     bong.add(bongTag);
+    boostTag(bongTag);
     bong.traverse(function (o) { if (o.isMesh) { o.userData.room = 'team'; pickables.push(o); } });
 
     /* 뽕 비서실장 데스크 (사선 구도로 모니터를 바라보며 일하는 배치) */
@@ -3736,9 +3855,9 @@ body.locked{overflow:hidden}
     duet.rotation.y = -0.12;
     duet.scale.setScalar(1.12);
     var duetTag = makeNameTag('Claude Duet', 'rgba(201,100,66,0.97)', 2);
-    duetTag.scale.set(2.3, 0.65, 1);      /* 휴대폰에서도 읽히게 기본(1.35×0.38)보다 약 1.7배 */
     duetTag.position.set(0, 2.12, 0);     /* 산타 모자 위로 띄워 캐릭터와 겹치지 않게 */
     duet.add(duetTag);
+    boostTag(duetTag);
     (function duetDesk() {
       var g = group(0, 0, 0);
       var dg = new THREE.Group();
@@ -3773,6 +3892,7 @@ body.locked{overflow:hidden}
 
     /* 뽕순이 보안 관제 데스크 — 방 앞쪽(정면 우측) 관제 코너 · 전면 관제월 */
     var ppongsuni = null;
+    var secBoardFace = null;   /* 보안 사고 현황판 화면 — 클릭하면 팝업으로 크게 */
     (function ppongsuniControlRoom() {
       var CX = 6.10, CZ = 2.05;         /* 관제 코너 중심 (앞쪽 우측) */
       var PY = 0.26;                    /* 낮은 단상 높이 */
@@ -3893,15 +4013,19 @@ body.locked{overflow:hidden}
       });
       dog.add(body);
       dog.userData = { body: body, head: head, arms: arms, lenses: lenses, baseY: PY + 0.52 };
-      var ppongTag = makeNameTag('뽕순이', 'rgba(31,58,95,0.9)');
+      var ppongTag = makeNameTag('뽕순이', 'rgba(31,58,95,0.9)', 2);
       ppongTag.position.set(0, 0.20, -0.30);
       ppongTag.scale.set(1.18, 0.33, 1);
       dog.add(ppongTag);
+      boostTag(ppongTag, 1.4);
       g.add(dog);
       ppongsuni = dog;
 
       scene.add(g);
       g.traverse(function (o) { if (o.isMesh) { o.userData.room = 'team'; pickables.push(o); } });
+      /* 현황판 화면·테두리는 방 열기 대신 '크게 보기' 팝업 */
+      scr.traverse(function (o) { if (o.isMesh) o.userData.room = 'secboard'; });
+      secBoardFace = face;
     })();
 
     /* ── 궤도 컨트롤 ──────────────────────────────────────── */
@@ -3980,6 +4104,53 @@ body.locked{overflow:hidden}
 
     function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
+    /* 보안 사고 현황판 크게 보기 — 관제월 텍스처(같은 캔버스)를 그대로 띄움 */
+    var sbSheet = document.getElementById('sbSheet');
+    var sbBack = document.getElementById('sbBack');
+    var sbClose = document.getElementById('sbClose');
+    var sbImg = document.getElementById('sbImg');
+    var sbList = document.getElementById('sbList');
+    var sbLastFocus = null;
+    function openSecBoard() {
+      if (!sbSheet || !sbBack || !sbSheet.hidden) return;
+      var src = secBoardFace && secBoardFace.material && secBoardFace.material.map && secBoardFace.material.map.image;
+      if (sbImg && src && src.toDataURL) {
+        try { sbImg.src = src.toDataURL('image/png'); } catch (err) {}
+      }
+      if (sbImg) sbImg.alt = '일일 보안 침해사고 브리핑 · ' + SECURITY_NEWS.map(function (it) { return it.text; }).join(' / ');
+      if (sbList) {
+        sbList.textContent = '';
+        SECURITY_NEWS.forEach(function (it) {
+          var li = document.createElement('li');
+          li.style.setProperty('--sbc', it.c);
+          var n = document.createElement('span'); n.className = 'sbn'; n.textContent = it.n;
+          var t = document.createElement('span'); t.className = 'sbt'; t.textContent = it.text;
+          var tg = document.createElement('span'); tg.className = 'sbtag'; tg.textContent = it.tag;
+          li.appendChild(n); li.appendChild(t); li.appendChild(tg);
+          sbList.appendChild(li);
+        });
+      }
+      sbLastFocus = document.activeElement;
+      sbBack.hidden = false;
+      sbSheet.hidden = false;
+      void sbBack.offsetWidth;
+      sbBack.classList.add('show');
+      sbSheet.classList.add('show');
+      if (sbClose) sbClose.focus();
+    }
+    function closeSecBoard() {
+      if (!sbSheet || !sbBack || sbSheet.hidden) return;
+      sbSheet.classList.remove('show');
+      sbBack.classList.remove('show');
+      window.setTimeout(function () { sbSheet.hidden = true; sbBack.hidden = true; }, 260);
+      if (sbLastFocus && sbLastFocus.focus) { try { sbLastFocus.focus(); } catch (err) {} }
+    }
+    if (sbClose) sbClose.addEventListener('click', closeSecBoard);
+    if (sbBack) sbBack.addEventListener('click', closeSecBoard);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && sbSheet && !sbSheet.hidden) closeSecBoard();
+    });
+
     /* 클릭 → 방 열기 / 호버 강조 */
     var ray = new THREE.Raycaster();
     var ndc = new THREE.Vector2();
@@ -3994,6 +4165,7 @@ body.locked{overflow:hidden}
       if (e.target.closest && e.target.closest('.pin')) return;
       var key = pickAt(e.clientX, e.clientY);
       if (!key) return;
+      if (key === 'secboard') { openSecBoard(); return; }
       if (key === 'profile') { window.location.href = './profile/'; return; }
       if (window.__bo && window.__bo.openRoom) window.__bo.openRoom(key);
     });
@@ -4104,6 +4276,11 @@ body.locked{overflow:hidden}
       defaults.fov = wide ? 38 : 54;
       camera.fov = defaults.fov;
       camera.updateProjectionMatrix();
+      /* 휴대폰처럼 세로로 좁은 화면에서는 장면이 멀어 보이므로 이름표를 키운다 */
+      nameTags.forEach(function (t) {
+        var m = wide ? 1 : t.boost;
+        t.sp.scale.set(t.x * m, t.y * m, 1);
+      });
       pinData.forEach(function (p) {
         var m = measurePin(p.el);
         if (m.w) p.w = m.w;
