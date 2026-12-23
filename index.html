@@ -871,6 +871,10 @@ body.locked{overflow:hidden}
   transition:opacity .5s ease;
 }
 .hud-hint b{color:#fff;font-weight:700}
+.hud-pan{right:14px;bottom:12px;display:flex;gap:6px;pointer-events:auto}
+.panbtn{width:38px;height:38px;border-radius:12px;border:1px solid rgba(238,224,203,.22);background:rgba(20,16,26,.55);color:#F3E7D6;font-size:14px;line-height:1;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.panbtn:hover{background:rgba(60,48,78,.7)}
+.panbtn:focus-visible{outline:2px solid #A98CF6;outline-offset:2px}
 .hud-hint.fade{opacity:0}
 .hud-weather{
   top:13px;right:14px;display:flex;align-items:center;gap:7px;
@@ -882,7 +886,9 @@ body.locked{overflow:hidden}
 @media (max-width:600px){
   .hud-badge{top:9px;left:9px;font-size:9px;padding:5px 8px}
   .hud-weather{top:9px;right:9px;font-size:10px;padding:5px 8px}
-  .hud-hint{left:9px;bottom:9px;font-size:10px;padding:6px 9px;max-width:74%}
+  .hud-hint{left:9px;bottom:9px;font-size:10px;padding:6px 9px;max-width:62%}
+  .hud-pan{right:9px;bottom:9px;gap:5px}
+  .panbtn{width:34px;height:34px;font-size:12.5px;border-radius:11px}
 }
 
 /* 로딩·실패 안내 */
@@ -1042,7 +1048,7 @@ body.locked{overflow:hidden}
     </div>
   </header>
 
-  <div class="stage" id="stage" role="application" aria-label="3D 비서 사무실 — 드래그로 회전, 휠이나 두 손가락으로 확대·축소, 방 핀을 눌러 내용 열기">
+  <div class="stage" id="stage" role="application" aria-label="3D 비서 사무실 — 드래그로 회전, 휠이나 두 손가락으로 확대·축소, 화살표 버튼·키보드 ←/→·두 손가락 밀기로 좌우 이동, 방 핀을 눌러 내용 열기">
     <div class="pins" id="pins">
       <button class="pin" type="button" data-room="memo" data-anchor="-4.3,2.75,-3.5" aria-label="메모·일정 (비공개) 방 열기">
         <span class="dot" aria-hidden="true">📝<i class="lockmark">🔒</i></span><span class="taglabel">메모·일정<i class="lk">🔒</i></span>
@@ -1075,7 +1081,11 @@ body.locked{overflow:hidden}
 
     <div class="hud hud-badge"><span class="live" aria-hidden="true"></span>3D OFFICE · LIVE</div>
     <div class="hud hud-weather" id="hudWeather">서울</div>
-    <div class="hud hud-hint">드래그로 <b>둘러보고</b> · 휠·두 손가락으로 <b>확대</b> · 방 핀이나 가구를 눌러 <b>열기</b></div>
+    <div class="hud hud-hint">드래그로 <b>둘러보고</b> · 휠·두 손가락으로 <b>확대</b> · ◀ ▶·두 손가락 밀기로 <b>좌우 이동</b> · 방 핀이나 가구를 눌러 <b>열기</b></div>
+    <div class="hud hud-pan">
+      <button class="panbtn" id="panLeft" type="button" aria-label="사무실 왼쪽으로 이동">◀</button>
+      <button class="panbtn" id="panRight" type="button" aria-label="사무실 오른쪽으로 이동">▶</button>
+    </div>
 
     <div class="scene-msg" id="sceneMsg">
       <div class="spin" aria-hidden="true"></div>
@@ -2492,7 +2502,10 @@ body.locked{overflow:hidden}
 
   /* ────────────────────────────────────────────────────────────── */
   function start(THREE) {
-    var W = 17.6, D = 13.0, WALL_H = 4.25;
+    /* 사무실 폭: 기존 17.6 → 2배(OFFICE_WIDEN). 기존 방은 가운데 그대로, 새 공간은 좌우로 반씩 */
+    var BASE_W = 17.6, OFFICE_WIDEN = 2.0;
+    var W = BASE_W * OFFICE_WIDEN, D = 13.0, WALL_H = 4.25;
+    var BASE_HX = BASE_W / 2;
     var HX = W / 2, HZ = D / 2;
 
     var WX = window.__boWeather || null;
@@ -2521,9 +2534,9 @@ body.locked{overflow:hidden}
     var sun = new THREE.DirectionalLight(0xfff0d4, 1.85);
     sun.position.set(7.5, 12.5, 8.5);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
-    sun.shadow.camera.left = -14;
-    sun.shadow.camera.right = 14;
+    sun.shadow.mapSize.set(4096, 2048);
+    sun.shadow.camera.left = -(HX + 5);
+    sun.shadow.camera.right = HX + 5;
     sun.shadow.camera.top = 14;
     sun.shadow.camera.bottom = -14;
     sun.shadow.camera.near = 2;
@@ -2540,6 +2553,13 @@ body.locked{overflow:hidden}
     var lamp = new THREE.PointLight(0xffc887, 14, 11, 2.0);
     lamp.position.set(-7.0, 2.35, 2.55);
     scene.add(lamp);
+
+    /* 넓힌 좌우 공간 천장등 */
+    [-(BASE_HX + HX) / 2, (BASE_HX + HX) / 2].forEach(function (x) {
+      var wing = new THREE.PointLight(0xffe2b8, 9, 14, 2.0);
+      wing.position.set(x, 3.7, 0.2);
+      scene.add(wing);
+    });
 
     var treeGlow = new THREE.PointLight(0xffcf8f, 8, 6.5, 2.0);
     treeGlow.position.set(7.0, 2.2, -4.9);
@@ -2969,15 +2989,20 @@ body.locked{overflow:hidden}
       return m;
     }
     var T = 0.22;
-    /* 뒤벽: 창 A x[-7.9,-4.9] · 창 B x[-1.4,3.4], y 1.15~3.72 */
+    /* 뒤벽: 창 A x[-7.9,-4.9] · 창 B x[-1.4,3.4], y 1.15~3.72
+       넓힌 공간: 창 C(왼쪽 날개) · 창 D(오른쪽 날개) */
     var A = { x0: -7.9, x1: -4.9 }, B = { x0: -1.4, x1: 3.4 }, WY0 = 1.15, WY1 = 3.72;
-    wallSeg(A.x0 - (-HX), WALL_H, T, (-HX + A.x0) / 2, WALL_H / 2, -HZ);
-    wallSeg(B.x0 - A.x1, WALL_H, T, (A.x1 + B.x0) / 2, WALL_H / 2, -HZ);
-    wallSeg(HX - B.x1, WALL_H, T, (B.x1 + HX) / 2, WALL_H / 2, -HZ);
-    [A, B].forEach(function (win) {
+    var wingMid = (BASE_HX + HX) / 2;
+    var C = { x0: -wingMid - 2.2, x1: -wingMid + 2.2 }, Dw = { x0: wingMid - 2.2, x1: wingMid + 2.2 };
+    var backWins = [C, A, B, Dw];
+    var wx = -HX;
+    backWins.forEach(function (win) {
+      if (win.x0 - wx > 0.01) wallSeg(win.x0 - wx, WALL_H, T, (wx + win.x0) / 2, WALL_H / 2, -HZ);
       wallSeg(win.x1 - win.x0, WY0, T, (win.x0 + win.x1) / 2, WY0 / 2, -HZ);
       wallSeg(win.x1 - win.x0, WALL_H - WY1, T, (win.x0 + win.x1) / 2, (WALL_H + WY1) / 2, -HZ);
+      wx = win.x1;
     });
+    if (HX - wx > 0.01) wallSeg(HX - wx, WALL_H, T, (wx + HX) / 2, WALL_H / 2, -HZ);
     /* 왼벽: 창 z[-0.6,4.0] */
     var LW = { z0: -0.6, z1: 4.0 };
     wallSeg(T, WALL_H, LW.z0 - (-HZ), -HX, WALL_H / 2, (-HZ + LW.z0) / 2);
@@ -3005,7 +3030,7 @@ body.locked{overflow:hidden}
       var sill = box(w + 0.3, 0.09, 0.42, MAT.cream, cx, WY0 - 0.1, -HZ + 0.2);
       wallG.add(sill);
     }
-    windowOnBack(A); windowOnBack(B);
+    backWins.forEach(windowOnBack);
 
     (function leftWindow() {
       var w = LW.z1 - LW.z0, h = WY1 - WY0, cz = (LW.z0 + LW.z1) / 2, cy = (WY0 + WY1) / 2;
@@ -3050,6 +3075,8 @@ body.locked{overflow:hidden}
     }
     if (/비|이슬비|소나기/.test(COND) || POP >= 40) {
       makeRain(-8.2, 3.6, 0.2, -HZ - 3.4, -HZ - 0.5, 190, true);
+      makeRain(C.x0 - 0.4, C.x1 + 0.4, 0.2, -HZ - 3.4, -HZ - 0.5, 80, true);
+      makeRain(Dw.x0 - 0.4, Dw.x1 + 0.4, 0.2, -HZ - 3.4, -HZ - 0.5, 80, true);
       makeRain(-HX - 3.4, -HX - 0.6, 0.2, -1.2, 4.2, 90, true);
     }
 
@@ -3261,7 +3288,7 @@ body.locked{overflow:hidden}
        바닥판 x[3.5, 8.8] · z[-6.39, -2.75] · 높이 LOFT_Y, 오른쪽 끝 계단으로 앞쪽(+z) 바닥과 이어진다. */
     var LOFT_Y = 1.95;
     (function studyLoft() {
-      var X0 = 3.5, X1 = HX, Z0 = -HZ + 0.11, Z1 = -2.75;
+      var X0 = 3.5, X1 = BASE_HX, Z0 = -HZ + 0.11, Z1 = -2.75;
       var SX0 = 7.95, SX1 = 8.75;          /* 계단 폭 (오른쪽 끝) */
       var g = new THREE.Group();
       var cx = (X0 + X1) / 2, cz = (Z0 + Z1) / 2;
@@ -3613,13 +3640,14 @@ body.locked{overflow:hidden}
     (function stringLights() {
       var g = new THREE.Group();
       var pts = [];
-      for (var x = -8.4; x <= 8.4; x += 0.5) {
-        var dip = 0.22 * Math.sin(((x + 8.4) / 16.8) * Math.PI * 3.2);
+      var SL = HX - 0.4;
+      for (var x = -SL; x <= SL; x += 0.5) {
+        var dip = 0.22 * Math.sin(((x + SL) / (2 * SL)) * Math.PI * 3.2 * OFFICE_WIDEN);
         var p = new THREE.Vector3(x, 3.98 + dip, -HZ + 0.24);
         pts.push(p);
       }
       var curve = new THREE.CatmullRomCurve3(pts);
-      var tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 90, 0.008, 4, false), M(0x4A3A2C));
+      var tube = new THREE.Mesh(new THREE.TubeGeometry(curve, Math.round(90 * OFFICE_WIDEN), 0.008, 4, false), M(0x4A3A2C));
       g.add(tube);
       for (var i = 0; i < pts.length; i += 2) {
         var b = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 6), new THREE.MeshBasicMaterial({ color: i % 4 ? 0xFFE0A8 : 0xFFC08A, toneMapped: false }));
@@ -4030,6 +4058,20 @@ body.locked{overflow:hidden}
 
     /* ── 궤도 컨트롤 ──────────────────────────────────────── */
     var target = new THREE.Vector3(0.45, 1.50, -1.1);
+    var homeTarget = target.clone();
+    var wantTarget = target.clone();
+    var PAN_X = HX - 2.5, PAN_Z0 = -HZ + 2.5, PAN_Z1 = HZ - 1.5;
+    var ZOOM_MAX = 42 * Math.max(1, OFFICE_WIDEN * 0.62);
+    function panBy(dx, dz) {
+      wantTarget.x = clamp(wantTarget.x + dx, -PAN_X, PAN_X);
+      wantTarget.z = clamp(wantTarget.z + dz, PAN_Z0, PAN_Z1);
+    }
+    /* 화면 기준 좌우(+오른쪽)·앞뒤(+화면 위쪽)로 이동 */
+    function panScreen(right, up) {
+      var th = sph.theta;
+      panBy(Math.cos(th) * right - Math.sin(th) * up, -Math.sin(th) * right - Math.cos(th) * up);
+    }
+    var panMode = false, pinchMid = null;
     var sph = new THREE.Spherical(20, 1.06, 0.52);
     var want = new THREE.Spherical(20, 1.06, 0.52);
     var defaults = { r: 20, phi: 1.06, theta: 0.52, fov: 38 };
@@ -4052,11 +4094,14 @@ body.locked{overflow:hidden}
       if (e.target.closest && e.target.closest('.hud')) return;
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       dragging = pointers.size === 1 && !(e.target.closest && e.target.closest('.pin'));
+      /* 오른쪽 버튼·가운데 버튼·Shift+드래그 = 좌우 이동 */
+      panMode = dragging && (e.button === 2 || e.button === 1 || e.shiftKey);
       moved = 0; lastX = e.clientX; lastY = e.clientY;
       if (pointers.size === 2) {
         var p = Array.from(pointers.values());
         pinchStart = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
         pinchRadius = want.radius;
+        pinchMid = { x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2 };
       }
       stage.classList.add('dragging');
     }
@@ -4069,14 +4114,26 @@ body.locked{overflow:hidden}
         var d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
         if (pinchStart > 0) {
           userZoomed = true;
-          want.radius = clamp(pinchRadius * (pinchStart / Math.max(10, d)), 8, 42);
+          want.radius = clamp(pinchRadius * (pinchStart / Math.max(10, d)), 8, ZOOM_MAX);
         }
+        /* 두 손가락을 같이 밀면 좌우 이동 */
+        var mid = { x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2 };
+        if (pinchMid) {
+          var ps = panScale();
+          panScreen(-(mid.x - pinchMid.x) * ps, (mid.y - pinchMid.y) * ps);
+        }
+        pinchMid = mid;
         return;
       }
       if (!dragging) return;
       var dx = e.clientX - lastX, dy = e.clientY - lastY;
       lastX = e.clientX; lastY = e.clientY;
       moved += Math.abs(dx) + Math.abs(dy);
+      if (panMode) {
+        var ps2 = panScale();
+        panScreen(-dx * ps2, dy * ps2);
+        return;
+      }
       var k = 0.0055 * Math.min(2, Math.max(0.6, 20 / Math.max(10, want.radius) * 0.9));
       want.theta -= dx * k * 0.85;
       want.phi = clamp(want.phi - dy * k * 0.75, 0.60, 1.36);
@@ -4089,6 +4146,8 @@ body.locked{overflow:hidden}
         stage.classList.remove('dragging');
       }
       if (pinchStart) { pinchStart = 0; }
+      if (pointers.size < 2) pinchMid = null;
+      if (pointers.size === 0) panMode = false;
     }
 
     stage.addEventListener('pointerdown', onDown);
@@ -4099,8 +4158,26 @@ body.locked{overflow:hidden}
       e.preventDefault();
       userZoomed = true;
       var d = e.deltaMode === 1 ? e.deltaY * 18 : e.deltaY;
-      want.radius = clamp(want.radius * Math.exp(clamp(d, -300, 300) * 0.0011), 8, 42);
+      want.radius = clamp(want.radius * Math.exp(clamp(d, -300, 300) * 0.0011), 8, ZOOM_MAX);
     }, { passive: false });
+    stage.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    /* 화면 1px 당 바닥 이동 거리 */
+    function panScale() {
+      var h = Math.max(1, stage.clientHeight);
+      return 2 * sph.radius * Math.tan(camera.fov * Math.PI / 360) / h;
+    }
+    /* 좌우 이동 버튼 · 키보드 ←/→ */
+    var PAN_STEP = 5.5;
+    var panL = document.getElementById('panLeft'), panR = document.getElementById('panRight');
+    if (panL) panL.addEventListener('click', function () { panScreen(-PAN_STEP, 0); });
+    if (panR) panR.addEventListener('click', function () { panScreen(PAN_STEP, 0); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      var el = document.activeElement, tg = el && el.tagName;
+      if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || (el && el.isContentEditable)) return;
+      if (document.querySelector('[role=dialog]:not([hidden])')) return;
+      panScreen(e.key === 'ArrowLeft' ? -PAN_STEP / 2 : PAN_STEP / 2, 0);
+    });
 
     function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
@@ -4162,7 +4239,7 @@ body.locked{overflow:hidden}
       var dt = Date.now() - downPt.t;
       downPt = null;
       if (dd > 7 || dt > 900) return;
-      if (e.target.closest && e.target.closest('.pin')) return;
+      if (e.target.closest && (e.target.closest('.pin') || e.target.closest('.hud'))) return;
       var key = pickAt(e.clientX, e.clientY);
       if (!key) return;
       if (key === 'secboard') { openSecBoard(); return; }
@@ -4232,8 +4309,9 @@ body.locked{overflow:hidden}
       for (var i = 0; i < pinData.length; i++) {
         var p = pinData[i];
         proj.copy(p.v).project(camera);
-        if (proj.z > 1.2) { p.el.style.opacity = '0'; continue; }
-        p.el.style.opacity = '';
+        /* 좌우로 넓어진 뒤: 화면 밖으로 멀리 벗어난 방 핀은 가장자리에 쌓지 않고 숨김 */
+        if (proj.z > 1.2 || Math.abs(proj.x) > 1.25) { p.el.style.opacity = '0'; p.el.style.pointerEvents = 'none'; continue; }
+        p.el.style.opacity = ''; p.el.style.pointerEvents = '';
         var x = (proj.x * 0.5 + 0.5) * w;
         var y = (-proj.y * 0.5 + 0.5) * h;
         p.tx = clamp(x, p.w / 2 + pad, w - p.w / 2 - pad);
@@ -4312,6 +4390,7 @@ body.locked{overflow:hidden}
         want.radius = defaults.r;
         want.phi = defaults.phi;
         want.theta = defaults.theta;
+        wantTarget.copy(homeTarget);
       });
     }
 
@@ -4333,6 +4412,7 @@ body.locked{overflow:hidden}
       sph.phi += (want.phi - sph.phi) * 0.13;
       var dth = want.theta - sph.theta;
       sph.theta += dth * 0.13;
+      target.lerp(wantTarget, 0.14);
       if (frame < 900) {
         /* 첫 15초: 살짝 더 부드럽게 카메라가 자리잡음 */
       }
