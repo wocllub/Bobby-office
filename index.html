@@ -1294,6 +1294,7 @@ body.locked{overflow:hidden}
 
   /* ── 데이터 ─────────────────────────────────────────── */
   var TI_STORY = [
+    { no: 9, title: '[서평] 클러스터 원리부터 실무 보안까지, 『쿠버네티스 딥 다이브』', cat: '서평', tag: '쿠버네티스', when: '12/21 공개' },
     { no: 6, title: 'RAG란 무엇인가? AI의 환각을 줄이고 최신 지식을 연결하는 검색 증강 생성', tag: 'RAG' },
     { no: 5, title: 'YMYL이란 무엇일까? AI 검색 시대, GEO 마케팅과 연결하는 4가지 전략', tag: 'YMYL' },
     { no: 4, title: 'GEO 시대의 E-E-A-T란 무엇인가? AI가 인용하는 신뢰의 기준', tag: 'E-E-A-T' },
@@ -1382,7 +1383,7 @@ body.locked{overflow:hidden}
     var stories = TI_STORY.map(function (s) {
       return '<a class="link" href="https://bullcow1004.tistory.com/' + s.no + '" target="_blank" rel="noopener">' +
         '<span class="le" aria-hidden="true">' + s.no + '</span>' +
-        '<span><b>' + esc(s.title) + '</b><small>AI · 테크 연재 · ' + esc(s.tag) + '</small></span>' +
+        '<span><b>' + esc(s.title) + '</b><small>' + esc(s.cat || 'AI · 테크 연재') + ' · ' + esc(s.tag) + (s.when ? ' · ' + esc(s.when) : '') + '</small></span>' +
         '<span class="go" aria-hidden="true">↗</span></a>';
     }).join('');
 
@@ -1398,10 +1399,10 @@ body.locked{overflow:hidden}
         '<div class="tags"><span class="tag">티스토리 블로그</span><span class="tag">AI교육투데이 기자</span><span class="tag">유튜브 쇼츠</span></div>' +
       '</section>' +
       '<section class="block">' +
-        '<div class="block-head"><h3>티스토리 블로그</h3><span class="hint">AI · 테크 연재 5편</span></div>' +
+        '<div class="block-head"><h3>티스토리 블로그</h3><span class="hint">AI · 테크 연재 5편 + 서평 1편</span></div>' +
         '<a class="link" href="https://bullcow1004.tistory.com" target="_blank" rel="noopener">' +
           '<span class="le" aria-hidden="true">✎</span>' +
-          '<span><b>bullcow1004.tistory.com</b><small>전체 글 보기 · 에세이 포함 6편</small></span>' +
+          '<span><b>bullcow1004.tistory.com</b><small>티스토리 블로그 · 전체 글 보기</small></span>' +
           '<span class="go" aria-hidden="true">↗</span>' +
         '</a>' +
         '<div class="links" style="margin-top:8px">' + stories + '</div>' +
@@ -1417,6 +1418,46 @@ body.locked{overflow:hidden}
           '<a class="link" href="https://www.aiedutoday.kr/ko-kr/articles/41" target="_blank" rel="noopener">' +
             '<span class="le" aria-hidden="true">🔐</span>' +
             '<span><b>#41 CJ올리브영 업무시스템 해킹으로 790명 개인정보 유출</b><small>검토 중 · aiedutoday.kr</small></span>' +
+            '<span class="go" aria-hidden="true">↗</span>' +
+          '</a>' +
+          '<a class="link" href="https://www.aiedutoday.kr/ko-kr/articles/66" target="_blank" rel="noopener">' +
+            '<span class="le" aria-hidden="true">🤖</span>' +
+            '<span><b>#66 오픈AI, 24일 만에 ‘GPT-6.3 아스트라’ 전격 출시… 24시간 지속 작업·영상 직접 이해</b><small>승인됨 · aiedutoday.kr · 12/12</small></span>' +
+            '<span class="go" aria-hidden="true">↗</span>' +
+          '</a>' +
+          '<a class="link" href="https://www.aiedutoday.kr/ko-kr/articles/81" target="_blank" rel="noopener">' +
+            '<span class="le" aria-hidden="true">⛓️</span>' +
+            '<span><b>#81 엔비디아 칩 2억 달러어치 트럭째 도난… AI 공급망의 ‘보이지 않는 약점’</b><small>검토 중 · aiedutoday.kr · 12/23</small></span>' +
+            '<span class="go" aria-hidden="true">↗</span>' +
+          '</a>' +
+        '</div>' +
+      '</section>' +
+      '<section class="block">' +
+        '<div class="block-head"><h3>서평 · 리뷰</h3><span class="hint">온라인 서점</span></div>' +
+        '<div class="links">' +
+          '<a class="link" href="https://sarak.yes24.com/blog/bulgom76/review-view/22637919" target="_blank" rel="noopener">' +
+            '<span class="le" aria-hidden="true">⭐</span>' +
+            '<span><b>『쿠버네티스 딥 다이브』 Yes24 사락 서평</b><small>공개 · sarak.yes24.com · 12/23</small></span>' +
+            '<span class="go" aria-hidden="true">↗</span>' +
+          '</a>' +
+        '</div>' +
+      '</section>' +
+      '<section class="block">' +
+        '<div class="block-head"><h3>링크드인</h3><span class="hint">BongWoo Lee</span></div>' +
+        '<div class="links">' +
+          '<a class="link" href="https://lnkd.in/p/gzjXX-ND" target="_blank" rel="noopener">' +
+            '<span class="le" aria-hidden="true">💼</span>' +
+            '<span><b>㈜와사비 · Palo Alto Networks Prisma AIRS AI Gateway 공급 소식</b><small>공개 게시 · linkedin.com · 12/22</small></span>' +
+            '<span class="go" aria-hidden="true">↗</span>' +
+          '</a>' +
+        '</div>' +
+      '</section>' +
+      '<section class="block">' +
+        '<div class="block-head"><h3>웹 쇼케이스</h3><span class="hint">직접 만든 3D 페이지</span></div>' +
+        '<div class="links">' +
+          '<a class="link" href="https://wocllub.github.io/grandstream-wasabi/" target="_blank" rel="noopener">' +
+            '<span class="le" aria-hidden="true">🌐</span>' +
+            '<span><b>그랜드스트림 3D 홍보 페이지</b><small>오픈 · wocllub.github.io/grandstream-wasabi · 12/23</small></span>' +
             '<span class="go" aria-hidden="true">↗</span>' +
           '</a>' +
         '</div>' +
@@ -1450,17 +1491,21 @@ body.locked{overflow:hidden}
             '<p>강의로 배운 것을 직접 만들어 보고, 만든 것을 다시 강의와 글에 씁니다.</p>' +
           '</div>' +
         '</div>' +
-        '<div class="tags"><span class="tag">AI지도사 4기</span><span class="tag">Luma AI 빌더 밋업</span><span class="tag">오픈소스</span></div>' +
+        '<div class="tags"><span class="tag">AI지도사 4기</span><span class="tag">ISO 14001:2026</span><span class="tag">AI윤리실천</span><span class="tag">Luma AI 빌더 밋업</span><span class="tag">오픈소스</span></div>' +
       '</section>' +
       '<section class="block">' +
         '<div class="block-head"><h3>수강 · 활동</h3></div>' +
         '<div class="rows">' +
+          '<div class="row"><span class="ri" aria-hidden="true">🏅</span><div><b>ISO 14001:2026 전환교육 수료</b>' +
+            '<p>12월 11일 KAI인증원 ISO 14001:2026 전환교육 수료시험 100점.</p></div></div>' +
+          '<div class="row"><span class="ri" aria-hidden="true">⚖️</span><div><b>AI윤리실천 위촉식 예정</b>' +
+            '<p>12월 26일(토) 14:00 강남. 12/12·12/19 AI윤리실천 줌 교육에 이은 위촉식입니다.</p></div></div>' +
           '<div class="row"><span class="ri" aria-hidden="true">📘</span><div><b>전자책 만들기 · AI지도사 과정 4기</b>' +
-            '<p>4기 과정 수강 중. 12월 19일 보강 수업(강남 마스터마인드 스튜디오)이 남아 있습니다.</p></div></div>' +
+            '<p>4기 과정 수강 중. 12월 19일 보강 수업(강남 마스터마인드 스튜디오) 완료.</p></div></div>' +
           '<div class="row"><span class="ri" aria-hidden="true">⚡</span><div><b>Luma AI 빌더 밋업 — Base44</b>' +
-            '<p>12월 12일 Vibe Coders Jam Session. 노트북 지참.</p></div></div>' +
+            '<p>12월 12일 Vibe Coders Jam Session 완료.</p></div></div>' +
           '<div class="row"><span class="ri" aria-hidden="true">🔎</span><div><b>Luma AI 빌더 밋업 — AutoRAG</b>' +
-            '<p>12월 14일 AutoRAG Agent 오픈소스 컨퍼런스 2026. 노트북 지참.</p></div></div>' +
+            '<p>12월 14일 AutoRAG Agent 오픈소스 컨퍼런스 2026 완료.</p></div></div>' +
         '</div>' +
       '</section>' +
       '<section class="block">' +
@@ -1940,21 +1985,22 @@ body.locked{overflow:hidden}
   function shortName(name) { return String(name).replace(/\s*\(.*\)\s*$/, ''); }
 
   function previewStudio() {
-    return '<p class="hc-lead">티스토리 연재 5편, AI교육투데이 기고 2건, 36초 쇼츠 1편 — 쓰고 나눈 것들입니다.</p>' +
+    return '<p class="hc-lead">티스토리 연재 5편 + 서평 1편, AI교육투데이 기고 4건, 링크드인과 3D 쇼케이스까지 — 쓰고 나눈 것들입니다.</p>' +
       '<ul class="hc-list">' +
-        pvItem('티스토리', 'AI·테크 연재 <b>5편</b> · 최신 <b>#6 RAG</b>') +
-        pvItem('기사', '#40 젠슨 황 CEO 복귀 <b>공개</b> · #41 올리브영 해킹 <b>검토 중</b>') +
-        pvItem('쇼츠', '젠슨 황 · 스파이 밈 <b>36초</b> 실사형 제작 완료') +
+        pvItem('티스토리', 'AI·테크 연재 <b>5편</b> + 『쿠버네티스 딥 다이브』 서평 <b>1편</b>') +
+        pvItem('기사', '#66 GPT-6.3 아스트라 <b>승인</b> · #81 엔비디아 칩 도난 <b>검토 중</b>') +
+        pvItem('링크드인', '와사비 · Prisma AIRS 공급 소식 <b>공개</b>') +
+        pvItem('쇼케이스', '그랜드스트림 3D 홍보 페이지 <b>오픈</b>') +
       '</ul>' +
-      '<div class="hc-chips"><span class="hc-chip">bullcow1004.tistory.com</span><span class="hc-chip">aiedutoday.kr</span></div>';
+      '<div class="hc-chips"><span class="hc-chip">bullcow1004.tistory.com</span><span class="hc-chip">aiedutoday.kr</span><span class="hc-chip">grandstream-wasabi</span></div>';
   }
 
   function previewLab() {
-    return '<p class="hc-lead">AI지도사 4기 수강 중 — 배운 것은 그날 바로 만들어 봅니다.</p>' +
+    return '<p class="hc-lead">AI지도사 4기 수강과 ISO 14001:2026 전환교육 수료 — 배운 것은 그날 바로 만들어 봅니다.</p>' +
       '<ul class="hc-list">' +
-        pvItem('12/12', pvDD('2026-12-12') + ' Vibe Coders Jam · Base44 <em>14:00</em>') +
-        pvItem('12/14', pvDD('2026-12-14') + ' AutoRAG Agent 컨퍼런스 <em>12:30</em>') +
-        pvItem('12/19', pvDD('2026-12-19') + ' AI지도사 4기 보강 <em>10:00</em>') +
+        pvItem('12/11', 'ISO 14001:2026 전환교육 수료 <b>100점</b>') +
+        pvItem('12/26', pvDD('2026-12-26') + ' AI윤리실천 위촉식 <em>14:00</em>') +
+        pvItem('완료', 'Vibe Coders Jam · AutoRAG 컨퍼런스 · AI지도사 4기 보강') +
       '</ul>' +
       '<div class="hc-chips"><span class="hc-chip">GitHub 프로젝트 3개</span><span class="hc-chip p">RAG · 에이전트 · 바이브코딩</span></div>';
   }
@@ -2770,12 +2816,12 @@ body.locked{overflow:hidden}
       return tex(c);
     }
 
-    /* 전면 관제월 — 12/12 일일 보안 침해사고 브리핑 (뽕순이·Muse) */
+    /* 전면 관제월 — 12/23 일일 보안 침해사고 브리핑 (뽕순이·Muse) */
     var SECURITY_NEWS = [
-      { n: '1', c: '#E2574C', tag: '국내', text: '롯데온 · 회원 714만 명 정보 유출' },
-      { n: '2', c: '#F2B45A', tag: '해외', text: '6개국 출입국 시스템 침해 · 여권·비자' },
-      { n: '3', c: '#8B6BF0', tag: '해외', text: '美 17개 주 실업보험 마비 · AI 공격 의심' },
-      { n: '4', c: '#54C9A8', tag: '미확인', text: '케냐항공 · 랜섬웨어 244GB 주장' }
+      { n: '1', c: '#E2574C', tag: '국내', text: '한국신용카드결제 · 카드번호·환자 정보 유출' },
+      { n: '2', c: '#F2B45A', tag: '해외', text: '美 우체국(USPS) · 사이버 공격 확인·탈취 주장' },
+      { n: '3', c: '#8B6BF0', tag: '공급망', text: '엔비디아 칩 2억 달러 화물 도난 · AI 공급망 약점' },
+      { n: '4', c: '#54C9A8', tag: '공급망', text: 'PyMilvus 악성 패키지 · AI 개발자 자격증명 표적' }
     ];
     function roundRect(g, x, y, w, h, r) {
       g.beginPath();
@@ -2807,7 +2853,7 @@ body.locked{overflow:hidden}
       /* 상태 · 날짜 */
       g.textAlign = 'right';
       g.fillStyle = 'rgba(226,245,255,0.78)'; g.font = '600 19px "Noto Sans KR", sans-serif';
-      var dt = '12/12 (토) · 13:20';
+      var dt = '12/23 (수) · 21:40';
       g.fillText(dt, W - 26, 23);
       var dw = g.measureText(dt).width;
       g.fillStyle = '#54C9A8'; g.beginPath(); g.arc(W - 26 - dw - 16, 23, 6, 0, Math.PI * 2); g.fill();
@@ -2848,10 +2894,10 @@ body.locked{overflow:hidden}
       g.fillStyle = 'rgba(255,255,255,0.45)'; g.font = '600 15px "Noto Sans KR", sans-serif';
       g.fillText('MONITORING · 24/7', 26, H - 15);
       g.fillStyle = 'rgba(226,245,255,0.66)'; g.font = '600 16px "Noto Sans KR", sans-serif';
-      g.fillText('오늘 4건 · 인증과 접근 통제의 작은 틈', 200, H - 15);
+      g.fillText('오늘 4건 · 계정 탈취와 AI 공급망의 틈', 200, H - 15);
       g.textAlign = 'right';
       g.fillStyle = 'rgba(255,255,255,0.35)'; g.font = '500 13px "Noto Sans KR", sans-serif';
-      g.fillText('출처 연합뉴스 · Gizmodo · CNN · People Daily', W - 26, H - 15);
+      g.fillText('출처 연합뉴스 · BleepingComputer · AP · Socket', W - 26, H - 15);
       return tex(c);
     }
 
