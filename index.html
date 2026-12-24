@@ -1050,31 +1050,31 @@ body.locked{overflow:hidden}
 
   <div class="stage" id="stage" role="application" aria-label="3D 비서 사무실 — 드래그로 회전, 휠이나 두 손가락으로 확대·축소, 화살표 버튼·키보드 ←/→·두 손가락 밀기로 좌우 이동, 방 핀을 눌러 내용 열기">
     <div class="pins" id="pins">
-      <button class="pin" type="button" data-room="memo" data-anchor="-4.3,2.75,-3.5" aria-label="메모·일정 (비공개) 방 열기">
+      <button class="pin" type="button" data-room="memo" data-anchor="-6.4,2.75,-3.5" aria-label="메모·일정 (비공개) 방 열기">
         <span class="dot" aria-hidden="true">📝<i class="lockmark">🔒</i></span><span class="taglabel">메모·일정<i class="lk">🔒</i></span>
       </button>
-      <button class="pin" type="button" data-room="office" data-anchor="-0.5,3.5,-3.6" aria-label="비서실 (비공개) 방 열기">
+      <button class="pin" type="button" data-room="office" data-anchor="-1.45,3.5,-3.8" aria-label="비서실 (비공개) 방 열기">
         <span class="dot" aria-hidden="true">💼<i class="lockmark">🔒</i></span><span class="taglabel">비서실<i class="lk">🔒</i></span>
       </button>
-      <button class="pin" type="button" data-room="studio" data-anchor="-6.5,2.55,1.4" aria-label="콘텐츠 스튜디오 방 열기">
+      <button class="pin" type="button" data-room="studio" data-anchor="-12.55,2.55,1.6" aria-label="콘텐츠 스튜디오 방 열기">
         <span class="dot" aria-hidden="true">✍️</span><span class="taglabel">콘텐츠</span>
       </button>
-      <button class="pin" type="button" data-room="lab" data-anchor="4.3,4.6,-5.05" aria-label="AI 리서치·강의 방 열기">
+      <button class="pin" type="button" data-room="lab" data-anchor="5.7,4.6,-5.05" aria-label="AI 리서치·강의 방 열기">
         <span class="dot" aria-hidden="true">🎓</span><span class="taglabel">AI 리서치</span>
       </button>
-      <button class="pin" type="button" data-room="life" data-anchor="-3.2,2.15,4.0" aria-label="생활·자산·청약 (비공개) 방 열기">
+      <button class="pin" type="button" data-room="life" data-anchor="-6.0,2.15,4.0" aria-label="생활·자산·청약 (비공개) 방 열기">
         <span class="dot" aria-hidden="true">🏠<i class="lockmark">🔒</i></span><span class="taglabel">생활·자산<i class="lk">🔒</i></span>
       </button>
-      <button class="pin" type="button" data-room="weather" data-anchor="-6.6,2.95,-4.9" aria-label="날씨 방 열기">
+      <button class="pin" type="button" data-room="weather" data-anchor="-13.25,2.95,-4.9" aria-label="날씨 방 열기">
         <span class="dot" aria-hidden="true">🌤️</span><span class="taglabel">날씨</span>
       </button>
-      <button class="pin" type="button" data-room="ai" data-anchor="-7.3,2.95,-1.9" aria-label="AI 사용량 방 열기">
+      <button class="pin" type="button" data-room="ai" data-anchor="-9.8,2.95,-1.9" aria-label="AI 사용량 방 열기">
         <span class="dot" aria-hidden="true">🤖</span><span class="taglabel">AI 사용량</span>
       </button>
-      <button class="pin" type="button" data-room="team" data-anchor="2.8,1.2,4.6" aria-label="비서팀 소개 열기">
+      <button class="pin" type="button" data-room="team" data-anchor="1.9,1.2,4.6" aria-label="비서팀 소개 열기">
         <span class="dot" aria-hidden="true">🤝</span><span class="taglabel">비서팀</span>
       </button>
-      <a class="pin" href="./profile/" data-anchor="4.9,2.7,3.4" aria-label="프로필 랜딩페이지 열기">
+      <a class="pin" href="./profile/" data-anchor="7.85,2.7,3.75" aria-label="프로필 랜딩페이지 열기">
         <span class="dot" aria-hidden="true">👤</span><span class="taglabel">프로필</span>
       </a>
     </div>
@@ -2605,7 +2605,7 @@ body.locked{overflow:hidden}
     scene.add(fill);
 
     var lamp = new THREE.PointLight(0xffc887, 14, 11, 2.0);
-    lamp.position.set(-7.0, 2.35, 2.55);
+    lamp.position.set(-9.0, 2.35, 2.9);
     scene.add(lamp);
 
     /* 넓힌 좌우 공간 천장등 */
@@ -2616,7 +2616,7 @@ body.locked{overflow:hidden}
     });
 
     var treeGlow = new THREE.PointLight(0xffcf8f, 8, 6.5, 2.0);
-    treeGlow.position.set(7.0, 2.2, -4.9);
+    treeGlow.position.set(14.65, 2.2, -4.5);
     scene.add(treeGlow);
 
     /* ── 텍스처 ───────────────────────────────────────────── */
@@ -3291,7 +3291,7 @@ body.locked{overflow:hidden}
     }
 
     /* 1. 비서실 — 새콤한아이 중앙 데스크 (사선으로 모니터를 바라보며 일하는 구도) */
-    var saecomGroup = group(-1.45, -2.55, -0.72);
+    var saecomGroup = group(-2.4, -2.75, -0.72);
     (function officeZone() {
       var g = saecomGroup;
       var desk = makeDesk(2.6, 1.25, { drawer: true });
@@ -3305,13 +3305,13 @@ body.locked{overflow:hidden}
       var pl = plant(0.5); pl.position.set(-1.02, 0, 0.32); g.add(pl);
       /* 의자 (책상 정면의 모니터를 사선으로 바라봄) */
       var ch = makeChair(MAT.purpleLight); ch.position.set(0, 0, -0.95); ch.rotation.y = 0; g.add(ch);
-      registerZone('office', g, new THREE.Vector3(-2.35, 2.15, -3.2));
-      setRing('office', -1.45, -2.55, 0x9A7CF5, 1.5);
+      registerZone('office', g, new THREE.Vector3(-3.3, 2.15, -3.4));
+      setRing('office', -2.4, -2.75, 0x9A7CF5, 1.5);
     })();
 
     /* 2. 메모·일정 — 코르크 보드 데스크 */
     (function memoZone() {
-      var g = group(-4.3, -3.7, 0.10);
+      var g = group(-6.4, -3.7, 0.10);
       var desk = makeDesk(2.2, 1.05, { drawer: false });
       g.add(desk);
       var board = new THREE.Group();
@@ -3334,18 +3334,20 @@ body.locked{overflow:hidden}
       head.rotation.x = 0.5; lampArm.add(head);
       lampArm.position.set(0.78, 0.82, -0.3); g.add(lampArm);
       var ch = makeChair(MAT.fabric); ch.position.set(0, 0, 0.92); ch.rotation.y = Math.PI; g.add(ch);
-      registerZone('memo', g, new THREE.Vector3(-4.3, 2.75, -3.5));
-      setRing('memo', -4.3, -2.7, 0x9A7CF5, 1.3);
+      registerZone('memo', g, new THREE.Vector3(-6.4, 2.75, -3.5));
+      setRing('memo', -6.4, -2.7, 0x9A7CF5, 1.3);
     })();
 
     /* 3-0. 복층 서재 — 오른쪽 뒤 AI 리서치 자리를 2층으로 올린다.
        바닥판 x[3.5, 8.8] · z[-6.39, -2.75] · 높이 LOFT_Y, 오른쪽 끝 계단으로 앞쪽(+z) 바닥과 이어진다. */
     var LOFT_Y = 1.95;
+    var LOFT_DX = 1.4;   /* 넓힌 뒤 복층 전체를 오른쪽으로 이만큼 옮긴다 (아래 좌표는 옮기기 전 기준) */
     (function studyLoft() {
       var X0 = 3.5, X1 = BASE_HX, Z0 = -HZ + 0.11, Z1 = -2.75;
       var SX0 = 7.95, SX1 = 8.75;          /* 계단 폭 (오른쪽 끝) */
       var g = new THREE.Group();
       var cx = (X0 + X1) / 2, cz = (Z0 + Z1) / 2;
+      g.position.x = LOFT_DX;
       /* 바닥판 + 앞 테두리 */
       g.add(box(X1 - X0, 0.16, Z1 - Z0, MAT.wood, cx, LOFT_Y - 0.08, cz));
       g.add(box(X1 - X0, 0.2, 0.06, MAT.darkwood, cx, LOFT_Y - 0.1, Z1 + 0.03));
@@ -3370,6 +3372,7 @@ body.locked{overflow:hidden}
       }
       railRun(X0, Z1, SX0 - 0.04, Z1);
       railRun(X0, Z0 + 0.15, X0, Z1);
+      railRun(X1, Z0 + 0.15, X1, Z1);   /* 오른쪽 벽이 멀어져 오른쪽에도 난간 */
       /* 계단 — 바닥판 앞 끝(Z1)에서 앞쪽으로 내려온다 */
       var N = 10, RISE = LOFT_Y / N, TREAD = 0.25, SW = SX1 - SX0, SCX = (SX0 + SX1) / 2;
       for (var s = 0; s < N; s++) {
@@ -3384,6 +3387,9 @@ body.locked{overflow:hidden}
       hand.rotation.x = Math.atan2(LOFT_Y, run);
       g.add(hand);
       g.add(cyl(0.03, 0.03, RH + 0.1, 8, MAT.darkwood, SX0 - 0.03, (RH + 0.1) / 2, Z1 + run - 0.12));
+      /* 계단 손잡이 (오른쪽) — 오른쪽 벽이 멀어져 양쪽에 */
+      var hand2 = hand.clone(); hand2.position.x = SX1 + 0.03; g.add(hand2);
+      g.add(cyl(0.03, 0.03, RH + 0.1, 8, MAT.darkwood, SX1 + 0.03, (RH + 0.1) / 2, Z1 + run - 0.12));
       /* 아래층 — 낮은 수납장 · 화분 · 스탠드 */
       g.add(rbox(2.6, 0.78, 0.5, 0.05, MAT.woodLight));
       g.children[g.children.length - 1].position.set(5.9, 0.39, Z0 + 0.3);
@@ -3398,7 +3404,7 @@ body.locked{overflow:hidden}
 
     /* 3. AI 리서치·강의 — 책장 + 화이트보드 (복층 서재 2층) */
     (function labZone() {
-      var g = group(5.35, -4.95, -0.10);
+      var g = group(5.35 + LOFT_DX, -4.95, -0.10);
       g.position.y = LOFT_Y;
       var shelf = bookshelf(2.9, 2.1, 0.62);
       shelf.position.set(-0.15, 0, -0.55); g.add(shelf);
@@ -3419,14 +3425,14 @@ body.locked{overflow:hidden}
       g.add(cyl(0.05, 0.06, 0.52, 10, MAT.dark, -0.35, 0.27, 1.0));
       var rug2 = new THREE.Mesh(new THREE.CircleGeometry(0.95, 28), M(0xDCE6D8, { roughness: 0.98 }));
       rug2.rotation.x = -Math.PI / 2; rug2.position.set(-0.2, 0.006, 0.85); rug2.receiveShadow = true; g.add(rug2);
-      registerZone('lab', g, new THREE.Vector3(3.95, 4.6, -5.05));
-      setRing('lab', 5.6, -4.1, 0xF2B45A, 1.05);
+      registerZone('lab', g, new THREE.Vector3(3.95 + LOFT_DX, 4.6, -5.05));
+      setRing('lab', 5.6 + LOFT_DX, -4.1, 0xF2B45A, 1.05);
       rings.lab.position.y = LOFT_Y + 0.012;   /* 2층 바닥 위에 표시 */
     })();
 
     /* 4. 생활·자산·청약 — 소파 + 금고 */
     (function lifeZone() {
-      var g = group(-3.2, 4.15, 0.12);
+      var g = group(-6.0, 4.15, 0.12);
       var sofa = new THREE.Group();
       sofa.add(rbox(2.5, 0.42, 1.0, 0.12, MAT.fabric, 0, 0.42, 0));
       var backr = rbox(2.5, 0.62, 0.22, 0.1, MAT.fabric, 0, 0.82, -0.42); sofa.add(backr);
@@ -3458,13 +3464,13 @@ body.locked{overflow:hidden}
       var handle = cyl(0.022, 0.022, 0.3, 8, MAT.metal, -0.2, 0.52, 0.44);
       handle.rotation.x = Math.PI / 2; safe.add(handle);
       safe.position.set(-2.35, 0, 0.35); safe.rotation.y = 0.5; g.add(safe);
-      registerZone('life', g, new THREE.Vector3(-3.2, 2.15, 4.0));
-      setRing('life', -3.2, 3.6, 0x9A7CF5, 1.5);
+      registerZone('life', g, new THREE.Vector3(-6.0, 2.15, 4.0));
+      setRing('life', -6.0, 3.6, 0x9A7CF5, 1.5);
     })();
 
     /* 5. 콘텐츠 스튜디오 — 카메라·링라이트 */
     (function studioZone() {
-      var g = group(-6.55, 1.3, 0.42);
+      var g = group(-12.6, 1.5, 0.42);
       /* 카메라 삼각대 */
       var tri = new THREE.Group();
       for (var i = 0; i < 3; i++) {
@@ -3502,13 +3508,13 @@ body.locked{overflow:hidden}
       /* 스툴 */
       var st = cyl(0.3, 0.28, 0.12, 18, MAT.fabric, 0.35, 0.62, 0.1); g.add(st);
       g.add(cyl(0.05, 0.06, 0.56, 10, MAT.dark, 0.35, 0.3, 0.1));
-      registerZone('studio', g, new THREE.Vector3(-6.5, 2.55, 1.4));
-      setRing('studio', -6.2, 1.3, 0x54C9A8, 1.3);
+      registerZone('studio', g, new THREE.Vector3(-12.55, 2.55, 1.6));
+      setRing('studio', -12.25, 1.5, 0x54C9A8, 1.3);
     })();
 
     /* 6. AI 사용량 — 서버 랙 */
     (function aiZone() {
-      var g = group(-7.7, -1.9, 0.06);
+      var g = group(-10.2, -1.9, 0.06);
       var rack = new THREE.Group();
       rack.add(rbox(1.25, 2.15, 0.85, 0.03, M(0x30343C, { roughness: 0.5, metalness: 0.35 }), 0, 1.1, 0));
       rack.add(box(1.1, 0.04, 0.8, M(0x1E2127), 0, 2.16, 0));
@@ -3529,13 +3535,13 @@ body.locked{overflow:hidden}
       mons2.position.set(0.1, 2.42, 0.18); mons2.rotation.y = 0.04;
       g.add(mons2);
       g.userData.leds = leds;
-      registerZone('ai', g, new THREE.Vector3(-7.3, 2.95, -1.9));
-      setRing('ai', -7.3, -0.9, 0x8B6BF0, 1.2);
+      registerZone('ai', g, new THREE.Vector3(-9.8, 2.95, -1.9));
+      setRing('ai', -9.8, -0.9, 0x8B6BF0, 1.2);
     })();
 
     /* 7. 비서팀 — 라운지 테이블 + 뽕 비서실장 데스크 */
     (function teamZone() {
-      var g = group(1.25, 2.35, 0);
+      var g = group(0.35, 2.35, 0);
       var rug = new THREE.Mesh(new THREE.CircleGeometry(2.15, 40), M(0xE9DCC6, { roughness: 0.98 }));
       rug.rotation.x = -Math.PI / 2; rug.position.y = 0.008; rug.receiveShadow = true; g.add(rug);
       var rugRing = new THREE.Mesh(new THREE.RingGeometry(1.95, 2.15, 40), M(0xD3BE9F, { roughness: 0.98 }));
@@ -3556,13 +3562,13 @@ body.locked{overflow:hidden}
         st.position.set(p[0], 0, p[1]);
         g.add(st);
       });
-      registerZone('team', g, new THREE.Vector3(1.25, 2.15, 2.9));
-      setRing('team', 1.25, 2.9, 0x54C9A8, 1.5);
+      registerZone('team', g, new THREE.Vector3(0.35, 2.15, 2.9));
+      setRing('team', 0.35, 2.9, 0x54C9A8, 1.5);
     })();
 
     /* 8. 날씨 — 창가 자리 */
     (function weatherZone() {
-      var g = group(-6.55, -4.75, -0.12);
+      var g = group(-13.2, -4.75, -0.12);
       /* 창가 벤치 */
       var bench = new THREE.Group();
       bench.add(rbox(2.0, 0.22, 0.68, 0.05, MAT.woodLight, 0, 0.42, 0));
@@ -3586,13 +3592,13 @@ body.locked{overflow:hidden}
       disc.rotation.x = Math.PI / 2;
       st.add(disc);
       st.position.set(-1.5, 0, 0.15); g.add(st);
-      registerZone('weather', g, new THREE.Vector3(-6.6, 2.95, -4.9));
-      setRing('weather', -6.2, -3.9, 0xF2B45A, 1.25);
+      registerZone('weather', g, new THREE.Vector3(-13.25, 2.95, -4.9));
+      setRing('weather', -12.85, -3.9, 0xF2B45A, 1.25);
     })();
 
     /* 9. 프로필 — 이젤 */
     (function profileZone() {
-      var g = group(4.05, 3.95, -0.35);
+      var g = group(7.0, 4.3, -0.35);
       var easel = new THREE.Group();
       var art = new THREE.Group();
       art.add(rbox(1.15, 1.45, 0.07, 0.03, MAT.gold, 0, 0, 0));
@@ -3609,13 +3615,13 @@ body.locked{overflow:hidden}
       });
       easel.add(box(0.9, 0.05, 0.16, MAT.wood, 0, 0.72, 0.16));
       g.add(easel);
-      registerZone('profile', g, new THREE.Vector3(4.05, 2.7, 3.8));
-      setRing('profile', 4.05, 4.75, 0xE8B45A, 1.1);
+      registerZone('profile', g, new THREE.Vector3(7.0, 2.7, 4.15));
+      setRing('profile', 7.0, 5.1, 0xE8B45A, 1.1);
     })();
 
     /* ── 크리스마스 트리 · 소품 ───────────────────────────── */
     (function christmasTree() {
-      var g = group(8.35, -5.72, 0.3);
+      var g = group(16.0, -5.3, 0.3);   /* 오른쪽 날개 뒤 구석 (복층 밑에서 꺼냄) */
       g.add(cyl(0.34, 0.42, 0.34, 14, MAT.pot, 0, 0.17, 0));
       var trunk = cyl(0.09, 0.11, 0.6, 10, MAT.darkwood, 0, 0.5, 0);
       g.add(trunk);
@@ -3665,14 +3671,14 @@ body.locked{overflow:hidden}
       scene.add(g);
       /* 트리 주변 조명 */
       var tg = new THREE.PointLight(0xFFC978, 6, 5, 2);
-      tg.position.set(7.5, 1.9, -4.7);
+      tg.position.set(15.15, 1.9, -4.3);
       scene.add(tg);
       zones.tree = { group: g };
     })();
 
     /* ── 스탠드 조명 · 화분 · 전구줄 ──────────────────────── */
     (function floorLamp() {
-      var g = group(-8.2, 4.9, 0);
+      var g = group(-10.6, 5.0, 0);
       g.add(cyl(0.26, 0.3, 0.05, 16, MAT.dark, 0, 0.03, 0));
       g.add(cyl(0.035, 0.035, 1.85, 10, MAT.dark, 0, 0.95, 0));
       var shade = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.46, 22, 1, true),
@@ -3684,7 +3690,7 @@ body.locked{overflow:hidden}
       pl.position.set(0, 1.85, 0); g.add(pl);
       scene.add(g);
     })();
-    [[-8.4, -4.4, 1.0], [8.6, -3.5, 1.15], [-1.1, -5.85, 0.8], [8.35, 5.7, 0.95]].forEach(function (p, i) {
+    [[-16.7, -5.7, 1.0], [8.6 + LOFT_DX, -3.5, 1.15], [-1.1, -5.85, 0.8], [15.8, 5.6, 0.95]].forEach(function (p, i) {
       var pl = plant(p[2], i % 2 ? 0xB9714C : 0xC97B54);
       pl.position.set(p[0], 0, p[1]);
       pl.rotation.y = Math.random() * Math.PI;
@@ -3911,7 +3917,7 @@ body.locked{overflow:hidden}
     (function teamDesk() {
       var g = group(0, 0, 0);
       var dg = new THREE.Group();
-      dg.position.set(2.15, 0, -2.65);
+      dg.position.set(2.9, 0, -2.75);
       dg.rotation.y = -0.78;
       dg.add(makeDesk(1.75, 1.0, { drawer: true }));
       var mon = makeMonitor(0.84, 0.52, 2);
@@ -3931,7 +3937,8 @@ body.locked{overflow:hidden}
 
     /* Claude Duet — 비서팀 라운지 앞 데스크 (Claude 코랄 목도리 · ✳ 마크)
        PR의 (3.75, -0.65)는 전면 관제월(x 4.0~8.3, z≈0.8)과 뽕순이 관제 단상에
-       가려지고, 보드 왼쪽 빈 바닥도 원탁 의자와 겹쳐 라운지 앞 빈 바닥으로 옮겼다. */
+       가려지고, 보드 왼쪽 빈 바닥도 원탁 의자와 겹쳐 라운지 앞 빈 바닥으로 옮겼다.
+       바닥을 넓힌 뒤에는 관제 코너가 오른쪽으로 빠져 라운지 오른쪽 앞 (3.9, 4.3)에 여유 있게 둔다. */
     var duet = makeDot(0xF6E8DC, 0xD97757, 0.9);
     duet.position.set(0, 0.46, -0.92);
     duet.rotation.y = -0.12;
@@ -3943,7 +3950,7 @@ body.locked{overflow:hidden}
     (function duetDesk() {
       var g = group(0, 0, 0);
       var dg = new THREE.Group();
-      dg.position.set(1.10, 0, 5.05);
+      dg.position.set(3.9, 0, 4.3);
       dg.rotation.y = 0.35;
       dg.add(makeDesk(1.75, 1.0, { drawer: true }));
       var mon = makeMonitor(0.84, 0.52, 2);
@@ -3976,13 +3983,16 @@ body.locked{overflow:hidden}
     var ppongsuni = null;
     var secBoardFace = null;   /* 보안 사고 현황판 화면 — 클릭하면 팝업으로 크게 */
     (function ppongsuniControlRoom() {
-      var CX = 6.10, CZ = 2.05;         /* 관제 코너 중심 (앞쪽 우측) */
+      var CX = 10.0, CZ = 2.0;          /* 관제 코너 중심 (앞쪽 우측, 넓힌 오른쪽 공간 쪽) */
       var PY = 0.26;                    /* 낮은 단상 높이 */
       var DW = 3.60, DD = 2.70;         /* 단상 크기 */
       var g = new THREE.Group();
 
       /* 낮은 단상 · 금색 앞테 */
-      g.add(rbox(DW, PY, DD, 0.03, MAT.wood, CX, PY / 2, CZ));
+      /* rbox는 위치 인자를 받지 않아 단상이 방 한가운데(0,0,0)에 묻혀 있었다 → 관제 코너로 옮김 */
+      var plat = rbox(DW, PY, DD, 0.03, MAT.wood);
+      plat.position.set(CX, PY / 2, CZ);
+      g.add(plat);
       g.add(box(DW, 0.035, 0.035, MAT.gold, CX, PY + 0.002, CZ + DD / 2 - 0.018));
 
       /* 전면 관제월 — 대형 브리핑 보드 (바닥 스탠드) */
@@ -4111,7 +4121,7 @@ body.locked{overflow:hidden}
     })();
 
     /* ── 궤도 컨트롤 ──────────────────────────────────────── */
-    var target = new THREE.Vector3(0.45, 1.50, -1.1);
+    var target = new THREE.Vector3(-0.5, 1.50, -1.3);   /* 넓힌 배치의 가운데 */
     var homeTarget = target.clone();
     var wantTarget = target.clone();
     var PAN_X = HX - 2.5, PAN_Z0 = -HZ + 2.5, PAN_Z1 = HZ - 1.5;
@@ -4402,7 +4412,7 @@ body.locked{overflow:hidden}
       renderer.setSize(w, h, false);
       camera.aspect = aspect;
       var wide = aspect > 1.25;
-      defaults.r = wide ? (aspect > 1.9 ? 17.9 : 18.8) : 22.8;
+      defaults.r = wide ? (aspect > 1.9 ? 20.6 : 21.6) : 22.8;   /* 넓힌 배치가 한 화면에 들어오게 PC는 조금 뒤로 */
       defaults.phi = wide ? 1.05 : 1.15;
       defaults.theta = wide ? 0.44 : 0.38;
       defaults.fov = wide ? 38 : 54;
