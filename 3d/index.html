@@ -1322,24 +1322,24 @@ body.locked{overflow:hidden}
 
   /* ── 날씨 시드 ─────────────────────────────────────── */
   var WEATHER = {
-    updated: '2026-12-24 05:20',
-    lead: '지금 서울은 1°C, 체감 1°C인 대체로 흐린 목요일 새벽입니다. 오늘은 최저 0°C·최고 5°C로 어제(2~8°C)보다 조금 더 춥지만 강수확률은 0%입니다. 일출 07:44·일몰 17:18로 해는 9시간 34분뿐입니다. 내일(12/25)은 -10~2°C로 구름이 조금 끼고, 토요일(12/26)은 최저 -13°C·최고 -7°C까지 떨어지는 한파가 오며, 일요일(12/27)은 눈이 내려 강수확률 51%입니다. 공기는 미세먼지 37·초미세먼지 34 µg/m³로 모두 보통입니다.',
-    now: { temp: 1, feels: 1, cond: '대체로 흐림', humidity: 87, wind: '북서 4km/h' },
-    today: { date: '2026-12-24', low: 0, high: 5, cond: '대체로 흐림', pop: 0, sunrise: '07:44', sunset: '17:18', popNote: '시간별 강수확률은 하루 종일 0%입니다. 새벽 1°C·오전 7~9시 0°C로 가장 춥고, 낮 14~16시에 5°C로 가장 포근하며, 밤 21시 이후 2°C로 식습니다. 하늘은 새벽에 맑게 개었다가 오전 9시부터 흐려져 하루 대부분 흐립니다.' },
-    air: { station: '용산구', at: '04:00', pm10: 37, pm10Grade: '보통', pm25: 34, pm25Grade: '보통' },
+    updated: '2026-12-25 05:20',
+    lead: '지금 서울은 1°C, 체감 1°C인 흐린 금요일 성탄절 새벽입니다. 오늘은 최저 -11°C·최고 3°C로 어제(0~5°C)보다 추워지고 강수확률은 0%입니다. 일출 07:44·일몰 17:19로 해는 9시간 35분뿐입니다. 내일(12/26)은 -14~-6°C의 한파가 오고, 일요일(12/27)은 눈이 내려 강수확률 51%입니다. 공기는 미세먼지 67 µg/m³로 보통, 초미세먼지 63 µg/m³는 나쁨입니다.',
+    now: { temp: 1, feels: 1, cond: '흐림', humidity: 63, wind: '서풍 6km/h' },
+    today: { date: '2026-12-25', low: -11, high: 3, cond: '대체로 맑음', pop: 0, sunrise: '07:44', sunset: '17:19', popNote: '시간별 강수확률은 하루 종일 0%입니다. 자정 무렵 3°C에서 새벽 5시 1°C·오전 7~10시 0°C로 내려가고, 낮 13시에 2°C로 잠시 오른 뒤 해 진 뒤 19시 -6°C·22시 -10°C로 급격히 떨어집니다.' },
+    air: { station: '용산구', at: '05:00', pm10: 67, pm10Grade: '보통', pm25: 63, pm25Grade: '나쁨' },
     tips: [
-      '목요일(12/24)은 최저 0°C·최고 5°C로 어제(2~8°C)보다 조금 더 춥습니다. 새벽 1°C·체감 1°C에 습도 87%, 북서풍 4km/h로 아침에는 쌀쌀하니 목도리·장갑·두꺼운 외투를 챙기세요. 낮 14~16시에 5°C까지 올라 가장 덜 춥습니다.',
-      '하루 강수확률은 0%로 비·눈 소식이 없습니다. 일출 07:44·일몰 17:18로 해가 9시간 34분뿐이고, 내일(12/25) -10~2°C 구름 조금을 지나 토요일(12/26)은 -13~-7°C까지 떨어지는 한파가 옵니다. 난방과 수도 동파 대비를 해 두고, 일요일(12/27)은 눈 -12~-2°C·51%입니다.',
-      '미세먼지 37 µg/m³·초미세먼지 34 µg/m³로 모두 보통입니다(어제 미세먼지 43·초미세먼지 35에서 조금 내려왔습니다). 마스크 부담은 덜하지만 추운 아침 야외 운동은 실내로 바꾸고, 실내 환기는 오후에 짧게 나누어 하세요.'
+      '금요일(12/25) 성탄절은 최저 -11°C·최고 3°C로 어제(0~5°C)보다 추워집니다. 새벽 1°C·체감 1°C에 습도 63%, 서풍 6km/h이고 낮 13시에 2°C로 가장 포근하니 두꺼운 외투·목도리·장갑을 챙기세요.',
+      '하루 강수확률은 0%로 비·눈 소식이 없습니다. 일출 07:44·일몰 17:19로 해가 9시간 35분뿐이고 오전 9시부터 맑아지지만, 해 진 뒤 22시 -10°C까지 떨어집니다. 내일(12/26)은 -14~-6°C 한파, 일요일(12/27)은 눈 -11~-1°C·51%입니다. 난방과 수도 동파 대비를 해 두세요.',
+      '미세먼지 67 µg/m³는 보통이지만 초미세먼지 63 µg/m³는 나쁨입니다(어제 37·34 보통에서 올라왔습니다). 외출할 때 KF 마스크를 쓰고, 실내 환기는 오후에 짧게 나누어 하세요.'
     ],
     days: [
-      { date: '2026-12-24', cond: '대체로 흐림', emoji: '☁️', low: 0, high: 5, pop: 0 },
-      { date: '2026-12-25', cond: '구름 조금', emoji: '🌤', low: -10, high: 2, pop: 0 },
-      { date: '2026-12-26', cond: '맑음', emoji: '☀️', low: -13, high: -7, pop: 0 },
-      { date: '2026-12-27', cond: '눈', emoji: '🌨', low: -12, high: -2, pop: 51 },
-      { date: '2026-12-28', cond: '눈날림', emoji: '🌨', low: -6, high: 0, pop: 52 },
-      { date: '2026-12-29', cond: '구름 조금', emoji: '🌤', low: -8, high: -1, pop: 0 },
-      { date: '2026-12-30', cond: '대체로 맑음', emoji: '🌤', low: -6, high: 1, pop: 0 }
+      { date: '2026-12-25', cond: '대체로 맑음', emoji: '🌤', low: -11, high: 3, pop: 0 },
+      { date: '2026-12-26', cond: '맑음', emoji: '☀️', low: -14, high: -6, pop: 0 },
+      { date: '2026-12-27', cond: '눈', emoji: '🌨', low: -11, high: -1, pop: 51 },
+      { date: '2026-12-28', cond: '눈날림', emoji: '🌨', low: -3, high: 3, pop: 47 },
+      { date: '2026-12-29', cond: '맑음', emoji: '☀️', low: -6, high: 0, pop: 0 },
+      { date: '2026-12-30', cond: '구름 조금', emoji: '🌤', low: -8, high: 2, pop: 0 },
+      { date: '2026-12-31', cond: '눈날림', emoji: '🌨', low: -3, high: 3, pop: 43 }
     ]
   };
 
@@ -1457,11 +1457,18 @@ body.locked{overflow:hidden}
         '<div class="rows">' +
           '<div class="row"><span class="ri" aria-hidden="true">🧪</span><div><b>Wasabi · Hanul Mini AI Gateway Phase 1 MVP v0.1<span class="st">로컬 검증 완료</span></b>' +
             '<p>FastAPI + LiteLLM + SQLite append-only 감사 로그 + PII 마스킹 5종. @gpt·@claude·@megacube·@pickle 4인 단톡방 콘솔. 로컬 제작·검증 완료이며 공개 URL은 아직 없습니다.</p></div></div>' +
+          '<div class="row"><span class="ri" aria-hidden="true">📊</span><div><b>Proofpoint 제품군·경쟁사 비교 11장 한글 PPT<span class="st">내부 브리핑 초안</span></b>' +
+            '<p>Microsoft Defender·Mimecast·Abnormal AI와 비교한 제품군 정리 11장과 구어체 발표 노트. 내부 브리핑 초안이며 공개 URL은 없습니다.</p></div></div>' +
         '</div>' +
       '</section>' +
       '<section class="block">' +
-        '<div class="block-head"><h3>웹 쇼케이스</h3><span class="hint">직접 만든 3D 페이지</span></div>' +
+        '<div class="block-head"><h3>웹 쇼케이스</h3><span class="hint">직접 만든 3D · 실사 페이지</span></div>' +
         '<div class="links">' +
+          '<a class="link" href="https://wocllub.github.io/h3c-megacube/" target="_blank" rel="noopener">' +
+            '<span class="le" aria-hidden="true">🧊</span>' +
+            '<span><b>H3C LinSeer MegaCube 3D · 실사 누끼 홍보 페이지</b><small>오픈 · wocllub.github.io/h3c-megacube · 12/24</small></span>' +
+            '<span class="go" aria-hidden="true">↗</span>' +
+          '</a>' +
           '<a class="link" href="https://wocllub.github.io/grandstream-wasabi/" target="_blank" rel="noopener">' +
             '<span class="le" aria-hidden="true">🌐</span>' +
             '<span><b>그랜드스트림 3D 홍보 페이지</b><small>오픈 · wocllub.github.io/grandstream-wasabi · 12/23</small></span>' +
@@ -1992,15 +1999,15 @@ body.locked{overflow:hidden}
   function shortName(name) { return String(name).replace(/\s*\(.*\)\s*$/, ''); }
 
   function previewStudio() {
-    return '<p class="hc-lead">티스토리 연재 5편 + 서평 1편, AI교육투데이 기고 4건, 링크드인·3D 쇼케이스와 Mini AI Gateway MVP까지 — 쓰고 나눈 것들입니다.</p>' +
+    return '<p class="hc-lead">티스토리 연재 5편 + 서평 1편, AI교육투데이 기고 4건, 링크드인·3D 쇼케이스 2종과 Mini AI Gateway MVP·Proofpoint 비교 PPT까지 — 쓰고 나눈 것들입니다.</p>' +
       '<ul class="hc-list">' +
         pvItem('티스토리', 'AI·테크 연재 <b>5편</b> + 『쿠버네티스 딥 다이브』 서평 <b>1편</b>') +
         pvItem('기사', '#66 GPT-6.3 아스트라 <b>승인</b> · #81 엔비디아 칩 도난 <b>검토 중</b>') +
         pvItem('링크드인', '와사비 · Prisma AIRS 공급 소식 <b>공개</b>') +
-        pvItem('프로토타입', 'Mini AI Gateway Phase 1 MVP v0.1 <b>로컬 검증</b>') +
-        pvItem('쇼케이스', '그랜드스트림 3D 홍보 페이지 <b>오픈</b>') +
+        pvItem('프로토타입', 'Mini AI Gateway MVP v0.1 <b>로컬 검증</b> · Proofpoint 비교 PPT <b>초안</b>') +
+        pvItem('쇼케이스', '그랜드스트림 · H3C MegaCube 3D <b>오픈</b>') +
       '</ul>' +
-      '<div class="hc-chips"><span class="hc-chip">bullcow1004.tistory.com</span><span class="hc-chip">aiedutoday.kr</span><span class="hc-chip">grandstream-wasabi</span><span class="hc-chip p">Mini AI Gateway</span></div>';
+      '<div class="hc-chips"><span class="hc-chip">bullcow1004.tistory.com</span><span class="hc-chip">aiedutoday.kr</span><span class="hc-chip">grandstream-wasabi</span><span class="hc-chip">h3c-megacube</span><span class="hc-chip p">Mini AI Gateway</span></div>';
   }
 
   function previewLab() {
@@ -2826,10 +2833,10 @@ body.locked{overflow:hidden}
 
     /* 전면 관제월 — 12/24 일일 보안 침해사고 브리핑 (뽕순이·Muse) */
     var SECURITY_NEWS = [
-      { n: '1', c: '#E2574C', tag: '국내', text: 'KT클라우드 비즈오피스 · 고객 이메일 7.7만 건 유출' },
-      { n: '2', c: '#F2B45A', tag: '국내', text: '외교부 영사안전콜센터 · 상담관 210명 정보 유출' },
-      { n: '3', c: '#8B6BF0', tag: '해외', text: '美 오마하 랜섬웨어 · 주민 50만 데이터 탈취 확인' },
-      { n: '4', c: '#54C9A8', tag: '취약점', text: 'ServiceNow AI 플랫폼 제로데이 · 샌드박스 탈출' }
+      { n: '1', c: '#E2574C', tag: '국내', text: '은행연합회 · 대출모집인 5.9만 명 주민번호 유출' },
+      { n: '2', c: '#F2B45A', tag: '국내', text: '서울대병원 · 결제 위탁사 해킹 환자번호 유출' },
+      { n: '3', c: '#8B6BF0', tag: '해외', text: '싱가포르 NHG Health · AI 공격에 110만 명 노출' },
+      { n: '4', c: '#54C9A8', tag: '취약점', text: 'PaperCut 제로데이 · AI 다단계 공격에 실제 악용' }
     ];
     function roundRect(g, x, y, w, h, r) {
       g.beginPath();
@@ -2861,7 +2868,7 @@ body.locked{overflow:hidden}
       /* 상태 · 날짜 */
       g.textAlign = 'right';
       g.fillStyle = 'rgba(226,245,255,0.78)'; g.font = '600 19px "Noto Sans KR", sans-serif';
-      var dt = '12/24 (목) · 05:20';
+      var dt = '12/25 (금) · 05:22';
       g.fillText(dt, W - 26, 23);
       var dw = g.measureText(dt).width;
       g.fillStyle = '#54C9A8'; g.beginPath(); g.arc(W - 26 - dw - 16, 23, 6, 0, Math.PI * 2); g.fill();
@@ -2902,10 +2909,10 @@ body.locked{overflow:hidden}
       g.fillStyle = 'rgba(255,255,255,0.45)'; g.font = '600 15px "Noto Sans KR", sans-serif';
       g.fillText('MONITORING · 24/7', 26, H - 15);
       g.fillStyle = 'rgba(226,245,255,0.66)'; g.font = '600 16px "Noto Sans KR", sans-serif';
-      g.fillText('오늘 4건 · 공공·클라우드 유출과 AI 플랫폼 제로데이', 200, H - 15);
+      g.fillText('오늘 4건 · 금융·의료 유출과 AI 활용 제로데이 공격', 200, H - 15);
       g.textAlign = 'right';
       g.fillStyle = 'rgba(255,255,255,0.35)'; g.font = '500 13px "Noto Sans KR", sans-serif';
-      g.fillText('출처 전자신문 · 외교부 · The Record · SecurityWeek', W - 26, H - 15);
+      g.fillText('출처 연합뉴스 · Reuters · BleepingComputer', W - 26, H - 15);
       return tex(c);
     }
 
