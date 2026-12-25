@@ -334,7 +334,7 @@ main{display:flex;flex-direction:column;margin:auto 0;min-height:0}
   .visb-gb{font-size:10.5px;padding:5px 11px}
 }
 
-/* 보안 사고 현황판(관제월) 크게 보기 팝업 */
+/* 보안 사고 현황판(관제월) 크게 보기 팝업 — P1~P4 우선순위 · CVE/KEV */
 .sbback{
   position:fixed;inset:0;z-index:70;background:rgba(10,18,28,.58);
   -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
@@ -361,14 +361,64 @@ main{display:flex;flex-direction:column;margin:auto 0;min-height:0}
 .sbclose{margin-left:auto;flex:0 0 auto;width:34px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#EAF4FF;font-size:14px;cursor:pointer;line-height:1}
 .sbclose:hover{background:rgba(255,255,255,.16)}
 .sbclose:focus-visible{outline:2px solid #54C9A8;outline-offset:2px}
+
+/* 요약 바 · 기준 */
+.sbsum{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin:0 0 6px;padding:8px 10px;border-radius:12px;background:rgba(84,201,168,.08);border:1px solid rgba(84,201,168,.24)}
+.sbsum-chips{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+.sbsum-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;border:1px solid currentColor;background:rgba(255,255,255,.03);line-height:1.3}
+.sbsum-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.sbsum-chip.p1{color:#FF7A6D;background:rgba(255,106,92,.14)}
+.sbsum-chip.p2{color:#F2B45A;background:rgba(242,180,90,.12)}
+.sbsum-chip.p3{color:#54C9A8;background:rgba(84,201,168,.12)}
+.sbsum-chip.p4{color:#A5B0C2;background:rgba(154,167,186,.11)}
+.sbsum-chip.zero{color:rgba(165,176,194,.6);background:transparent}
+.sbsum-chip.cve{color:#9BE9D2;background:rgba(84,201,168,.12)}
+.sbsum-base{font-size:10.5px;font-weight:600;color:rgba(226,245,255,.62);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.sbcrit{margin:0 0 10px;font-size:11px;font-weight:500;line-height:1.6;color:rgba(226,245,255,.55);word-break:keep-all;overflow-wrap:anywhere}
+
 .sbimg{display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#07131F}
-.sblist{list-style:none;margin:12px 0 0;padding:0;display:none;gap:8px}
-.sblist li{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-left:4px solid var(--sbc,#54C9A8)}
-.sblist .sbn{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--sbc,#54C9A8);background:rgba(255,255,255,.07)}
-.sblist .sbt{flex:1 1 auto;font-size:15.5px;font-weight:700;line-height:1.5;word-break:keep-all}
-.sblist .sbtag{flex:0 0 auto;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;color:var(--sbc,#54C9A8);border:1px solid var(--sbc,#54C9A8);margin-top:2px}
+
+/* 우선순위 P 배지 */
+.sbp{flex:0 0 auto;display:inline-grid;place-items:center;min-width:38px;height:24px;padding:0 7px;border-radius:7px;font-size:12.5px;font-weight:900;letter-spacing:.02em;border:1px solid currentColor;line-height:1;font-style:normal}
+.sbp.p1{color:#FF7A6D;background:rgba(255,106,92,.16)}
+.sbp.p2{color:#F2B45A;background:rgba(242,180,90,.15)}
+.sbp.p3{color:#54C9A8;background:rgba(84,201,168,.15)}
+.sbp.p4{color:#A5B0C2;background:rgba(154,167,186,.13)}
+
+/* 오늘의 사고 목록 — 데스크톱 2열 · 모바일 1열 */
+.sblist{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:8px}
+.sblist li{display:flex;flex-direction:column;gap:5px;min-width:0;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-left:4px solid var(--sbc,#54C9A8)}
+.sblist .sbrow{display:flex;align-items:flex-start;gap:8px;min-width:0;flex-wrap:wrap}
+.sblist .sbn{flex:0 0 auto;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--sbc,#54C9A8);background:rgba(255,255,255,.07)}
+.sblist .sbt{flex:1 1 150px;min-width:0;font-size:15px;font-weight:700;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.sblist .sbtag{flex:0 0 auto;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;color:var(--sbc,#54C9A8);border:1px solid var(--sbc,#54C9A8);margin-top:1px;white-space:nowrap}
+.sblist .sbsub{font-size:12px;font-weight:600;color:rgba(226,245,255,.62);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.sblist .sbact{font-size:12.5px;font-weight:600;color:#CDEBDD;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;padding:6px 8px;border-radius:8px;background:rgba(84,201,168,.08);border:1px solid rgba(84,201,168,.18)}
+.sblist .sbsrc{font-size:10.5px;color:rgba(226,245,255,.42);line-height:1.4;overflow-wrap:anywhere}
+
+/* 검증된 CVE · CISA KEV 등재 */
+.sbkev{margin:12px 0 0;padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(84,201,168,.22)}
+.sbkev[hidden]{display:none !important}
+.sbkev h3{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.01em;color:#9BE9D2}
+.sbkev h3 span{font-size:11px;font-weight:600;color:rgba(226,245,255,.55);margin-left:4px}
+.sbkev-src{margin:3px 0 8px;font-size:10.5px;line-height:1.5;color:rgba(226,245,255,.5);word-break:keep-all;overflow-wrap:anywhere}
+.sbkevlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.sbkevlist li{display:flex;flex-direction:column;gap:3px;min-width:0;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+.sbk-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.sbk-id{font-size:13.5px;font-weight:800;color:#F4FBFF;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:-.01em}
+.sbk-val{margin-left:auto;font-size:12px;font-weight:800;color:#9BE9D2;white-space:nowrap}
+.sbk-name{font-size:12px;font-weight:600;line-height:1.5;color:rgba(232,244,255,.86);word-break:keep-all;overflow-wrap:anywhere}
+.sbk-sub{font-size:11px;line-height:1.5;color:rgba(226,245,255,.55);word-break:keep-all;overflow-wrap:anywhere}
+.sbkev-note{margin:8px 0 0;padding:7px 9px;border-radius:8px;font-size:11.5px;font-weight:600;line-height:1.55;color:#CDEBDD;background:rgba(84,201,168,.08);border:1px solid rgba(84,201,168,.18);word-break:keep-all;overflow-wrap:anywhere}
+
 .sbnote{margin:10px 0 0;font-size:11px;color:rgba(226,245,255,.55);text-align:center;word-break:keep-all}
-@media (max-width:640px){ .sblist{display:grid} }
+@media (max-width:640px){
+  .sbsheet{padding:13px 12px 12px;border-radius:16px}
+  .sbsum{padding:7px 8px}
+  .sbsum-chip{font-size:10.5px;padding:2px 7px}
+  .sbk-val{margin-left:0;width:100%}
+  .sblist .sbt{font-size:14px}
+}
 /* 방명록 모달 */
 .gback{
   position:fixed;inset:0;z-index:70;background:rgba(48,36,26,.44);
@@ -1165,8 +1215,19 @@ body.locked{overflow:hidden}
     </div>
     <button class="sbclose" id="sbClose" type="button" aria-label="닫기">✕</button>
   </div>
+  <div class="sbsum" id="sbSum" role="group" aria-label="오늘의 우선순위 요약">
+    <div class="sbsum-chips" id="sbSumChips"></div>
+    <div class="sbsum-base" id="sbSumBase"></div>
+  </div>
+  <p class="sbcrit" id="sbCrit"></p>
   <img class="sbimg" id="sbImg" alt="" decoding="async">
-  <ol class="sblist" id="sbList" aria-label="오늘의 보안 사고"></ol>
+  <ol class="sblist" id="sbList" aria-label="오늘의 보안 사고 우선순위"></ol>
+  <section class="sbkev" id="sbKev" aria-labelledby="sbKevTitle" hidden>
+    <h3 id="sbKevTitle">검증된 CVE · CISA KEV 등재 <span>PaperCut NG/MF</span></h3>
+    <p class="sbkev-src" id="sbKevSrc"></p>
+    <ul class="sbkevlist" id="sbKevList"></ul>
+    <p class="sbkev-note" id="sbKevNote"></p>
+  </section>
   <p class="sbnote">바깥을 누르거나 ✕ · ESC로 닫기</p>
 </section>
 
@@ -2831,13 +2892,75 @@ body.locked{overflow:hidden}
       return tex(c);
     }
 
-    /* 전면 관제월 — 12/24 일일 보안 침해사고 브리핑 (뽕순이·Muse) */
+    /* 전면 관제월 — 12/25 일일 보안 침해사고 브리핑 (뽕순이·Muse)
+       우선순위 P1~P4: CISA KEV 등재 · 실제 악용 · FIRST EPSS · NVD CVSS 로 판정
+       (검증 소스: CISA KEV 2026.12.23 · FIRST EPSS 2026-12-24 · NVD CVSS v3.1) */
+    var SECURITY_META = {
+      dt: '12/25 (금) · 16:56',
+      kevVer: '2026.12.23', kevCount: 1867, epssDate: '2026-12-24',
+      base: '기준 2026-12-25 16:56 KST · CISA KEV 2026.12.23 (1,867건) · FIRST EPSS 2026-12-24',
+      rule: 'P1 즉시 = CISA KEV 등재 · 실제 악용(제로데이·침해 진행 중) · EPSS ≥ 50% & CVSS ≥ 7  |  P2 긴급 = EPSS ≥ 10% 또는 CVSS ≥ 9  |  P3 계획 = CVSS ≥ 7  |  P4 추적 = 그 외(정보 유출 사고·점검 권고 등, 미평가)',
+      ruleShort: '우선순위 P1 즉시=KEV 등재·실제 악용·EPSS≥50%&CVSS≥7 │ P2 긴급=EPSS≥10%·CVSS≥9 │ P3 계획=CVSS≥7 │ P4 추적=그 외(미평가)',
+      foot: '검증 CVE 5건(PaperCut KEV) 전부 P1 · CVSS 7.5~9.8 · EPSS 28.8~99.99%',
+      src: '출처 연합뉴스 · Reuters · BleepingComputer · CISA KEV'
+    };
+    var SECURITY_LEVELS = {
+      P1: { label: 'P1 즉시', c: '#FF6A5C' },
+      P2: { label: 'P2 긴급', c: '#F2B45A' },
+      P3: { label: 'P3 계획', c: '#54C9A8' },
+      P4: { label: 'P4 추적', c: '#9AA7BA' }
+    };
+    /* n 번호 · c 강조색 · tag 분류 · p 우선순위 · text 한 줄 제목 · sub 지표/사유 · act 조치 권고 · src 출처 */
     var SECURITY_NEWS = [
-      { n: '1', c: '#E2574C', tag: '국내', text: '은행연합회 · 대출모집인 5.9만 명 주민번호 유출' },
-      { n: '2', c: '#F2B45A', tag: '국내', text: '서울대병원 · 결제 위탁사 해킹 환자번호 유출' },
-      { n: '3', c: '#8B6BF0', tag: '해외', text: '싱가포르 NHG Health · AI 공격에 110만 명 노출' },
-      { n: '4', c: '#54C9A8', tag: '취약점', text: 'PaperCut 제로데이 · AI 다단계 공격에 실제 악용' }
+      { n: '1', c: '#E2574C', tag: '국내', p: 'P4', text: '은행연합회 · 대출모집인 5.9만 명 주민번호 유출',
+        sub: '정보 유출 사고 · CVE 없음 · CVSS/EPSS 미평가',
+        act: '주민번호·휴대전화 노출 — 어카운트인포·엠세이퍼 명의도용 점검, 출처 불명 문자·링크 응대 금지',
+        src: '연합뉴스 2026-12-24' },
+      { n: '2', c: '#F2B45A', tag: '국내', p: 'P4', text: '서울대병원 · 결제 위탁사 해킹 환자번호 유출',
+        sub: '정보 유출 사고 · CVE 없음 · CVSS/EPSS 미평가',
+        act: '한국결제네트웍스 SmartRPA 침해 — 카드 이용내역 확인·부정결제 신고, 환불·보상 사칭 문자 주의',
+        src: '연합뉴스 · 서울대병원 공지 2026-12-24' },
+      { n: '3', c: '#8B6BF0', tag: '해외', p: 'P4', text: '싱가포르 NHG Health · AI 공격에 110만 명 노출',
+        sub: '정보 유출 사고(AI 활용 의심) · CVE 없음 · CVSS/EPSS 미평가',
+        act: '설문 앱 경유 CRM 침해 — 인터넷 노출 앱·세션키·벤더 접근권한 점검, 영향자 통지',
+        src: 'NHG Health · CNA · BleepingComputer 2026-12-24' },
+      { n: '4', c: '#54C9A8', tag: '취약점', p: 'P1', text: 'PaperCut 제로데이 · AI 다단계 공격에 실제 악용',
+        sub: '실제 악용 확인(제로데이) · CVE 미공개 · 패치 12/28 23:00 UTC (26.0.8/25.0.15)',
+        act: '인터넷 노출 서버 즉시 차단·침해 징후 점검 후 12/28 패치 적용 (과거 KEV CVE 5건)',
+        src: 'PaperCut · BleepingComputer · Tenable 2026-12-24' }
     ];
+    /* CISA KEV 2026.12.23 등재 확인 · NVD CVSS v3.1 · FIRST EPSS 2026-12-24 — 검증된 PaperCut NG/MF CVE만 */
+    var SECURITY_CVES = [
+      { id: 'CVE-2026-81578', p: 'P1', cvss: '9.8', epss: '85.3%', kev: '2026-08-31', due: '2026-09-14', ransom: false,
+        name: 'PaperCut NG/MF · 핵심 기능 인증 누락 (Missing Authentication for Critical Function)' },
+      { id: 'CVE-2026-82078', p: 'P1', cvss: '9.1', epss: '63.0%', kev: '2026-08-31', due: '2026-09-14', ransom: false,
+        name: 'PaperCut NG/MF · 안전하지 않은 리플렉션 (Unsafe Reflection)' },
+      { id: 'CVE-2023-27351', p: 'P1', cvss: '7.5', epss: '78.1%', kev: '2026-04-20', due: '2026-05-04', ransom: true,
+        name: 'PaperCut NG/MF · 부적절한 인증 (Improper Authentication)' },
+      { id: 'CVE-2023-2533', p: 'P1', cvss: '8.8', epss: '28.8%', kev: '2025-07-28', due: '2025-08-18', ransom: false,
+        name: 'PaperCut NG/MF · 교차 사이트 요청 위조 (CSRF)' },
+      { id: 'CVE-2023-27350', p: 'P1', cvss: '9.8', epss: '99.99%', kev: '2023-04-21', due: '2023-05-12', ransom: true,
+        name: 'PaperCut MF/NG · 부적절한 접근 제어 (Improper Access Control)' }
+    ];
+    function secLevel(p) { return SECURITY_LEVELS[p] || SECURITY_LEVELS.P4; }
+    function secPriorityCounts() {
+      var c = { P1: 0, P2: 0, P3: 0, P4: 0 };
+      SECURITY_NEWS.forEach(function (it) { if (c[it.p] !== undefined) c[it.p]++; });
+      return c;
+    }
+    /* 캔버스 글자 넘침 방지 — 폭을 넘으면 글자 크기를 줄이고, 그래도 넘치면 말줄임 */
+    function drawFitText(g, text, x, y, maxW, weight, size, minSize, color) {
+      var s = size, str = String(text), SAFE = 1.08;   /* 폰트 폴백 오차 여유 */
+      g.textAlign = 'left';
+      do { g.font = weight + ' ' + s + 'px "Noto Sans KR", sans-serif'; if (g.measureText(str).width * SAFE <= maxW) break; s--; } while (s > minSize);
+      if (g.measureText(str).width * SAFE > maxW) {
+        while (str.length > 1 && g.measureText(str + '…').width * SAFE > maxW) str = str.slice(0, -1);
+        str += '…';
+      }
+      g.fillStyle = color;
+      g.fillText(str, x, y);
+      return s;
+    }
     function roundRect(g, x, y, w, h, r) {
       g.beginPath();
       if (g.roundRect) { g.roundRect(x, y, w, h, r); return; }
@@ -2868,7 +2991,7 @@ body.locked{overflow:hidden}
       /* 상태 · 날짜 */
       g.textAlign = 'right';
       g.fillStyle = 'rgba(226,245,255,0.78)'; g.font = '600 19px "Noto Sans KR", sans-serif';
-      var dt = '12/25 (금) · 05:22';
+      var dt = SECURITY_META.dt;
       g.fillText(dt, W - 26, 23);
       var dw = g.measureText(dt).width;
       g.fillStyle = '#54C9A8'; g.beginPath(); g.arc(W - 26 - dw - 16, 23, 6, 0, Math.PI * 2); g.fill();
@@ -2876,43 +2999,76 @@ body.locked{overflow:hidden}
       g.beginPath(); g.arc(W - 26 - dw - 16, 23, 11, 0, Math.PI * 2); g.stroke();
       /* 제목 */
       g.textAlign = 'left';
-      g.fillStyle = '#F4FBFF'; g.font = 'bold 40px "Noto Sans KR", sans-serif';
-      g.fillText('일일 보안 침해사고 브리핑', 26, 84);
+      g.fillStyle = '#F4FBFF'; g.font = 'bold 34px "Noto Sans KR", sans-serif';
+      g.fillText('일일 보안 침해사고 브리핑', 26, 79);
       g.textAlign = 'right';
-      g.fillStyle = '#7FD9C2'; g.font = '600 18px "Noto Sans KR", sans-serif';
-      g.fillText('by 뽕순이 · Muse', W - 26, 86);
+      g.fillStyle = '#7FD9C2'; g.font = '600 16px "Noto Sans KR", sans-serif';
+      g.fillText('by 뽕순이 · Muse', W - 26, 81);
+      /* 우선순위 요약 바 — P1~P4 건수 + 기준 시각 */
+      var counts = secPriorityCounts();
+      var sy = 100, sh = 30;
+      g.fillStyle = 'rgba(84,201,168,0.09)'; roundRect(g, 24, sy, W - 48, sh, 9); g.fill();
+      g.strokeStyle = 'rgba(84,201,168,0.26)'; g.lineWidth = 1; g.stroke();
+      var sx = 38;
+      ['P1', 'P2', 'P3', 'P4'].forEach(function (k) {
+        var lv = SECURITY_LEVELS[k];
+        var txt = lv.label + ' ' + counts[k] + '건';
+        g.font = 'bold 15px "Noto Sans KR", sans-serif';
+        var tw = g.measureText(txt).width;
+        g.fillStyle = counts[k] ? lv.c : 'rgba(226,245,255,0.32)';
+        g.beginPath(); g.arc(sx + 4, sy + sh / 2, 4.5, 0, Math.PI * 2); g.fill();
+        g.textAlign = 'left';
+        g.fillStyle = counts[k] ? lv.c : 'rgba(226,245,255,0.5)';
+        g.fillText(txt, sx + 14, sy + sh / 2 + 1);
+        sx += 14 + tw + 15;
+      });
+      var baseTxt = '기준 ' + SECURITY_META.dt + ' KST · CISA KEV ' + SECURITY_META.kevVer + ' · FIRST EPSS ' + SECURITY_META.epssDate;
+      var bs = 13;
+      g.textAlign = 'right';
+      do { g.font = '600 ' + bs + 'px "Noto Sans KR", sans-serif'; if (g.measureText(baseTxt).width * 1.08 <= W - 36 - (sx + 12)) break; bs--; } while (bs > 9);
+      g.fillStyle = 'rgba(226,245,255,0.62)';
+      g.fillText(baseTxt, W - 36, sy + sh / 2 + 1);
+      /* 우선순위 기준 한 줄 */
+      drawFitText(g, SECURITY_META.ruleShort, 26, 148, W - 52, '500', 13, 9, 'rgba(226,245,255,0.58)');
       /* 뉴스 행 */
-      var y0 = 112, rowH = 80, gap = 8;
+      var y0 = 160, rowH = 68, gap = 6;
       SECURITY_NEWS.forEach(function (it, i) {
         var y = y0 + i * (rowH + gap);
-        g.fillStyle = 'rgba(255,255,255,0.05)'; roundRect(g, 24, y, W - 48, rowH, 12); g.fill();
+        var lv = secLevel(it.p);
+        g.fillStyle = 'rgba(255,255,255,0.05)'; roundRect(g, 24, y, W - 48, rowH, 11); g.fill();
         g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 1; g.stroke();
-        g.fillStyle = it.c; roundRect(g, 24, y + 11, 6, rowH - 22, 3); g.fill();
+        g.fillStyle = it.c; roundRect(g, 24, y + 10, 6, rowH - 20, 3); g.fill();
         /* 번호 배지 */
-        g.fillStyle = 'rgba(255,255,255,0.07)'; roundRect(g, 44, y + 17, 46, 46, 12); g.fill();
-        g.fillStyle = it.c; g.font = 'bold 25px "Noto Sans KR", sans-serif'; g.textAlign = 'center';
-        g.fillText(it.n, 67, y + 41);
-        /* 본문 */
-        g.textAlign = 'left';
-        g.fillStyle = '#EAF4FF'; g.font = 'bold 36px "Noto Sans KR", sans-serif';
-        g.fillText(it.text, 104, y + rowH / 2 + 2);
-        /* 태그 */
+        g.fillStyle = 'rgba(255,255,255,0.07)'; roundRect(g, 42, y + 19, 30, 30, 9); g.fill();
+        g.fillStyle = it.c; g.font = 'bold 16px "Noto Sans KR", sans-serif'; g.textAlign = 'center';
+        g.fillText(it.n, 57, y + 35);
+        /* 우선순위 배지 P1~P4 */
+        g.fillStyle = lv.c; g.globalAlpha = 0.17; roundRect(g, 80, y + 16, 52, 36, 9); g.fill(); g.globalAlpha = 1;
+        g.strokeStyle = lv.c; g.globalAlpha = 0.78; g.lineWidth = 1.5; g.stroke(); g.globalAlpha = 1;
+        g.fillStyle = lv.c; g.font = 'bold 20px "Noto Sans KR", sans-serif'; g.textAlign = 'center';
+        g.fillText(it.p, 106, y + 35);
+        /* 태그 (오른쪽) */
         var tw = 32 + it.tag.length * 17;
-        g.fillStyle = it.c; g.globalAlpha = 0.18; roundRect(g, W - 30 - tw, y + 25, tw, 31, 15); g.fill();
+        g.fillStyle = it.c; g.globalAlpha = 0.18; roundRect(g, W - 30 - tw, y + 19, tw, 30, 15); g.fill();
         g.globalAlpha = 1;
         g.strokeStyle = it.c; g.globalAlpha = 0.55; g.lineWidth = 1.5; g.stroke(); g.globalAlpha = 1;
-        g.fillStyle = it.c; g.font = 'bold 18px "Noto Sans KR", sans-serif'; g.textAlign = 'center';
-        g.fillText(it.tag, W - 30 - tw / 2, y + 41);
+        g.fillStyle = it.c; g.font = 'bold 17px "Noto Sans KR", sans-serif'; g.textAlign = 'center';
+        g.fillText(it.tag, W - 30 - tw / 2, y + 35);
+        /* 본문 · 지표 (넘치면 자동 축소) */
+        var maxW = W - 30 - tw - 12 - 142;
+        drawFitText(g, it.text, 142, y + 27, maxW, 'bold', 24, 14, '#EAF4FF');
+        drawFitText(g, it.sub, 142, y + 51, maxW, '600', 14, 10, 'rgba(226,245,255,0.62)');
       });
       /* 하단 요약 */
       g.textAlign = 'left';
-      g.fillStyle = 'rgba(255,255,255,0.45)'; g.font = '600 15px "Noto Sans KR", sans-serif';
-      g.fillText('MONITORING · 24/7', 26, H - 15);
-      g.fillStyle = 'rgba(226,245,255,0.66)'; g.font = '600 16px "Noto Sans KR", sans-serif';
-      g.fillText('오늘 4건 · 금융·의료 유출과 AI 활용 제로데이 공격', 200, H - 15);
+      g.fillStyle = 'rgba(255,255,255,0.45)'; g.font = '600 12px "Noto Sans KR", sans-serif';
+      g.fillText('MONITORING · 24/7', 26, H - 12);
+      g.font = '500 11px "Noto Sans KR", sans-serif';
+      var srcW = g.measureText(SECURITY_META.src).width;
+      drawFitText(g, SECURITY_META.foot, 166, H - 12, (W - 26 - srcW - 16) - 166, '600', 13, 10, 'rgba(226,245,255,0.66)');
       g.textAlign = 'right';
-      g.fillStyle = 'rgba(255,255,255,0.35)'; g.font = '500 13px "Noto Sans KR", sans-serif';
-      g.fillText('출처 연합뉴스 · Reuters · BleepingComputer', W - 26, H - 15);
+      g.fillStyle = 'rgba(255,255,255,0.35)';
+      g.fillText(SECURITY_META.src, W - 26, H - 12);
       return tex(c);
     }
 
@@ -4259,25 +4415,84 @@ body.locked{overflow:hidden}
     var sbImg = document.getElementById('sbImg');
     var sbList = document.getElementById('sbList');
     var sbLastFocus = null;
+    var sbSumChips = document.getElementById('sbSumChips');
+    var sbSumBase = document.getElementById('sbSumBase');
+    var sbCrit = document.getElementById('sbCrit');
+    var sbKev = document.getElementById('sbKev');
+    var sbKevSrc = document.getElementById('sbKevSrc');
+    var sbKevList = document.getElementById('sbKevList');
+    var sbKevNote = document.getElementById('sbKevNote');
+    function fillSecSummary() {
+      if (sbSumChips) {
+        sbSumChips.textContent = '';
+        var counts = secPriorityCounts();
+        ['P1', 'P2', 'P3', 'P4'].forEach(function (k) {
+          var lv = SECURITY_LEVELS[k];
+          var sp = document.createElement('span');
+          sp.className = 'sbsum-chip ' + k.toLowerCase() + (counts[k] ? '' : ' zero');
+          sp.textContent = lv.label + ' ' + counts[k] + '건';
+          sbSumChips.appendChild(sp);
+        });
+        if (SECURITY_CVES && SECURITY_CVES.length) {
+          var p1 = SECURITY_CVES.filter(function (cv) { return cv.p === 'P1'; }).length;
+          var chip = document.createElement('span');
+          chip.className = 'sbsum-chip cve';
+          chip.textContent = '검증 CVE ' + SECURITY_CVES.length + '건 · P1 ' + p1 + '건(KEV 등재)';
+          sbSumChips.appendChild(chip);
+        }
+      }
+      if (sbSumBase) sbSumBase.textContent = SECURITY_META.base;
+      if (sbCrit) sbCrit.textContent = '우선순위 기준 — ' + SECURITY_META.rule;
+    }
+    function fillSecCves() {
+      if (!sbKev || !sbKevList) return;
+      var list = SECURITY_CVES || [];
+      sbKev.hidden = !list.length;
+      if (!list.length) return;
+      sbKevList.textContent = '';
+      list.forEach(function (cv) {
+        var li = document.createElement('li');
+        var r1 = document.createElement('div'); r1.className = 'sbk-row';
+        var pb = document.createElement('span'); pb.className = 'sbp ' + cv.p.toLowerCase(); pb.textContent = cv.p;
+        var id = document.createElement('b'); id.className = 'sbk-id'; id.textContent = cv.id;
+        var val = document.createElement('span'); val.className = 'sbk-val'; val.textContent = 'CVSS ' + cv.cvss + ' · EPSS ' + cv.epss;
+        r1.appendChild(pb); r1.appendChild(id); r1.appendChild(val);
+        var nm = document.createElement('div'); nm.className = 'sbk-name'; nm.textContent = cv.name;
+        var sb = document.createElement('div'); sb.className = 'sbk-sub';
+        sb.textContent = 'CISA KEV ' + cv.kev + ' 등재 · 기한 ' + cv.due + ' · 랜섬웨어 악용 ' + (cv.ransom ? '확인' : '불명');
+        li.appendChild(r1); li.appendChild(nm); li.appendChild(sb);
+        sbKevList.appendChild(li);
+      });
+      if (sbKevSrc) sbKevSrc.textContent = '데이터 — CISA KEV 카탈로그 ' + SECURITY_META.kevVer + ' (' + SECURITY_META.kevCount.toLocaleString('en-US') + '건) · NVD CVSS v3.1 · FIRST EPSS ' + SECURITY_META.epssDate + ' · 5건 모두 KEV 등재로 P1';
+      if (sbKevNote) sbKevNote.textContent = '패치 권고 — PaperCut NG/MF 26.0.8 · 25.0.15 (2026-12-28 23:00 UTC 배포 예정)로 즉시 업그레이드. 적용 전까지 인터넷 노출 차단·침해 징후 점검, v24 이하 백포트 없음 → 26 브랜치로 이동. (출처: PaperCut 보안 공지 · BleepingComputer · Tenable, 2026-12-24)';
+    }
     function openSecBoard() {
       if (!sbSheet || !sbBack || !sbSheet.hidden) return;
       var src = secBoardFace && secBoardFace.material && secBoardFace.material.map && secBoardFace.material.map.image;
       if (sbImg && src && src.toDataURL) {
         try { sbImg.src = src.toDataURL('image/png'); } catch (err) {}
       }
-      if (sbImg) sbImg.alt = '일일 보안 침해사고 브리핑 · ' + SECURITY_NEWS.map(function (it) { return it.text; }).join(' / ');
+      if (sbImg) sbImg.alt = '일일 보안 침해사고 브리핑 · ' + SECURITY_NEWS.map(function (it) { return it.p + ' ' + it.text; }).join(' / ');
+      fillSecSummary();
       if (sbList) {
         sbList.textContent = '';
         SECURITY_NEWS.forEach(function (it) {
           var li = document.createElement('li');
           li.style.setProperty('--sbc', it.c);
+          var h = document.createElement('div'); h.className = 'sbrow';
           var n = document.createElement('span'); n.className = 'sbn'; n.textContent = it.n;
+          var pb = document.createElement('span'); pb.className = 'sbp ' + it.p.toLowerCase(); pb.textContent = it.p;
           var t = document.createElement('span'); t.className = 'sbt'; t.textContent = it.text;
           var tg = document.createElement('span'); tg.className = 'sbtag'; tg.textContent = it.tag;
-          li.appendChild(n); li.appendChild(t); li.appendChild(tg);
+          h.appendChild(n); h.appendChild(pb); h.appendChild(t); h.appendChild(tg);
+          li.appendChild(h);
+          var sub = document.createElement('div'); sub.className = 'sbsub'; sub.textContent = it.sub; li.appendChild(sub);
+          var act = document.createElement('div'); act.className = 'sbact'; act.textContent = '조치 — ' + it.act; li.appendChild(act);
+          var sc = document.createElement('div'); sc.className = 'sbsrc'; sc.textContent = '출처 · ' + it.src; li.appendChild(sc);
           sbList.appendChild(li);
         });
       }
+      fillSecCves();
       sbLastFocus = document.activeElement;
       sbBack.hidden = false;
       sbSheet.hidden = false;
