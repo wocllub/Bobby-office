@@ -1399,6 +1399,7 @@ body.locked{overflow:hidden}
 
   /* ── 데이터 ─────────────────────────────────────────── */
   var TI_STORY = [
+    { no: 10, title: '칩 최적화 시켰더니 시를 쓰고 \'딸\'까지 만들었다? — OpenAI EIM-1과 『Daughter(花兒)』 이야기', cat: 'AI · 테크', tag: 'OpenAI', when: '12/25 공개' },
     { no: 9, title: '[서평] 클러스터 원리부터 실무 보안까지, 『쿠버네티스 딥 다이브』', cat: '서평', tag: '쿠버네티스', when: '12/21 공개' },
     { no: 6, title: 'RAG란 무엇인가? AI의 환각을 줄이고 최신 지식을 연결하는 검색 증강 생성', tag: 'RAG' },
     { no: 5, title: 'YMYL이란 무엇일까? AI 검색 시대, GEO 마케팅과 연결하는 4가지 전략', tag: 'YMYL' },
@@ -1427,24 +1428,24 @@ body.locked{overflow:hidden}
 
   /* ── 날씨 시드 ─────────────────────────────────────── */
   var WEATHER = {
-    updated: '2026-12-25 05:20',
-    lead: '지금 서울은 1°C, 체감 1°C인 흐린 금요일 성탄절 새벽입니다. 오늘은 최저 -11°C·최고 3°C로 어제(0~5°C)보다 추워지고 강수확률은 0%입니다. 일출 07:44·일몰 17:19로 해는 9시간 35분뿐입니다. 내일(12/26)은 -14~-6°C의 한파가 오고, 일요일(12/27)은 눈이 내려 강수확률 51%입니다. 공기는 미세먼지 67 µg/m³로 보통, 초미세먼지 63 µg/m³는 나쁨입니다.',
-    now: { temp: 1, feels: 1, cond: '흐림', humidity: 63, wind: '서풍 6km/h' },
-    today: { date: '2026-12-25', low: -11, high: 3, cond: '대체로 맑음', pop: 0, sunrise: '07:44', sunset: '17:19', popNote: '시간별 강수확률은 하루 종일 0%입니다. 자정 무렵 3°C에서 새벽 5시 1°C·오전 7~10시 0°C로 내려가고, 낮 13시에 2°C로 잠시 오른 뒤 해 진 뒤 19시 -6°C·22시 -10°C로 급격히 떨어집니다.' },
-    air: { station: '용산구', at: '05:00', pm10: 67, pm10Grade: '보통', pm25: 63, pm25Grade: '나쁨' },
+    updated: '2026-12-26 05:20',
+    lead: '지금 서울은 -13°C, 체감 -20°C인 맑은 토요일 새벽입니다. 오늘은 최저 -14°C·최고 -6°C의 한파로 어제(-11~3°C)보다 크게 떨어지고 강수확률은 0%입니다. 일출 07:44·일몰 17:20으로 해는 9시간 36분뿐입니다. 내일(12/27)은 눈이 내려 -12~-2°C·강수확률 39%이고, 다음 주 수요일(12/30) 낮 3°C까지 잠시 풀린 뒤 목요일(12/31) 눈과 함께 다시 추워집니다. 공기는 미세먼지 17 µg/m³·초미세먼지 7 µg/m³ 모두 좋음입니다.',
+    now: { temp: -13, feels: -20, cond: '맑음', humidity: 47, wind: '북서풍 16km/h' },
+    today: { date: '2026-12-26', low: -14, high: -6, cond: '맑음', pop: 0, sunrise: '07:44', sunset: '17:20', popNote: '시간별 강수확률은 하루 종일 0%입니다. 새벽 5~7시 -13°C·오전 8시 -14°C로 가장 춥고, 낮 15~16시에 -6°C로 가장 높은 뒤 해 진 뒤 20시 -9°C·22시 -10°C로 다시 떨어집니다.' },
+    air: { station: '용산구', at: '05:00', pm10: 17, pm10Grade: '좋음', pm25: 7, pm25Grade: '좋음' },
     tips: [
-      '금요일(12/25) 성탄절은 최저 -11°C·최고 3°C로 어제(0~5°C)보다 추워집니다. 새벽 1°C·체감 1°C에 습도 63%, 서풍 6km/h이고 낮 13시에 2°C로 가장 포근하니 두꺼운 외투·목도리·장갑을 챙기세요.',
-      '하루 강수확률은 0%로 비·눈 소식이 없습니다. 일출 07:44·일몰 17:19로 해가 9시간 35분뿐이고 오전 9시부터 맑아지지만, 해 진 뒤 22시 -10°C까지 떨어집니다. 내일(12/26)은 -14~-6°C 한파, 일요일(12/27)은 눈 -11~-1°C·51%입니다. 난방과 수도 동파 대비를 해 두세요.',
-      '미세먼지 67 µg/m³는 보통이지만 초미세먼지 63 µg/m³는 나쁨입니다(어제 37·34 보통에서 올라왔습니다). 외출할 때 KF 마스크를 쓰고, 실내 환기는 오후에 짧게 나누어 하세요.'
+      '토요일(12/26)은 최저 -14°C·최고 -6°C의 한파입니다. 새벽 5시 -13°C·체감 -20°C에 습도 47%, 북서풍 16km/h로 바람 때문에 훨씬 춥게 느껴지니 모자·목도리·장갑·핫팩을 챙기세요.',
+      '하루 강수확률은 0%로 맑습니다. 일출 07:44·일몰 17:20으로 해는 9시간 36분뿐이고 낮 15~16시에 -6°C로 가장 높으며, 해 진 뒤 -10°C까지 떨어집니다. 내일(12/27)은 눈 -12~-2°C·39%, 목요일(12/31)은 눈 -1~2°C·71%입니다. 난방과 수도 동파를 대비하세요.',
+      '미세먼지 17 µg/m³·초미세먼지 7 µg/m³ 모두 좋음입니다(어제 67·63에서 크게 개선). 북서풍이 한파를 몰고 왔지만 공기는 깨끗하니 바람만 막으면 환기와 외출 모두 괜찮습니다.'
     ],
     days: [
-      { date: '2026-12-25', cond: '대체로 맑음', emoji: '🌤', low: -11, high: 3, pop: 0 },
       { date: '2026-12-26', cond: '맑음', emoji: '☀️', low: -14, high: -6, pop: 0 },
-      { date: '2026-12-27', cond: '눈', emoji: '🌨', low: -11, high: -1, pop: 51 },
-      { date: '2026-12-28', cond: '눈날림', emoji: '🌨', low: -3, high: 3, pop: 47 },
-      { date: '2026-12-29', cond: '맑음', emoji: '☀️', low: -6, high: 0, pop: 0 },
-      { date: '2026-12-30', cond: '구름 조금', emoji: '🌤', low: -8, high: 2, pop: 0 },
-      { date: '2026-12-31', cond: '눈날림', emoji: '🌨', low: -3, high: 3, pop: 43 }
+      { date: '2026-12-27', cond: '눈', emoji: '🌨', low: -12, high: -2, pop: 39 },
+      { date: '2026-12-28', cond: '눈날림', emoji: '🌨', low: -3, high: 2, pop: 38 },
+      { date: '2026-12-29', cond: '맑음', emoji: '☀️', low: -6, high: 1, pop: 0 },
+      { date: '2026-12-30', cond: '구름 조금', emoji: '🌤', low: -7, high: 3, pop: 0 },
+      { date: '2026-12-31', cond: '눈', emoji: '🌨', low: -1, high: 2, pop: 71 },
+      { date: '2027-01-01', cond: '눈', emoji: '🌨', low: -12, high: -1, pop: 64 }
     ]
   };
 
@@ -1504,7 +1505,7 @@ body.locked{overflow:hidden}
         '<div class="tags"><span class="tag">티스토리 블로그</span><span class="tag">AI교육투데이 기자</span><span class="tag">유튜브 쇼츠</span></div>' +
       '</section>' +
       '<section class="block">' +
-        '<div class="block-head"><h3>티스토리 블로그</h3><span class="hint">AI · 테크 연재 5편 + 서평 1편</span></div>' +
+        '<div class="block-head"><h3>티스토리 블로그</h3><span class="hint">AI · 테크 연재 6편 + 서평 1편</span></div>' +
         '<a class="link" href="https://bullcow1004.tistory.com" target="_blank" rel="noopener">' +
           '<span class="le" aria-hidden="true">✎</span>' +
           '<span><b>bullcow1004.tistory.com</b><small>티스토리 블로그 · 전체 글 보기</small></span>' +
@@ -1522,7 +1523,7 @@ body.locked{overflow:hidden}
           '</a>' +
           '<a class="link" href="https://www.aiedutoday.kr/ko-kr/articles/41" target="_blank" rel="noopener">' +
             '<span class="le" aria-hidden="true">🔐</span>' +
-            '<span><b>#41 CJ올리브영 업무시스템 해킹으로 790명 개인정보 유출</b><small>검토 중 · aiedutoday.kr</small></span>' +
+            '<span><b>#41 CJ올리브영 업무시스템 해킹으로 790명 개인정보 유출</b><small>공개 · aiedutoday.kr · 11/28</small></span>' +
             '<span class="go" aria-hidden="true">↗</span>' +
           '</a>' +
           '<a class="link" href="https://www.aiedutoday.kr/ko-kr/articles/66" target="_blank" rel="noopener">' +
@@ -1532,9 +1533,13 @@ body.locked{overflow:hidden}
           '</a>' +
           '<a class="link" href="https://www.aiedutoday.kr/ko-kr/articles/81" target="_blank" rel="noopener">' +
             '<span class="le" aria-hidden="true">⛓️</span>' +
-            '<span><b>#81 엔비디아 칩 2억 달러어치 트럭째 도난… AI 공급망의 ‘보이지 않는 약점’</b><small>검토 중 · aiedutoday.kr · 12/23</small></span>' +
+            '<span><b>#81 엔비디아 칩 2억 달러어치 트럭째 도난… AI 공급망의 ‘보이지 않는 약점’</b><small>승인됨 · aiedutoday.kr · 12/23</small></span>' +
             '<span class="go" aria-hidden="true">↗</span>' +
           '</a>' +
+        '</div>' +
+        '<div class="rows" style="margin-top:8px">' +
+          '<div class="row"><span class="ri" aria-hidden="true">🧬</span><div><b>#89 OpenAI, 칩 최적화 중 시·음악 만들고 초소형 모델 ‘Daughter(花兒)’ 학습한 EIM-1 에이전트 보고서 공개<span class="st">검토중</span></b>' +
+            '<p>12월 25일 AI교육뉴스로 등록·승인 요청. 기자 이봉우 · 관리자 최종 승인 대기 중이라 공개 URL은 아직 없습니다.</p></div></div>' +
         '</div>' +
       '</section>' +
       '<section class="block">' +
@@ -1553,6 +1558,11 @@ body.locked{overflow:hidden}
           '<a class="link" href="https://lnkd.in/p/gzjXX-ND" target="_blank" rel="noopener">' +
             '<span class="le" aria-hidden="true">💼</span>' +
             '<span><b>㈜와사비 · Palo Alto Networks Prisma AIRS AI Gateway 공급 소식</b><small>공개 게시 · linkedin.com · 12/22</small></span>' +
+            '<span class="go" aria-hidden="true">↗</span>' +
+          '</a>' +
+          '<a class="link" href="https://www.linkedin.com/feed/update/urn:li:activity:7542184005320994816/" target="_blank" rel="noopener">' +
+            '<span class="le" aria-hidden="true">🧬</span>' +
+            '<span><b>OpenAI EIM-1 · 칩 최적화 중 시를 쓰고 ‘딸(花兒)’ 모델까지 학습한 보고서</b><small>전체 공개 게시 · linkedin.com · 12/25</small></span>' +
             '<span class="go" aria-hidden="true">↗</span>' +
           '</a>' +
         '</div>' +
@@ -2104,11 +2114,11 @@ body.locked{overflow:hidden}
   function shortName(name) { return String(name).replace(/\s*\(.*\)\s*$/, ''); }
 
   function previewStudio() {
-    return '<p class="hc-lead">티스토리 연재 5편 + 서평 1편, AI교육투데이 기고 4건, 링크드인·3D 쇼케이스 2종과 Mini AI Gateway MVP·Proofpoint 비교 PPT까지 — 쓰고 나눈 것들입니다.</p>' +
+    return '<p class="hc-lead">티스토리 연재 6편 + 서평 1편, AI교육투데이 기고 5건(#89 검토중), 링크드인·3D 쇼케이스 2종과 Mini AI Gateway MVP·Proofpoint 비교 PPT까지 — 쓰고 나눈 것들입니다.</p>' +
       '<ul class="hc-list">' +
-        pvItem('티스토리', 'AI·테크 연재 <b>5편</b> + 『쿠버네티스 딥 다이브』 서평 <b>1편</b>') +
-        pvItem('기사', '#66 GPT-6.3 아스트라 <b>승인</b> · #81 엔비디아 칩 도난 <b>검토 중</b>') +
-        pvItem('링크드인', '와사비 · Prisma AIRS 공급 소식 <b>공개</b>') +
+        pvItem('티스토리', 'AI·테크 연재 <b>6편</b> + 『쿠버네티스 딥 다이브』 서평 <b>1편</b> · 12/25 Daughter 공개') +
+        pvItem('기사', '#66 GPT-6.3 아스트라 · #81 엔비디아 칩 도난 <b>승인됨</b> · #89 Daughter <b>검토중</b>') +
+        pvItem('링크드인', '와사비 Prisma AIRS · OpenAI Daughter <b>공개</b>') +
         pvItem('프로토타입', 'Mini AI Gateway MVP v0.1 <b>로컬 검증</b> · Proofpoint 비교 PPT <b>초안</b>') +
         pvItem('쇼케이스', '그랜드스트림 · H3C MegaCube 3D <b>오픈</b>') +
       '</ul>' +
@@ -2936,17 +2946,17 @@ body.locked{overflow:hidden}
       return tex(c);
     }
 
-    /* 전면 관제월 — 12/25 일일 보안 침해사고 브리핑 (뽕순이·Muse)
+    /* 전면 관제월 — 12/26 일일 보안 침해사고 브리핑 (뽕순이·Muse)
        우선순위 P1~P4: CISA KEV 등재 · 실제 악용 · FIRST EPSS · NVD CVSS 로 판정
-       (검증 소스: CISA KEV 2026.12.23 · FIRST EPSS 2026-12-24 · NVD CVSS v3.1) */
+       (검증 소스: CISA KEV 2026.12.23 · FIRST EPSS 2026-12-25 · NVD CVSS v3.1) */
     var SECURITY_META = {
-      dt: '12/25 (금) · 16:56',
-      kevVer: '2026.12.23', kevCount: 1867, epssDate: '2026-12-24',
-      base: '기준 2026-12-25 16:56 KST · CISA KEV 2026.12.23 (1,867건) · FIRST EPSS 2026-12-24',
+      dt: '12/26 (토) · 05:20',
+      kevVer: '2026.12.23', kevCount: 1867, epssDate: '2026-12-25',
+      base: '기준 2026-12-26 05:20 KST · CISA KEV 2026.12.23 (1,867건) · FIRST EPSS 2026-12-25',
       rule: 'P1 즉시 = CISA KEV 등재 · 실제 악용(제로데이·침해 진행 중) · EPSS ≥ 50% & CVSS ≥ 7  |  P2 긴급 = EPSS ≥ 10% 또는 CVSS ≥ 9  |  P3 계획 = CVSS ≥ 7  |  P4 추적 = 그 외(정보 유출 사고·점검 권고 등, 미평가)',
       ruleShort: '우선순위 P1 즉시=KEV 등재·실제 악용·EPSS≥50%&CVSS≥7 │ P2 긴급=EPSS≥10%·CVSS≥9 │ P3 계획=CVSS≥7 │ P4 추적=그 외(미평가)',
-      foot: '검증 CVE 5건(PaperCut KEV) 전부 P1 · CVSS 7.5~9.8 · EPSS 28.8~99.99%',
-      src: '출처 연합뉴스 · Reuters · BleepingComputer · CISA KEV'
+      foot: 'P1 2건(PaperCut·Trellix 실제 악용) · 검증 CVE 5건 CVSS 7.5~9.8 · EPSS 28.8~99.99%',
+      src: '출처 연합뉴스 · KFC Japan · The Hacker News · CISA KEV'
     };
     var SECURITY_LEVELS = {
       P1: { label: 'P1 즉시', c: '#FF6A5C' },
@@ -2956,24 +2966,24 @@ body.locked{overflow:hidden}
     };
     /* n 번호 · c 강조색 · tag 분류 · p 우선순위 · text 한 줄 제목 · sub 지표/사유 · act 조치 권고 · src 출처 */
     var SECURITY_NEWS = [
-      { n: '1', c: '#E2574C', tag: '국내', p: 'P4', text: '은행연합회 · 대출모집인 5.9만 명 주민번호 유출',
-        sub: '정보 유출 사고 · CVE 없음 · CVSS/EPSS 미평가',
-        act: '주민번호·휴대전화 노출 — 어카운트인포·엠세이퍼 명의도용 점검, 출처 불명 문자·링크 응대 금지',
-        src: '연합뉴스 2026-12-24' },
-      { n: '2', c: '#F2B45A', tag: '국내', p: 'P4', text: '서울대병원 · 결제 위탁사 해킹 환자번호 유출',
-        sub: '정보 유출 사고 · CVE 없음 · CVSS/EPSS 미평가',
-        act: '한국결제네트웍스 SmartRPA 침해 — 카드 이용내역 확인·부정결제 신고, 환불·보상 사칭 문자 주의',
-        src: '연합뉴스 · 서울대병원 공지 2026-12-24' },
-      { n: '3', c: '#8B6BF0', tag: '해외', p: 'P4', text: '싱가포르 NHG Health · AI 공격에 110만 명 노출',
-        sub: '정보 유출 사고(AI 활용 의심) · CVE 없음 · CVSS/EPSS 미평가',
-        act: '설문 앱 경유 CRM 침해 — 인터넷 노출 앱·세션키·벤더 접근권한 점검, 영향자 통지',
-        src: 'NHG Health · CNA · BleepingComputer 2026-12-24' },
+      { n: '1', c: '#E2574C', tag: '국내', p: 'P4', text: '관세청 세관신고 웹 해킹 · 86만 명 정보 유출 추정',
+        sub: '정보 유출 사고(AI 활용 정황) · CVE 없음 · CVSS/EPSS 미평가',
+        act: '성명·생년월일·여권번호 앞 3자리 노출 추정 — 여권 재발급·사칭 문자·보이스피싱 주의, 관세청 안내 확인',
+        src: '관세청 · 연합뉴스 2026-12-25' },
+      { n: '2', c: '#8B6BF0', tag: '해외', p: 'P4', text: 'KFC 일본 · 분석 서비스 해킹에 1,745만 명 정보 노출 가능',
+        sub: '정보 유출 사고(외부 벤더) · CVE 없음 · CVSS/EPSS 미평가',
+        act: '전화번호·생년월일·KFC 카드 번호·PIN 노출 가능 — 카드 일부 기능 중지됨, 사칭 전화·문자 주의',
+        src: 'KFC Japan · Security Affairs 2026-12-23' },
+      { n: '3', c: '#F2B45A', tag: '취약점', p: 'P1', text: 'Trellix HX 콘솔 결함 3종 실제 악용 · CVSS 10.0 명령 실행',
+        sub: '실제 악용 확인(제로데이) · CVE-2026-13403 CVSS 10.0 · 107101/107105 CVSS 9.2 · EPSS 0.7~0.8% · EU KEV 12/16',
+        act: 'HX Console 10.0.5 핫픽스·HX-DMZ HF1 적용, 콘솔 인터넷 노출·관리 포트 3000 차단, Trellix IOC로 침해 점검',
+        src: 'Trellix · NCSC-NL · The Hacker News 2026-12-24' },
       { n: '4', c: '#54C9A8', tag: '취약점', p: 'P1', text: 'PaperCut 제로데이 · AI 다단계 공격에 실제 악용',
         sub: '실제 악용 확인(제로데이) · CVE 미공개 · 패치 12/28 23:00 UTC (26.0.8/25.0.15)',
         act: '인터넷 노출 서버 즉시 차단·침해 징후 점검 후 12/28 패치 적용 (과거 KEV CVE 5건)',
         src: 'PaperCut · BleepingComputer · Tenable 2026-12-24' }
     ];
-    /* CISA KEV 2026.12.23 등재 확인 · NVD CVSS v3.1 · FIRST EPSS 2026-12-24 — 검증된 PaperCut NG/MF CVE만 */
+    /* CISA KEV 2026.12.23 등재 확인 · NVD CVSS v3.1 · FIRST EPSS 2026-12-25 — 검증된 PaperCut NG/MF CVE만 */
     var SECURITY_CVES = [
       { id: 'CVE-2026-81578', p: 'P1', cvss: '9.8', epss: '85.3%', kev: '2026-08-31', due: '2026-09-14', ransom: false,
         name: 'PaperCut NG/MF · 핵심 기능 인증 누락 (Missing Authentication for Critical Function)' },
