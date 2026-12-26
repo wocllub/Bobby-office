@@ -1033,24 +1033,24 @@ textarea::placeholder,input::placeholder{color:#B7A691}
 
   /* ── 날씨 시드 ─────────────────────────────────────── */
   var WEATHER = {
-    updated: '2026-12-26 05:20',
-    lead: '지금 서울은 -13°C, 체감 -20°C인 맑은 토요일 새벽입니다. 오늘은 최저 -14°C·최고 -6°C의 한파로 어제(-11~3°C)보다 크게 떨어지고 강수확률은 0%입니다. 일출 07:44·일몰 17:20으로 해는 9시간 36분뿐입니다. 내일(12/27)은 눈이 내려 -12~-2°C·강수확률 39%이고, 다음 주 수요일(12/30) 낮 3°C까지 잠시 풀린 뒤 목요일(12/31) 눈과 함께 다시 추워집니다. 공기는 미세먼지 17 µg/m³·초미세먼지 7 µg/m³ 모두 좋음입니다.',
-    now: { temp: -13, feels: -20, cond: '맑음', humidity: 47, wind: '북서풍 16km/h' },
-    today: { date: '2026-12-26', low: -14, high: -6, cond: '맑음', pop: 0, sunrise: '07:44', sunset: '17:20', popNote: '시간별 강수확률은 하루 종일 0%입니다. 새벽 5~7시 -13°C·오전 8시 -14°C로 가장 춥고, 낮 15~16시에 -6°C로 가장 높은 뒤 해 진 뒤 20시 -9°C·22시 -10°C로 다시 떨어집니다.' },
-    air: { station: '용산구', at: '05:00', pm10: 17, pm10Grade: '좋음', pm25: 7, pm25Grade: '좋음' },
+    updated: '2026-12-27 05:20',
+    lead: '지금 서울은 -13°C, 체감 -12°C인 맑은 일요일 새벽입니다. 한파주의보(서울 동남권 제외)가 이어지는 가운데 오늘은 최저 -13°C·최고 -1°C로 어제(-6°C)보다 낮이 5°C가량 오릅니다. 낮까지 맑다가 오후부터 눈이 내려 강수확률 52%이고, 기상청은 12~15시 눈이 시작돼 밤사이 2~7cm 쌓일 수 있다고 봤습니다. 내일(12/28)은 눈 -5~1°C·41%, 화요일(12/29) 맑음 -7~1°C, 목요일(12/31) 눈·비 86% 뒤 2027년 1월 1일 맑음 -12~-2°C로 다시 춥습니다. 공기는 미세먼지 18 µg/m³·초미세먼지 8 µg/m³ 모두 좋음입니다.',
+    now: { temp: -13, feels: -12, cond: '맑음', humidity: 60, wind: '북서풍 3km/h' },
+    today: { date: '2026-12-27', low: -13, high: -1, cond: '눈', pop: 52, sunrise: '07:45', sunset: '17:20', popNote: '시간별 강수확률은 낮 2시까지 0%다가 오후 3시 17%·오후 4시 눈 32%로 오르고, 저녁 5~6시 21%·밤 9시 13%입니다. 새벽 7시 -13°C로 가장 춥고 낮 3시 -3°C로 가장 높은 뒤 밤 10~11시 -1°C입니다. 기상청은 12~15시 눈이 시작돼 밤사이 서울·인천·경기 2~7cm 적설을 예보했습니다.' },
+    air: { station: '용산구', at: '05:00', pm10: 18, pm10Grade: '좋음', pm25: 8, pm25Grade: '좋음' },
     tips: [
-      '토요일(12/26)은 최저 -14°C·최고 -6°C의 한파입니다. 새벽 5시 -13°C·체감 -20°C에 습도 47%, 북서풍 16km/h로 바람 때문에 훨씬 춥게 느껴지니 모자·목도리·장갑·핫팩을 챙기세요.',
-      '하루 강수확률은 0%로 맑습니다. 일출 07:44·일몰 17:20으로 해는 9시간 36분뿐이고 낮 15~16시에 -6°C로 가장 높으며, 해 진 뒤 -10°C까지 떨어집니다. 내일(12/27)은 눈 -12~-2°C·39%, 목요일(12/31)은 눈 -1~2°C·71%입니다. 난방과 수도 동파를 대비하세요.',
-      '미세먼지 17 µg/m³·초미세먼지 7 µg/m³ 모두 좋음입니다(어제 67·63에서 크게 개선). 북서풍이 한파를 몰고 왔지만 공기는 깨끗하니 바람만 막으면 환기와 외출 모두 괜찮습니다.'
+      '일요일(12/27)은 최저 -13°C·최고 -1°C이고 한파주의보가 서울(동남권 제외)에 이어집니다. 새벽 5시 -13°C·체감 -12°C에 습도 60%, 북서풍 3km/h로 아침 7시 -13°C가 가장 춥습니다. 모자·목도리·장갑·핫팩을 챙기고 난방과 수도 동파를 대비하세요.',
+      '낮까지는 맑다가 오후부터 눈이 옵니다. 강수확률 52%, 기상청은 12~15시 눈이 시작돼 밤사이 서울·인천·경기 2~7cm(15~18시 시간당 1~3cm 가능) 쌓일 수 있다고 봤습니다. 외출길 우산과 빙판길 미끄럼을 조심하고, 내일(12/28) 아침까지 눈이 이어집니다.',
+      '미세먼지 18 µg/m³·초미세먼지 8 µg/m³ 모두 좋음입니다(용산구 05:00, 어제 17·7과 비슷). 공기는 깨끗하지만 한파와 눈이 예보돼 있어 환기는 짧게 하고, 퇴근 뒤 실내 온도를 유지하세요.'
     ],
     days: [
-      { date: '2026-12-26', cond: '맑음', emoji: '☀️', low: -14, high: -6, pop: 0 },
-      { date: '2026-12-27', cond: '눈', emoji: '🌨', low: -12, high: -2, pop: 39 },
-      { date: '2026-12-28', cond: '눈날림', emoji: '🌨', low: -3, high: 2, pop: 38 },
-      { date: '2026-12-29', cond: '맑음', emoji: '☀️', low: -6, high: 1, pop: 0 },
-      { date: '2026-12-30', cond: '구름 조금', emoji: '🌤', low: -7, high: 3, pop: 0 },
-      { date: '2026-12-31', cond: '눈', emoji: '🌨', low: -1, high: 2, pop: 71 },
-      { date: '2027-01-01', cond: '눈', emoji: '🌨', low: -12, high: -1, pop: 64 }
+      { date: '2026-12-27', cond: '눈', emoji: '🌨', low: -13, high: -1, pop: 52 },
+      { date: '2026-12-28', cond: '눈', emoji: '🌨', low: -5, high: 1, pop: 41 },
+      { date: '2026-12-29', cond: '맑음', emoji: '☀️', low: -7, high: 1, pop: 0 },
+      { date: '2026-12-30', cond: '구름 조금', emoji: '🌤', low: -5, high: 3, pop: 0 },
+      { date: '2026-12-31', cond: '눈·비', emoji: '🌨', low: -2, high: 2, pop: 86 },
+      { date: '2027-01-01', cond: '맑음', emoji: '☀️', low: -12, high: -2, pop: 0 },
+      { date: '2027-01-02', cond: '눈날림', emoji: '🌨', low: -12, high: -6, pop: 44 }
     ]
   };
 
@@ -1141,10 +1141,11 @@ textarea::placeholder,input::placeholder{color:#B7A691}
             '<span><b>#81 엔비디아 칩 2억 달러어치 트럭째 도난… AI 공급망의 ‘보이지 않는 약점’</b><small>승인됨 · aiedutoday.kr · 12/23</small></span>' +
             '<span class="go" aria-hidden="true">↗</span>' +
           '</a>' +
-        '</div>' +
-        '<div class="rows" style="margin-top:8px">' +
-          '<div class="row"><span class="ri" aria-hidden="true">🧬</span><div><b>#89 OpenAI, 칩 최적화 중 시·음악 만들고 초소형 모델 ‘Daughter(花兒)’ 학습한 EIM-1 에이전트 보고서 공개<span class="st">검토중</span></b>' +
-            '<p>12월 25일 AI교육뉴스로 등록·승인 요청. 기자 이봉우 · 관리자 최종 승인 대기 중이라 공개 URL은 아직 없습니다.</p></div></div>' +
+          '<a class="link" href="https://www.aiedutoday.kr/ko-kr/articles/89" target="_blank" rel="noopener">' +
+            '<span class="le" aria-hidden="true">🧬</span>' +
+            '<span><b>#89 OpenAI, 칩 최적화 중 시·음악 만들고 초소형 모델 ‘Daughter(花兒)’ 학습한 EIM-1 에이전트 보고서 공개</b><small>공개 · aiedutoday.kr · 12/26</small></span>' +
+            '<span class="go" aria-hidden="true">↗</span>' +
+          '</a>' +
         '</div>' +
       '</section>' +
       '<section class="block">' +
@@ -1232,8 +1233,8 @@ textarea::placeholder,input::placeholder{color:#B7A691}
         '<div class="rows">' +
           '<div class="row"><span class="ri" aria-hidden="true">🏅</span><div><b>ISO 14001:2026 전환교육 수료</b>' +
             '<p>12월 11일 KAI인증원 ISO 14001:2026 전환교육 수료시험 100점.</p></div></div>' +
-          '<div class="row"><span class="ri" aria-hidden="true">⚖️</span><div><b>AI윤리실천 위촉식 예정</b>' +
-            '<p>12월 26일(토) 14:00 강남 앙트레블. 12/12·12/19 AI윤리실천 줌 교육에 이은 위촉식입니다.</p></div></div>' +
+          '<div class="row"><span class="ri" aria-hidden="true">⚖️</span><div><b>AI윤리실천 위촉식 완료 · 경남지부장 위촉</b>' +
+            '<p>12월 26일(토) 14:00 강남 앙트레블. 12/12·12/19 AI윤리실천 줌 교육에 이은 위촉식으로, 한국AI윤리교육실천위원회 경남지부장으로 위촉됐습니다(2026.12).</p></div></div>' +
           '<div class="row"><span class="ri" aria-hidden="true">📘</span><div><b>전자책 만들기 · AI지도사 과정 4기</b>' +
             '<p>4기 과정 수강 중. 12월 19일 보강 수업(강남 마스터마인드 스튜디오) 완료.</p></div></div>' +
           '<div class="row"><span class="ri" aria-hidden="true">⚡</span><div><b>Luma AI 빌더 밋업 — Base44</b>' +
@@ -1719,10 +1720,10 @@ textarea::placeholder,input::placeholder{color:#B7A691}
   function shortName(name) { return String(name).replace(/\s*\(.*\)\s*$/, ''); }
 
   function previewStudio() {
-    return '<p class="hc-lead">티스토리 연재 6편 + 서평 1편, AI교육투데이 기고 5건(#89 검토중), 링크드인·3D 쇼케이스 2종과 Mini AI Gateway MVP·Proofpoint 비교 PPT까지 — 쓰고 나눈 것들입니다.</p>' +
+    return '<p class="hc-lead">티스토리 연재 6편 + 서평 1편, AI교육투데이 기고 5건(#89 공개), 링크드인·3D 쇼케이스 2종과 Mini AI Gateway MVP·Proofpoint 비교 PPT까지 — 쓰고 나눈 것들입니다.</p>' +
       '<ul class="hc-list">' +
         pvItem('티스토리', 'AI·테크 연재 <b>6편</b> + 『쿠버네티스 딥 다이브』 서평 <b>1편</b> · 12/25 Daughter 공개') +
-        pvItem('기사', '#66 GPT-6.3 아스트라 · #81 엔비디아 칩 도난 <b>승인됨</b> · #89 Daughter <b>검토중</b>') +
+        pvItem('기사', '#66 GPT-6.3 아스트라 · #81 엔비디아 칩 도난 <b>승인됨</b> · #89 Daughter <b>공개</b>') +
         pvItem('링크드인', '와사비 Prisma AIRS · OpenAI Daughter <b>공개</b>') +
         pvItem('프로토타입', 'Mini AI Gateway MVP v0.1 <b>로컬 검증</b> · Proofpoint 비교 PPT <b>초안</b>') +
         pvItem('쇼케이스', '그랜드스트림 · H3C MegaCube 3D <b>오픈</b>') +
@@ -1734,7 +1735,7 @@ textarea::placeholder,input::placeholder{color:#B7A691}
     return '<p class="hc-lead">AI지도사 4기 수강과 ISO 14001:2026 전환교육 수료 — 배운 것은 그날 바로 만들어 봅니다.</p>' +
       '<ul class="hc-list">' +
         pvItem('12/11', 'ISO 14001:2026 전환교육 수료 <b>100점</b>') +
-        pvItem('12/26', pvDD('2026-12-26') + ' AI윤리실천 위촉식 <em>14:00</em>') +
+        pvItem('12/26', pvDD('2026-12-26') + ' AI윤리실천 위촉식 <em>경남지부장 위촉</em>') +
         pvItem('완료', 'Vibe Coders Jam · AutoRAG 컨퍼런스 · AI지도사 4기 보강') +
       '</ul>' +
       '<div class="hc-chips"><span class="hc-chip">GitHub 프로젝트 3개</span><span class="hc-chip p">RAG · 에이전트 · 바이브코딩</span></div>';
