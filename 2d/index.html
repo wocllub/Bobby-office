@@ -1033,24 +1033,24 @@ textarea::placeholder,input::placeholder{color:#B7A691}
 
   /* ── 날씨 시드 ─────────────────────────────────────── */
   var WEATHER = {
-    updated: '2026-12-28 05:20',
-    lead: '지금 서울은 0°C, 체감 -2°C인 눈 오는 월요일 새벽입니다. 어제(12/27)부터 내린 눈이 쌓인 가운데 서울 대상 기상 특보는 해제됐지만, 기상청은 아침 6~9시까지 서울·인천·경기에 1~3cm 눈이 더 내릴 수 있다고 봤습니다. 오늘은 최저 -3°C·최고 2°C로 낮부터 맑아져 강수확률 69%(주간 0%)이고, 빙판길과 도로 살얼음이 많겠으니 출근길 교통·보행 안전에 유의하세요. 내일(12/29) 맑음 -6~1°C, 수요일(12/30) 대체로 흐림 -7~2°C, 목요일(12/31) 눈 76% 뒤 2027년 1월 1일 맑음 -11~-3°C로 다시 춥습니다. 공기는 미세먼지 33 µg/m³·초미세먼지 20 µg/m³ 모두 보통입니다.',
-    now: { temp: 0, feels: -2, cond: '눈', humidity: 85, wind: '북서풍 9km/h' },
-    today: { date: '2026-12-28', low: -3, high: 2, cond: '눈', pop: 69, sunrise: '07:45', sunset: '17:21', popNote: '시간별 강수확률은 새벽 5시 눈날림 36%·6시 눈 40% 뒤 7시부터 0%입니다. 새벽 8시 -2°C로 가장 춥고 낮 1~4시 2°C로 가장 높은 뒤 밤 11시 -2°C입니다. 기상청은 아침 6~9시까지 서울·인천·경기에 1~3cm(경기 북동부 1~5cm) 눈이 더 내린다고 예보했습니다.' },
-    air: { station: '용산구', at: '05:00', pm10: 33, pm10Grade: '보통', pm25: 20, pm25Grade: '보통' },
+    updated: '2026-12-29 05:20',
+    lead: '지금 서울은 -6°C, 체감 -6°C인 맑은 화요일 새벽입니다. 어제 녹았던 눈이 밤사이 얼어붙어 출근길 빙판길과 도로 살얼음이 많겠습니다. 오늘 서울은 최저 -7°C·최고 3°C로 대체로 맑고 강수확률은 0%입니다. 기상청은 강원 북부 내륙·산지에 한파주의보를 내렸고(서울은 해당 없음) 경기 내륙에는 아침 9시까지 안개가 끼겠다고 봤습니다. 내일(12/30) 대체로 흐림 -4~4°C, 목요일(12/31) 눈 67% 뒤 2027년 1월 1일 맑음 -12~-6°C로 새해 첫날 다시 매서운 추위가 옵니다. 공기는 미세먼지 20 µg/m³·초미세먼지 10 µg/m³ 모두 좋음입니다.',
+    now: { temp: -6, feels: -6, cond: '맑음', humidity: 64, wind: '북풍 3km/h' },
+    today: { date: '2026-12-29', low: -7, high: 3, cond: '대체로 맑음', pop: 0, sunrise: '07:46', sunset: '17:21', popNote: '시간별 강수확률은 05시부터 23시까지 모두 0%입니다. 새벽 7~8시 -7°C로 가장 추운데 오전 9시 -6°C, 정오 0°C, 오후 2~4시 3°C로 올라 가장 포근하고 밤 11시 -2°C로 내려갑니다. 기상청은 경기 내륙에 새벽부터 오전 9시까지 가시거리 1km 미만 안개가 끼겠다고 예보했습니다.' },
+    air: { station: '중구', at: '05:00', pm10: 20, pm10Grade: '좋음', pm25: 10, pm25Grade: '좋음' },
     tips: [
-      '월요일(12/28)은 최저 -3°C·최고 2°C로 낮부터 맑아집니다. 새벽 5시 0°C·체감 -2°C에 습도 85%, 북서풍 9km/h입니다. 서울 대상 한파·대설 특보는 해제됐지만 아침 6~9시까지 1~3cm 눈이 더 내리니 우산을 챙기고 모자·장갑으로 보온하세요.',
-      '어제(27일)부터 내린 눈이 얼어붙어 빙판길과 도로 살얼음이 많겠습니다. 28일 00시 기준 24시간 신적설은 구로 5.2cm·덕적북리 9.6cm·볼음도 5.9cm·부평 5.0cm·연천 신서 3.2cm이고, 기상청은 출근길 교통안전과 보행자 미끄럼을 특히 주의하라고 당부했습니다.',
-      '미세먼지 33 µg/m³·초미세먼지 20 µg/m³ 모두 보통입니다(용산구 05:00, 어제 18·8 좋음에서 조금 올랐습니다). 환기는 짧게 하고, 저녁 늦게 -2°C까지 떨어지니 귀가길 길이 얼지 않았는지 확인하세요.'
+      '화요일(12/29)은 최저 -7°C·최고 3°C로 대체로 맑고 강수확률은 0%입니다. 새벽 5시 -6°C·체감 -6°C에 습도 64%, 북풍 3km/h입니다. 서울에는 기상 특보가 없지만 아침까지 영하권이라 모자·장갑·목도리로 보온하고, 어제 녹은 눈이 얼어붙은 빙판길과 도로 살얼음, 교량·고가도로·골목 경사로의 미끄럼을 조심하세요.',
+      '기상청은 강원 북부 내륙·산지에 한파주의보를 발표했고, 경기 내륙에는 새벽부터 오전 9시까지 가시거리 1km 미만 안개가 끼겠다고 예보했습니다. 아침 운전은 속도를 줄이고 전조등을 켜세요. 주말부터 내린 눈은 낮에 3°C까지 올라 녹겠지만 해 진 뒤 다시 얼겠습니다.',
+      '미세먼지 20 µg/m³·초미세먼지 10 µg/m³ 모두 좋음입니다(중구 측정소 05:00, 어제 33·20 보통에서 좋아졌습니다). 환기하기 좋은 날이고, 목요일(12/31) 눈 67% 뒤 2027년 1월 1일 맑음 -12~-6°C로 새해 첫날 한파가 오니 난방·수도 동파 대비를 미리 확인하세요.'
     ],
     days: [
-      { date: '2026-12-28', cond: '눈', emoji: '🌨', low: -3, high: 2, pop: 69 },
-      { date: '2026-12-29', cond: '맑음', emoji: '☀️', low: -6, high: 1, pop: 0 },
-      { date: '2026-12-30', cond: '대체로 흐림', emoji: '🌥', low: -7, high: 2, pop: 0 },
-      { date: '2026-12-31', cond: '눈', emoji: '🌨', low: -3, high: 2, pop: 76 },
-      { date: '2027-01-01', cond: '맑음', emoji: '☀️', low: -11, high: -3, pop: 0 },
-      { date: '2027-01-02', cond: '눈날림', emoji: '🌨', low: -10, high: -3, pop: 41 },
-      { date: '2027-01-03', cond: '눈날림', emoji: '🌨', low: -11, high: -1, pop: 38 }
+      { date: '2026-12-29', cond: '대체로 맑음', emoji: '🌤', low: -7, high: 3, pop: 0 },
+      { date: '2026-12-30', cond: '대체로 흐림', emoji: '🌥', low: -4, high: 4, pop: 0 },
+      { date: '2026-12-31', cond: '눈', emoji: '🌨', low: -6, high: 3, pop: 67 },
+      { date: '2027-01-01', cond: '맑음', emoji: '☀️', low: -12, high: -6, pop: 0 },
+      { date: '2027-01-02', cond: '눈날림', emoji: '🌨', low: -10, high: -2, pop: 40 },
+      { date: '2027-01-03', cond: '눈날림', emoji: '🌨', low: -10, high: 0, pop: 38 },
+      { date: '2027-01-04', cond: '대체로 맑음', emoji: '🌤', low: -5, high: 1, pop: 0 }
     ]
   };
 
@@ -1146,6 +1146,11 @@ textarea::placeholder,input::placeholder{color:#B7A691}
             '<span><b>#89 OpenAI, 칩 최적화 중 시·음악 만들고 초소형 모델 ‘Daughter(花兒)’ 학습한 EIM-1 에이전트 보고서 공개</b><small>공개 · aiedutoday.kr · 12/26</small></span>' +
             '<span class="go" aria-hidden="true">↗</span>' +
           '</a>' +
+          '<a class="link" href="https://www.aiedutoday.kr/ko-kr/articles/101" target="_blank" rel="noopener">' +
+            '<span class="le" aria-hidden="true">🎙️</span>' +
+            '<span><b>#101 [출간기념 인터뷰] 이봉우 대표 “AI에게 코딩 시키기 전, 무엇을·누구를 위해 만들지 설계부터 하세요”</b><small>공개 · aiedutoday.kr · 12/28</small></span>' +
+            '<span class="go" aria-hidden="true">↗</span>' +
+          '</a>' +
         '</div>' +
       '</section>' +
       '<section class="block">' +
@@ -1161,6 +1166,11 @@ textarea::placeholder,input::placeholder{color:#B7A691}
       '<section class="block">' +
         '<div class="block-head"><h3>링크드인</h3><span class="hint">BongWoo Lee</span></div>' +
         '<div class="links">' +
+          '<a class="link" href="https://www.linkedin.com/feed/update/urn:li:activity:7543108179736518656/" target="_blank" rel="noopener">' +
+            '<span class="le" aria-hidden="true">🛡️</span>' +
+            '<span><b>오늘의 보안 침해사고 소식 (12/28) — 연세대·오리온·토스·티맥스 등 12건</b><small>전체 공개 게시 · linkedin.com · 12/28</small></span>' +
+            '<span class="go" aria-hidden="true">↗</span>' +
+          '</a>' +
           '<a class="link" href="https://www.linkedin.com/feed/update/urn:li:activity:7542804344241508352/" target="_blank" rel="noopener">' +
             '<span class="le" aria-hidden="true">🛡️</span>' +
             '<span><b>오늘의 보안 침해사고 소식 (12/27) — 네이버클라우드·후지코·코인베이스 등 9건</b><small>전체 공개 게시 · linkedin.com · 12/27</small></span>' +
@@ -1340,7 +1350,7 @@ textarea::placeholder,input::placeholder{color:#B7A691}
             '<p>서울의 지금 하늘과 이번 주 날씨, 공기까지. 나가기 전에 한 번 들여다보는 창가입니다.</p>' +
           '</div>' +
         '</div>' +
-        '<div class="tags"><span class="tag">서울 기준</span><span class="tag">대기질 용산구</span><span class="tag p">매일 아침 갱신</span></div>' +
+        '<div class="tags"><span class="tag">서울 기준</span><span class="tag">대기질 ' + esc(w.air.station) + '</span><span class="tag p">매일 아침 갱신</span></div>' +
       '</section>' +
       '<section class="block">' +
         '<div class="brief">' +
@@ -1725,11 +1735,11 @@ textarea::placeholder,input::placeholder{color:#B7A691}
   function shortName(name) { return String(name).replace(/\s*\(.*\)\s*$/, ''); }
 
   function previewStudio() {
-    return '<p class="hc-lead">티스토리 연재 6편 + 서평 1편, AI교육투데이 기고 5건(#89 공개), 링크드인 3건·3D 쇼케이스 2종과 Mini AI Gateway MVP·Proofpoint 비교 PPT까지 — 쓰고 나눈 것들입니다.</p>' +
+    return '<p class="hc-lead">티스토리 연재 6편 + 서평 1편, AI교육투데이 기고 5건·출간기념 인터뷰(#101 공개), 링크드인 4건·3D 쇼케이스 2종과 Mini AI Gateway MVP·Proofpoint 비교 PPT까지 — 쓰고 나눈 것들입니다.</p>' +
       '<ul class="hc-list">' +
         pvItem('티스토리', 'AI·테크 연재 <b>6편</b> + 『쿠버네티스 딥 다이브』 서평 <b>1편</b> · 12/25 Daughter 공개') +
-        pvItem('기사', '#66 GPT-6.3 아스트라 · #81 엔비디아 칩 도난 <b>승인됨</b> · #89 Daughter <b>공개</b>') +
-        pvItem('링크드인', '와사비 Prisma AIRS · OpenAI Daughter · 보안 소식 9건 <b>공개</b>') +
+        pvItem('기사', '#66 GPT-6.3 아스트라 · #81 엔비디아 칩 도난 <b>승인됨</b> · #89 Daughter · #101 출간기념 인터뷰 <b>공개</b>') +
+        pvItem('링크드인', '와사비 Prisma AIRS · OpenAI Daughter · 보안 소식 9건·12건 <b>공개</b>') +
         pvItem('프로토타입', 'Mini AI Gateway MVP v0.1 <b>로컬 검증</b> · Proofpoint 비교 PPT <b>초안</b>') +
         pvItem('쇼케이스', '그랜드스트림 · H3C MegaCube 3D <b>오픈</b>') +
       '</ul>' +
