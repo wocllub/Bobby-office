@@ -1033,24 +1033,24 @@ textarea::placeholder,input::placeholder{color:#B7A691}
 
   /* ── 날씨 시드 ─────────────────────────────────────── */
   var WEATHER = {
-    updated: '2026-12-29 05:20',
-    lead: '지금 서울은 -6°C, 체감 -6°C인 맑은 화요일 새벽입니다. 어제 녹았던 눈이 밤사이 얼어붙어 출근길 빙판길과 도로 살얼음이 많겠습니다. 오늘 서울은 최저 -7°C·최고 3°C로 대체로 맑고 강수확률은 0%입니다. 기상청은 강원 북부 내륙·산지에 한파주의보를 내렸고(서울은 해당 없음) 경기 내륙에는 아침 9시까지 안개가 끼겠다고 봤습니다. 내일(12/30) 대체로 흐림 -4~4°C, 목요일(12/31) 눈 67% 뒤 2027년 1월 1일 맑음 -12~-6°C로 새해 첫날 다시 매서운 추위가 옵니다. 공기는 미세먼지 20 µg/m³·초미세먼지 10 µg/m³ 모두 좋음입니다.',
-    now: { temp: -6, feels: -6, cond: '맑음', humidity: 64, wind: '북풍 3km/h' },
-    today: { date: '2026-12-29', low: -7, high: 3, cond: '대체로 맑음', pop: 0, sunrise: '07:46', sunset: '17:21', popNote: '시간별 강수확률은 05시부터 23시까지 모두 0%입니다. 새벽 7~8시 -7°C로 가장 추운데 오전 9시 -6°C, 정오 0°C, 오후 2~4시 3°C로 올라 가장 포근하고 밤 11시 -2°C로 내려갑니다. 기상청은 경기 내륙에 새벽부터 오전 9시까지 가시거리 1km 미만 안개가 끼겠다고 예보했습니다.' },
-    air: { station: '중구', at: '05:00', pm10: 20, pm10Grade: '좋음', pm25: 10, pm25Grade: '좋음' },
+    updated: '2026-12-30 05:35',
+    lead: '지금 서울은 -4°C, 체감 -5°C인 맑은 수요일 새벽입니다. 오늘 서울은 최저 -5°C·최고 4°C로 대체로 맑다가 오전부터 구름이 많아지고 강수확률은 0%입니다. 경기 북부 내륙과 강원 북부 내륙·산지에는 한파특보가 발효 중(서울은 해당 없음)이고, 새벽부터 오전 10시까지 경기 동부·강원 내륙·충청·전라 내륙에 안개가 끼겠습니다. 내일(12/31)은 진눈깨비 56% -9~3°C, 2027년 1월 1일은 맑음 -13~-6°C로 새해 첫날 한파가 옵니다. 공기는 미세먼지 25 µg/m³·초미세먼지 14 µg/m³ 모두 좋음입니다.',
+    now: { temp: -4, feels: -5, cond: '맑음', humidity: 84, wind: '동풍 4km/h' },
+    today: { date: '2026-12-30', low: -5, high: 4, cond: '대체로 흐림', pop: 0, sunrise: '07:46', sunset: '17:22', popNote: '시간별 강수확률은 05시부터 23시까지 모두 0%입니다. 새벽 7~8시 -5°C로 가장 추운데 오전 9시 -3°C, 정오 2°C, 오후 2~4시 4°C로 올라 가장 포근하고 밤 11시 0°C로 내려갑니다. 구름은 오전 10시부터 늘기 시작해 오후 3~6시 가장 많겠습니다. 기상청은 새벽부터 오전 10시까지 경기 동부·강원 내륙·충청권 내륙·전라권에 가시거리 1km 미만 안개가 끼겠다고 예보했습니다.' },
+    air: { station: '철산동', at: '05:00', pm10: 25, pm10Grade: '좋음', pm25: 14, pm25Grade: '좋음' },
     tips: [
-      '화요일(12/29)은 최저 -7°C·최고 3°C로 대체로 맑고 강수확률은 0%입니다. 새벽 5시 -6°C·체감 -6°C에 습도 64%, 북풍 3km/h입니다. 서울에는 기상 특보가 없지만 아침까지 영하권이라 모자·장갑·목도리로 보온하고, 어제 녹은 눈이 얼어붙은 빙판길과 도로 살얼음, 교량·고가도로·골목 경사로의 미끄럼을 조심하세요.',
-      '기상청은 강원 북부 내륙·산지에 한파주의보를 발표했고, 경기 내륙에는 새벽부터 오전 9시까지 가시거리 1km 미만 안개가 끼겠다고 예보했습니다. 아침 운전은 속도를 줄이고 전조등을 켜세요. 주말부터 내린 눈은 낮에 3°C까지 올라 녹겠지만 해 진 뒤 다시 얼겠습니다.',
-      '미세먼지 20 µg/m³·초미세먼지 10 µg/m³ 모두 좋음입니다(중구 측정소 05:00, 어제 33·20 보통에서 좋아졌습니다). 환기하기 좋은 날이고, 목요일(12/31) 눈 67% 뒤 2027년 1월 1일 맑음 -12~-6°C로 새해 첫날 한파가 오니 난방·수도 동파 대비를 미리 확인하세요.'
+      '수요일(12/30)은 최저 -5°C·최고 4°C로 대체로 맑다가 오전부터 구름이 많아지고 강수확률은 0%입니다. 새벽 5시 -4°C·체감 -5°C에 습도 84%, 동풍 4km/h입니다. 경기 북부·강원 북부 내륙과 산지에는 한파특보가 발효 중(서울은 해당 없음)이고, 아침까지 영하권이라 모자·장갑·목도리로 보온하세요.',
+      '기상청은 새벽부터 오전 10시까지 경기 동부·강원 내륙·충청권 내륙·전라권에 가시거리 1km 미만 안개가 끼겠다고 예보했습니다. 녹았던 눈이 밤사이 얼어붙어 그늘진 골목·계단·경사로와 교량의 살얼음이 남기 쉬우니 출근길은 속도를 줄이세요. 강원·경북 동해안은 건조특보로 화재에도 유의하세요.',
+      '미세먼지 25 µg/m³·초미세먼지 14 µg/m³ 모두 좋음입니다(철산동 측정소 05:00). 환기하기 좋은 날이고, 내일(12/31)은 전국에 비 또는 눈(진눈깨비 56%, -9~3°C)이 내리겠고 2027년 1월 1일은 맑음 -13~-6°C로 새해 첫날 한파가 오니 난방·수도 동파 대비를 미리 확인하세요.'
     ],
     days: [
-      { date: '2026-12-29', cond: '대체로 맑음', emoji: '🌤', low: -7, high: 3, pop: 0 },
-      { date: '2026-12-30', cond: '대체로 흐림', emoji: '🌥', low: -4, high: 4, pop: 0 },
-      { date: '2026-12-31', cond: '눈', emoji: '🌨', low: -6, high: 3, pop: 67 },
-      { date: '2027-01-01', cond: '맑음', emoji: '☀️', low: -12, high: -6, pop: 0 },
-      { date: '2027-01-02', cond: '눈날림', emoji: '🌨', low: -10, high: -2, pop: 40 },
-      { date: '2027-01-03', cond: '눈날림', emoji: '🌨', low: -10, high: 0, pop: 38 },
-      { date: '2027-01-04', cond: '대체로 맑음', emoji: '🌤', low: -5, high: 1, pop: 0 }
+      { date: '2026-12-30', cond: '대체로 흐림', emoji: '🌥', low: -5, high: 4, pop: 0 },
+      { date: '2026-12-31', cond: '진눈깨비', emoji: '🌨', low: -9, high: 3, pop: 56 },
+      { date: '2027-01-01', cond: '맑음', emoji: '☀️', low: -13, high: -6, pop: 0 },
+      { date: '2027-01-02', cond: '눈날림', emoji: '🌨', low: -10, high: -3, pop: 39 },
+      { date: '2027-01-03', cond: '눈날림', emoji: '🌨', low: -12, high: -2, pop: 35 },
+      { date: '2027-01-04', cond: '눈날림', emoji: '🌨', low: -5, high: 0, pop: 43 },
+      { date: '2027-01-05', cond: '맑음', emoji: '☀️', low: -7, high: -1, pop: 0 }
     ]
   };
 
@@ -1151,6 +1151,11 @@ textarea::placeholder,input::placeholder{color:#B7A691}
             '<span><b>#101 [출간기념 인터뷰] 이봉우 대표 “AI에게 코딩 시키기 전, 무엇을·누구를 위해 만들지 설계부터 하세요”</b><small>공개 · aiedutoday.kr · 12/28</small></span>' +
             '<span class="go" aria-hidden="true">↗</span>' +
           '</a>' +
+          '<a class="link" href="https://www.aiedutoday.kr/ko-kr/articles/107" target="_blank" rel="noopener">' +
+            '<span class="le" aria-hidden="true">🏛️</span>' +
+            '<span><b>#107 이봉우 하늘에이아이 대표 “문명은 도구가 바꿨지만, 무엇을 기록할지는 인간의 선택과 책임”</b><small>공개 · aiedutoday.kr · 12/29</small></span>' +
+            '<span class="go" aria-hidden="true">↗</span>' +
+          '</a>' +
         '</div>' +
       '</section>' +
       '<section class="block">' +
@@ -1166,6 +1171,11 @@ textarea::placeholder,input::placeholder{color:#B7A691}
       '<section class="block">' +
         '<div class="block-head"><h3>링크드인</h3><span class="hint">BongWoo Lee</span></div>' +
         '<div class="links">' +
+          '<a class="link" href="https://www.linkedin.com/feed/update/urn:li:activity:7543460983277731840/" target="_blank" rel="noopener">' +
+            '<span class="le" aria-hidden="true">🛡️</span>' +
+            '<span><b>오늘의 보안 침해사고 소식 (12/29) — 의협·투썸플레이스·삼성전자·교보증권·매트릭스클라우드 등 10건</b><small>전체 공개 게시 · linkedin.com · 12/29</small></span>' +
+            '<span class="go" aria-hidden="true">↗</span>' +
+          '</a>' +
           '<a class="link" href="https://www.linkedin.com/feed/update/urn:li:activity:7543108179736518656/" target="_blank" rel="noopener">' +
             '<span class="le" aria-hidden="true">🛡️</span>' +
             '<span><b>오늘의 보안 침해사고 소식 (12/28) — 연세대·오리온·토스·티맥스 등 12건</b><small>전체 공개 게시 · linkedin.com · 12/28</small></span>' +
@@ -1735,11 +1745,11 @@ textarea::placeholder,input::placeholder{color:#B7A691}
   function shortName(name) { return String(name).replace(/\s*\(.*\)\s*$/, ''); }
 
   function previewStudio() {
-    return '<p class="hc-lead">티스토리 연재 6편 + 서평 1편, AI교육투데이 기고 5건·출간기념 인터뷰(#101 공개), 링크드인 4건·3D 쇼케이스 2종과 Mini AI Gateway MVP·Proofpoint 비교 PPT까지 — 쓰고 나눈 것들입니다.</p>' +
+    return '<p class="hc-lead">티스토리 연재 6편 + 서평 1편, AI교육투데이 기고 5건·인터뷰(#101·#107 공개), 링크드인 5건·3D 쇼케이스 2종과 Mini AI Gateway MVP·Proofpoint 비교 PPT까지 — 쓰고 나눈 것들입니다.</p>' +
       '<ul class="hc-list">' +
         pvItem('티스토리', 'AI·테크 연재 <b>6편</b> + 『쿠버네티스 딥 다이브』 서평 <b>1편</b> · 12/25 Daughter 공개') +
-        pvItem('기사', '#66 GPT-6.3 아스트라 · #81 엔비디아 칩 도난 <b>승인됨</b> · #89 Daughter · #101 출간기념 인터뷰 <b>공개</b>') +
-        pvItem('링크드인', '와사비 Prisma AIRS · OpenAI Daughter · 보안 소식 9건·12건 <b>공개</b>') +
+        pvItem('기사', '#66 GPT-6.3 아스트라 · #81 엔비디아 칩 도난 <b>승인됨</b> · #89 Daughter · #101 출간기념 인터뷰 · #107 역사와 문명 인터뷰 <b>공개</b>') +
+        pvItem('링크드인', '와사비 Prisma AIRS · OpenAI Daughter · 보안 소식 9건·12건·10건 <b>공개</b>') +
         pvItem('프로토타입', 'Mini AI Gateway MVP v0.1 <b>로컬 검증</b> · Proofpoint 비교 PPT <b>초안</b>') +
         pvItem('쇼케이스', '그랜드스트림 · H3C MegaCube 3D <b>오픈</b>') +
       '</ul>' +
