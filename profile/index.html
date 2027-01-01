@@ -47,6 +47,15 @@
     { "@type": "Organization", "name": "하늘에이아이 주식회사" }
   ],
   "award": "젠스파크(Genspark) 활용 웹서비스 제작 해커톤 1등",
+  "hasCredential": {
+    "@type": "EducationalOccupationalCredential",
+    "name": "ISO/IEC 42001:2023 인공지능 경영시스템(AIMS) 심사원 과정 수료",
+    "alternateName": "ISO/IEC 42001:2023 AI Management System Auditor Course",
+    "credentialCategory": "certificate",
+    "dateCreated": "2027-01-01",
+    "recognizedBy": { "@type": "Organization", "name": "KAI Certification Inc." },
+    "url": "https://edu.kaicert.org/verify?code=CERT-20270101-HSX0R"
+  },
   "knowsAbout": ["AI 인문학", "GEO 마케팅", "바이브 코딩", "AI 인프라·보안"],
   "description": "20년 IT·네트워크 인프라 전문가 & AI 비즈니스·콘텐츠 빌더",
   "email": "mailto:lee.bongwoo@hanul-ai.co.kr",
@@ -395,6 +404,58 @@ h1{
   box-shadow:0 0 14px -6px rgba(251,191,36,.85);
 }
 
+/* ── 자격·수료 ─────────────────────────────── */
+.certs{display:flex;flex-direction:column;gap:9px}
+.cert{
+  position:relative;display:flex;align-items:center;gap:13px;
+  padding:13px;
+  border-radius:18px;
+  background:linear-gradient(150deg, rgba(14,40,54,.78) 0%, rgba(13,22,38,.92) 58%, rgba(13,20,34,.92) 100%);
+  border:1px solid rgba(34,211,238,.26);
+  box-shadow:0 24px 44px -34px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.05);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  animation:rise .55s cubic-bezier(.22,.7,.3,1) both;
+  overflow:hidden;
+  transition:transform .2s ease, box-shadow .24s ease, border-color .24s ease, background .24s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.cert::before{
+  content:"";position:absolute;left:0;top:14px;bottom:14px;width:1px;
+  background:linear-gradient(180deg, rgba(34,211,238,0), rgba(34,211,238,.62), rgba(34,211,238,0));
+  opacity:.85;
+}
+.cert:focus-visible{
+  outline:none;border-color:rgba(34,211,238,.55);
+  box-shadow:0 0 0 3px rgba(34,211,238,.18), 0 24px 44px -34px rgba(0,0,0,.95);
+}
+@media (hover:hover){
+  .cert:hover{
+    transform:translateY(-2px);
+    border-color:rgba(34,211,238,.5);
+    background:linear-gradient(150deg, rgba(18,52,70,.88) 0%, rgba(14,23,40,.94) 58%, rgba(13,20,34,.94) 100%);
+    box-shadow:0 0 0 1px rgba(34,211,238,.12), 0 0 28px -10px rgba(34,211,238,.5), 0 26px 46px -30px rgba(0,0,0,.98);
+  }
+  .cert:hover .go{border-color:rgba(34,211,238,.55);color:#9BEDF9;background:rgba(34,211,238,.10);transform:translateX(2px)}
+}
+.cert:active{transform:scale(.988)}
+.cert .body{flex:1 1 auto;min-width:0}
+.cert .title{color:#E2F6FC}
+.cert .desc{color:#9DB4CA}
+.cert .desc.en{font-family:var(--mono);font-size:10px;letter-spacing:.02em;color:#7FB7C9;margin-top:4px}
+.cert .cid{
+  display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:8px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.02em;
+}
+.cert .cid .code{color:#8FA9C4}
+.cert .cid .vlink{
+  display:inline-flex;align-items:center;gap:3px;
+  padding:2px 7px;border-radius:999px;
+  color:#A9ECF8;font-weight:700;font-size:9.5px;letter-spacing:.04em;
+  background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.30);
+}
+.cert .cid .vlink svg{width:9px;height:9px;display:block}
+@media (max-width:400px){ .cert{padding:12px;gap:11px} .cert .ico{width:38px;height:38px} }
+
 /* ── 저서 ─────────────────────────────────── */
 .books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .book{
@@ -718,6 +779,23 @@ h1{
       </span>
       <span class="rank">1st</span>
     </div>
+  </section>
+
+  <div class="rule" aria-hidden="true"><span>Credentials</span></div>
+
+  <section class="certs" aria-label="자격·수료">
+    <a class="cert" href="https://edu.kaicert.org/verify?code=CERT-20270101-HSX0R" target="_blank" rel="noopener noreferrer" aria-label="ISO/IEC 42001:2023 인공지능 경영시스템(AIMS) 심사원 과정 수료 — 수료증 검증 페이지 열기">
+      <span class="ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.2c0 4.3-2.9 7.4-7 9.8-4.1-2.4-7-5.5-7-9.8V6l7-3z"/><path d="M9 12l2.2 2.2L15 10.4"/></svg>
+      </span>
+      <span class="body">
+        <span class="title">ISO/IEC 42001:2023 인공지능 경영시스템(AIMS) 심사원 과정 수료</span>
+        <span class="desc">KAI Certification Inc. (KAI인증원) · 2027.01.01</span>
+        <span class="desc en">ISO/IEC 42001:2023 AI Management System Auditor Course</span>
+        <span class="cid"><span class="code">CERT-20270101-HSX0R · 32.1시간</span><span class="vlink">수료증 검증<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></span></span>
+      </span>
+      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>
   </section>
 
   <footer class="foot">
