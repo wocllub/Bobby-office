@@ -1005,6 +1005,7 @@ textarea::placeholder,input::placeholder{color:#B7A691}
 
   /* ── 데이터 ─────────────────────────────────────────── */
   var TI_STORY = [
+    { no: 14, title: '새해 첫날부터 17건…볼보코리아·세아그룹부터 프랑스 신분증 포털·버지니아 비상사태까지 — 2027-01-01 보안 침해사고 총정리', cat: '보안', tag: '보안뉴스', when: '1/1 공개' },
     { no: 13, title: '하루에 21건…RISS 55만 계정 유출부터 Coinbase 8,750만 달러 탈취까지 — 2026-12-31 보안 침해사고 총정리', cat: '보안', tag: '보안뉴스', when: '12/31 공개' },
     { no: 12, title: '\'모두의 AI\' 출시 2주, 청와대 간담회에서 \'피클\'·\'뮤즈\'가 직접 언급됐습니다 — 달라진 것과 남은 숙제', cat: 'AI · 테크', tag: '모두의 AI', when: '12/30 공개' },
     { no: 11, title: '하루에 19건…법무부 39.8만 건 유출부터 Citrix 클라우드 침해까지 — 2026-12-30 보안 침해사고 총정리', cat: '보안', tag: '보안뉴스', when: '12/30 공개' },
@@ -1037,24 +1038,24 @@ textarea::placeholder,input::placeholder{color:#B7A691}
 
   /* ── 날씨 시드 ─────────────────────────────────────── */
   var WEATHER = {
-    updated: '2027-01-01 05:45',
-    lead: '지금 서울은 -12°C, 체감 -21°C인 맑은 금요일 새벽입니다(북서풍 20km/h). 새해 첫날 서울은 맑고 최저 -13°C·최고 -6°C, 강수확률 0%로 어제보다 10°C 이상 떨어진 강추위입니다. 서울·인천·경기 대부분 지역에 한파주의보가 발효 중이고 아침 체감온도는 -20°C 안팎까지 내려갑니다. 공기는 미세먼지 28 µg/m³·초미세먼지 10 µg/m³ 모두 좋음입니다.',
-    now: { temp: -12, feels: -21, cond: '맑음', humidity: 52, wind: '북서풍 20km/h' },
-    today: { date: '2027-01-01', low: -13, high: -6, cond: '맑음', pop: 0, sunrise: '07:46', sunset: '17:24', popNote: '시간별 강수확률은 05시부터 23시까지 모두 0%입니다. 기온은 일출 무렵인 오전 7~8시 -13°C로 가장 낮고 오후 2~5시 -6°C로 가장 높은 뒤 저녁 6시 -7°C, 밤 10시 -9°C로 다시 내려갑니다. 기상청(05:00 발표)은 오늘 서울·인천·경기도는 대체로 맑겠으나 어제 내린 눈이 녹았다 얼어 빙판길과 도로 살얼음이 나타나는 곳이 많겠다고 예보했습니다. 내일(2일) 새벽에는 경기 남서부에, 모레(3일) 밤에는 서울·인천·경기도에 눈이 내리겠습니다.' },
-    air: { station: '중구', at: '00:00', pm10: 28, pm10Grade: '좋음', pm25: 10, pm25Grade: '좋음' },
+    updated: '2027-01-02 05:20',
+    lead: '지금 서울은 -9°C, 체감 -9°C인 대체로 맑은 토요일 새벽입니다(북서풍 4km/h). 오늘 서울은 구름 조금, 최저 -9°C·최고 -4°C, 강수확률 0%입니다. 서울·인천(옹진 제외)·경기도 등에 한파주의보가 계속 발효 중이고 내일(3일)까지 아침 기온이 -15~-10°C로 낮아 매우 춥겠습니다. 공기는 미세먼지 16 µg/m³·초미세먼지 11 µg/m³ 모두 좋음입니다.',
+    now: { temp: -9, feels: -9, cond: '대체로 맑음', humidity: 71, wind: '북서풍 4km/h' },
+    today: { date: '2027-01-02', low: -9, high: -4, cond: '구름 조금', pop: 0, sunrise: '07:47', sunset: '17:24', popNote: '시간별 강수확률은 오전 5시부터 밤 11시까지 모두 0%입니다. 기온은 오전 5~8시 -9°C로 가장 낮고 오후 1~4시 -4°C로 가장 높은 뒤 저녁 6시 -6°C, 밤 10시 -9°C로 다시 내려갑니다. 기상청(04:50 발표)은 오늘 서울·인천·경기도는 가끔 구름많겠고 내일(3일)까지 아침 기온이 -15~-10°C로 낮아 매우 춥겠으며 빙판길과 도로 살얼음이 많은 곳이 있겠다고 예보했습니다. 내일(3일) 저녁부터 모레(4일) 새벽 사이 수도권에 눈이 내리는 곳이 있겠습니다.' },
+    air: { station: '중구', at: '05:00', pm10: 16, pm10Grade: '좋음', pm25: 11, pm25Grade: '좋음' },
     tips: [
-      '금요일(1/1) 새해 첫날은 맑고 최저 -13°C·최고 -6°C, 강수확률 0%입니다. 새벽 5시 -12°C·체감 -21°C에 습도 52%, 북서풍 20km/h입니다. 어제보다 10°C 이상 떨어진 강추위이니 모자·장갑·목도리·핫팩으로 보온하고 피부 노출을 줄이세요.',
-      '서울·인천(옹진 제외)·경기 전역과 서해5도에 한파주의보가 발효 중이고(12/31 21시), 오늘 아침 최저 체감온도는 -20°C 안팎입니다. 인천·경기서해안에는 강풍주의보, 서해5도(백령도·대청도)에는 강풍경보가 내려 바람이 순간풍속 55km/h 안팎으로 강하게 붑니다. 어제 내린 눈이 얼어 빙판길과 도로 살얼음(교량·고가도로·터널 출입구)이 많은 곳이 있으니 해돋이 나들이와 운전은 속도를 줄이세요.',
-      '미세먼지 28 µg/m³·초미세먼지 10 µg/m³ 모두 좋음입니다(중구 측정소 00:00 관측). 당분간 평년보다 낮은 추위가 이어집니다 — 내일(2일) 아침 서울 -12°C, 모레(3일) 아침 -12°C·낮 -1°C이고, 내일 새벽 경기 남서부와 모레 밤 서울·인천·경기도에 눈이 예보됐으니 난방·수도 동파와 한랭질환을 대비하세요.'
+      '토요일(1/2) 서울은 구름 조금, 최저 -9°C·최고 -4°C에 강수확률 0%입니다. 새벽 5시 -9°C·체감 -9°C, 습도 71%, 북서풍 4km/h입니다. 풍랑주의보가 서해중부북쪽 먼바다에 발효 중이고 오늘까지 바람이 매우 강하겠으니 해안·출항 일정은 확인하세요. 모자·장갑·목도리로 보온하고 한랭질환에 유의하세요.',
+      '서울·인천(옹진 제외)·경기도 등에 한파주의보가 계속 발효 중입니다(기상청 01/02 05:10 발표). 내일(3일)까지 아침 기온이 -15~-10°C로 낮고 바람도 강해 체감온도가 더욱 낮겠습니다. 어제 내린 눈이 녹았다 얼어 빙판길과 도로 살얼음(교량·고가도로·터널 출입구)이 많은 곳이 있으니 운전은 속도를 줄이세요.',
+      '미세먼지 16 µg/m³·초미세먼지 11 µg/m³ 모두 좋음입니다(중구 측정소 05:00 관측). 평년보다 낮은 추위가 모레(4일)까지 이어집니다 — 내일(3일) 아침 서울 -12°C·낮 -1°C, 모레(4일) 아침 -8°C·낮 -1°C이고, 내일 저녁부터 모레 새벽 사이 수도권에 눈이 내리겠습니다. 난방·수도 동결과 한랭질환을 대비하세요.'
     ],
     days: [
-      { date: '2027-01-01', cond: '맑음', emoji: '☀️', low: -13, high: -6, pop: 0 },
-      { date: '2027-01-02', cond: '대체로 맑음', emoji: '🌤', low: -10, high: -4, pop: 0 },
-      { date: '2027-01-03', cond: '구름 조금', emoji: '🌤', low: -12, high: -1, pop: 0 },
-      { date: '2027-01-04', cond: '눈날림', emoji: '🌨', low: -5, high: 0, pop: 38 },
+      { date: '2027-01-02', cond: '구름 조금', emoji: '🌤', low: -9, high: -4, pop: 0 },
+      { date: '2027-01-03', cond: '구름많음', emoji: '☁️', low: -11, high: -2, pop: 28 },
+      { date: '2027-01-04', cond: '눈', emoji: '🌨', low: -6, high: 0, pop: 48 },
       { date: '2027-01-05', cond: '맑음', emoji: '☀️', low: -9, high: -2, pop: 0 },
-      { date: '2027-01-06', cond: '눈', emoji: '🌨', low: -9, high: -1, pop: 39 },
-      { date: '2027-01-07', cond: '맑음', emoji: '☀️', low: -11, high: -3, pop: 0 }
+      { date: '2027-01-06', cond: '눈날림', emoji: '🌨', low: -7, high: -1, pop: 49 },
+      { date: '2027-01-07', cond: '맑음', emoji: '☀️', low: -11, high: -4, pop: 0 },
+      { date: '2027-01-08', cond: '구름 조금', emoji: '🌤', low: -11, high: 0, pop: 0 }
     ]
   };
 
@@ -1114,7 +1115,7 @@ textarea::placeholder,input::placeholder{color:#B7A691}
         '<div class="tags"><span class="tag">티스토리 블로그</span><span class="tag">AI교육투데이 기자</span><span class="tag">유튜브 쇼츠</span></div>' +
       '</section>' +
       '<section class="block">' +
-        '<div class="block-head"><h3>티스토리 블로그</h3><span class="hint">AI · 테크 7편 · 보안 2편 · 서평 1편</span></div>' +
+        '<div class="block-head"><h3>티스토리 블로그</h3><span class="hint">AI · 테크 7편 · 보안 3편 · 서평 1편</span></div>' +
         '<a class="link" href="https://bullcow1004.tistory.com" target="_blank" rel="noopener">' +
           '<span class="le" aria-hidden="true">✎</span>' +
           '<span><b>bullcow1004.tistory.com</b><small>티스토리 블로그 · 전체 글 보기</small></span>' +
@@ -1125,6 +1126,11 @@ textarea::placeholder,input::placeholder{color:#B7A691}
       '<section class="block">' +
         '<div class="block-head"><h3>네이버 블로그</h3><span class="hint">bestbulgom</span></div>' +
         '<div class="links">' +
+          '<a class="link" href="https://blog.naver.com/bestbulgom/224539807204" target="_blank" rel="noopener">' +
+            '<span class="le" aria-hidden="true">🛡️</span>' +
+            '<span><b>오늘의 보안 침해사고 소식 (2027-01-01) — 국내외 17건 총정리</b><small>공개 · blog.naver.com · 1/1</small></span>' +
+            '<span class="go" aria-hidden="true">↗</span>' +
+          '</a>' +
           '<a class="link" href="https://blog.naver.com/bestbulgom/224537783135" target="_blank" rel="noopener">' +
             '<span class="le" aria-hidden="true">🛡️</span>' +
             '<span><b>오늘의 보안 침해사고 소식 (2026-12-31) — 국내외 21건 총정리</b><small>공개 · blog.naver.com · 12/31</small></span>' +
@@ -1190,6 +1196,26 @@ textarea::placeholder,input::placeholder{color:#B7A691}
       '<section class="block">' +
         '<div class="block-head"><h3>링크드인</h3><span class="hint">BongWoo Lee</span></div>' +
         '<div class="links">' +
+          '<a class="link" href="https://www.linkedin.com/feed/update/urn:li:share:7544671613183782912/" target="_blank" rel="noopener">' +
+            '<span class="le" aria-hidden="true">🎓</span>' +
+            '<span><b>ISO/IEC 42001:2023 AIMS 심사원·선임심사원 정식 시험 합격 — KAI인증원 합격증</b><small>전체 공개 게시 · linkedin.com · 1/1</small></span>' +
+            '<span class="go" aria-hidden="true">↗</span>' +
+          '</a>' +
+          '<a class="link" href="https://www.linkedin.com/feed/update/urn:li:share:7544639221882474496/" target="_blank" rel="noopener">' +
+            '<span class="le" aria-hidden="true">🎓</span>' +
+            '<span><b>ISO/IEC 42001:2023 AIMS 심사원 과정 수료 — KAI인증원 수료증</b><small>전체 공개 게시 · linkedin.com · 1/1</small></span>' +
+            '<span class="go" aria-hidden="true">↗</span>' +
+          '</a>' +
+          '<a class="link" href="https://www.linkedin.com/feed/update/urn:li:activity:7544564479607558144/" target="_blank" rel="noopener">' +
+            '<span class="le" aria-hidden="true">🛡️</span>' +
+            '<span><b>오늘의 보안 침해사고 소식 (2027-01-01) 2/2 — Zoho·37signals·Datadog·Crypto.com·Woolworths 등 17건</b><small>전체 공개 게시 · linkedin.com · 1/1</small></span>' +
+            '<span class="go" aria-hidden="true">↗</span>' +
+          '</a>' +
+          '<a class="link" href="https://www.linkedin.com/feed/update/urn:li:activity:7544564283674841088/" target="_blank" rel="noopener">' +
+            '<span class="le" aria-hidden="true">🛡️</span>' +
+            '<span><b>오늘의 보안 침해사고 소식 (2027-01-01) 1/2 — 경기도 장애인기회소득·hy·KFC코리아·볼보코리아·세아그룹 등 17건</b><small>전체 공개 게시 · linkedin.com · 1/1</small></span>' +
+            '<span class="go" aria-hidden="true">↗</span>' +
+          '</a>' +
           '<a class="link" href="https://www.linkedin.com/feed/update/urn:li:activity:7544170320967106560/" target="_blank" rel="noopener">' +
             '<span class="le" aria-hidden="true">🛡️</span>' +
             '<span><b>오늘의 보안 침해사고 소식 (12/31) 1/2 — RISS 55만 계정 유출·메디스태프·네오위즈 피망 등 21건</b><small>전체 공개 게시 · linkedin.com · 12/31</small></span>' +
@@ -1238,8 +1264,10 @@ textarea::placeholder,input::placeholder{color:#B7A691}
         '</div>' +
       '</section>' +
       '<section class="block">' +
-        '<div class="block-head"><h3>프로토타입</h3><span class="hint">로컬 제작 · 12/24</span></div>' +
+        '<div class="block-head"><h3>프로토타입</h3><span class="hint">직접 제작 · 1/2 갱신</span></div>' +
         '<div class="rows">' +
+          '<div class="row"><span class="ri" aria-hidden="true">☁️</span><div><b>서울 Cloud Run AI 비서팀 단톡방·회의실 v4 배포<span class="st">2027-01-02 · 내부 운영</span></b>' +
+            '<p>Google Cloud 서울(asia-northeast3) wasabi-mini-gateway 리비전 v4. 6인 AI 비서 단톡방과 AI 회의실을 실시간 LLM으로 구동하고 DEMO·앵무새 응답을 걷어냈습니다. 내부 운영용이며 공개 URL·비밀번호는 공개하지 않습니다.</p></div></div>' +
           '<div class="row"><span class="ri" aria-hidden="true">🧪</span><div><b>Wasabi · Hanul Mini AI Gateway Phase 1 MVP v0.1<span class="st">로컬 검증 완료</span></b>' +
             '<p>FastAPI + LiteLLM + SQLite append-only 감사 로그 + PII 마스킹 5종. @gpt·@claude·@megacube·@pickle 4인 단톡방 콘솔. 로컬 제작·검증 완료이며 공개 URL은 아직 없습니다.</p></div></div>' +
           '<div class="row"><span class="ri" aria-hidden="true">📊</span><div><b>Proofpoint 제품군·경쟁사 비교 11장 한글 PPT<span class="st">내부 브리핑 초안</span></b>' +
@@ -1788,21 +1816,22 @@ textarea::placeholder,input::placeholder{color:#B7A691}
   function shortName(name) { return String(name).replace(/\s*\(.*\)\s*$/, ''); }
 
   function previewStudio() {
-    return '<p class="hc-lead">티스토리 연재 9편 + 서평 1편, 네이버 블로그 보안 21건, AI교육투데이 기고 5건·인터뷰(#101·#107 공개), 링크드인 9건·3D 쇼케이스 2종과 Mini AI Gateway MVP·Proofpoint 비교 PPT까지 — 쓰고 나눈 것들입니다.</p>' +
+    return '<p class="hc-lead">티스토리 연재 10편 + 서평 1편, 네이버 블로그 보안 17건, AI교육투데이 기고 5건·인터뷰(#101·#107 공개), 링크드인 13건·3D 쇼케이스 2종과 ISO/IEC 42001 수료·합격, 서울 Cloud Run AI 비서팀 v4까지 — 쓰고 나눈 것들입니다.</p>' +
       '<ul class="hc-list">' +
-        pvItem('티스토리', 'AI·테크 연재 <b>7편</b> + 보안 <b>2편</b> + 『쿠버네티스 딥 다이브』 서평 <b>1편</b> · 12/31 보안 21건 <b>공개</b>') +
-        pvItem('네이버 블로그', '오늘의 보안 침해사고 소식 12/31 <b>21건</b> · <b>공개</b>') +
+        pvItem('티스토리', 'AI·테크 연재 <b>7편</b> + 보안 <b>3편</b> + 『쿠버네티스 딥 다이브』 서평 <b>1편</b> · 1/1 보안 17건 <b>공개</b>') +
+        pvItem('네이버 블로그', '오늘의 보안 침해사고 소식 1/1 <b>17건</b> · <b>공개</b>') +
         pvItem('기사', '#66 GPT-6.3 아스트라 · #81 엔비디아 칩 도난 <b>승인됨</b> · #89 Daughter · #101 출간기념 인터뷰 · #107 역사와 문명 인터뷰 <b>공개</b>') +
-        pvItem('링크드인', '와사비 Prisma AIRS · OpenAI Daughter · 보안 소식 9건·12건·10건·19건·21건(1/2·2/2) <b>공개</b>') +
-        pvItem('프로토타입', 'Mini AI Gateway MVP v0.1 <b>로컬 검증</b> · Proofpoint 비교 PPT <b>초안</b>') +
+        pvItem('링크드인', 'ISO/IEC 42001 수료·합격 소식 · 보안 소식 9건·12건·10건·19건·21건·17건(1/2·2/2) <b>공개</b>') +
+        pvItem('프로토타입', '서울 Cloud Run AI 비서팀 v4 <b>배포</b> · Mini AI Gateway MVP v0.1 · Proofpoint 비교 PPT <b>초안</b>') +
         pvItem('쇼케이스', '그랜드스트림 · H3C MegaCube 3D <b>오픈</b>') +
       '</ul>' +
       '<div class="hc-chips"><span class="hc-chip">bullcow1004.tistory.com</span><span class="hc-chip">aiedutoday.kr</span><span class="hc-chip">grandstream-wasabi</span><span class="hc-chip">h3c-megacube</span><span class="hc-chip p">Mini AI Gateway</span></div>';
   }
 
   function previewLab() {
-    return '<p class="hc-lead">AI지도사 4기 수강과 ISO 14001:2026 전환교육 수료 — 배운 것은 그날 바로 만들어 봅니다.</p>' +
+    return '<p class="hc-lead">AI지도사 4기 수강과 ISO 14001:2026 전환교육 수료, ISO/IEC 42001:2023 AIMS 심사원·선임심사원 합격 — 배운 것은 그날 바로 만들어 봅니다.</p>' +
       '<ul class="hc-list">' +
+        pvItem('1/1', 'ISO/IEC 42001:2023 AIMS 심사원 과정 수료·정식 시험 <b>합격</b>') +
         pvItem('12/11', 'ISO 14001:2026 전환교육 수료 <b>100점</b>') +
         pvItem('12/26', pvDD('2026-12-26') + ' AI윤리실천 위촉식 <em>경남지부장 위촉</em>') +
         pvItem('완료', 'Vibe Coders Jam · AutoRAG 컨퍼런스 · AI지도사 4기 보강') +

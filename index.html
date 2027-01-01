@@ -1400,6 +1400,7 @@ body.locked{overflow:hidden}
 
   /* ── 데이터 ─────────────────────────────────────────── */
   var TI_STORY = [
+    { no: 14, title: '새해 첫날부터 17건…볼보코리아·세아그룹부터 프랑스 신분증 포털·버지니아 비상사태까지 — 2027-01-01 보안 침해사고 총정리', cat: '보안', tag: '보안뉴스', when: '1/1 공개' },
     { no: 13, title: '하루에 21건…RISS 55만 계정 유출부터 Coinbase 8,750만 달러 탈취까지 — 2026-12-31 보안 침해사고 총정리', cat: '보안', tag: '보안뉴스', when: '12/31 공개' },
     { no: 12, title: '\'모두의 AI\' 출시 2주, 청와대 간담회에서 \'피클\'·\'뮤즈\'가 직접 언급됐습니다 — 달라진 것과 남은 숙제', cat: 'AI · 테크', tag: '모두의 AI', when: '12/30 공개' },
     { no: 11, title: '하루에 19건…법무부 39.8만 건 유출부터 Citrix 클라우드 침해까지 — 2026-12-30 보안 침해사고 총정리', cat: '보안', tag: '보안뉴스', when: '12/30 공개' },
@@ -1432,24 +1433,24 @@ body.locked{overflow:hidden}
 
   /* ── 날씨 시드 ─────────────────────────────────────── */
   var WEATHER = {
-    updated: '2027-01-01 05:45',
-    lead: '지금 서울은 -12°C, 체감 -21°C인 맑은 금요일 새벽입니다(북서풍 20km/h). 새해 첫날 서울은 맑고 최저 -13°C·최고 -6°C, 강수확률 0%로 어제보다 10°C 이상 떨어진 강추위입니다. 서울·인천·경기 대부분 지역에 한파주의보가 발효 중이고 아침 체감온도는 -20°C 안팎까지 내려갑니다. 공기는 미세먼지 28 µg/m³·초미세먼지 10 µg/m³ 모두 좋음입니다.',
-    now: { temp: -12, feels: -21, cond: '맑음', humidity: 52, wind: '북서풍 20km/h' },
-    today: { date: '2027-01-01', low: -13, high: -6, cond: '맑음', pop: 0, sunrise: '07:46', sunset: '17:24', popNote: '시간별 강수확률은 05시부터 23시까지 모두 0%입니다. 기온은 일출 무렵인 오전 7~8시 -13°C로 가장 낮고 오후 2~5시 -6°C로 가장 높은 뒤 저녁 6시 -7°C, 밤 10시 -9°C로 다시 내려갑니다. 기상청(05:00 발표)은 오늘 서울·인천·경기도는 대체로 맑겠으나 어제 내린 눈이 녹았다 얼어 빙판길과 도로 살얼음이 나타나는 곳이 많겠다고 예보했습니다. 내일(2일) 새벽에는 경기 남서부에, 모레(3일) 밤에는 서울·인천·경기도에 눈이 내리겠습니다.' },
-    air: { station: '중구', at: '00:00', pm10: 28, pm10Grade: '좋음', pm25: 10, pm25Grade: '좋음' },
+    updated: '2027-01-02 05:20',
+    lead: '지금 서울은 -9°C, 체감 -9°C인 대체로 맑은 토요일 새벽입니다(북서풍 4km/h). 오늘 서울은 구름 조금, 최저 -9°C·최고 -4°C, 강수확률 0%입니다. 서울·인천(옹진 제외)·경기도 등에 한파주의보가 계속 발효 중이고 내일(3일)까지 아침 기온이 -15~-10°C로 낮아 매우 춥겠습니다. 공기는 미세먼지 16 µg/m³·초미세먼지 11 µg/m³ 모두 좋음입니다.',
+    now: { temp: -9, feels: -9, cond: '대체로 맑음', humidity: 71, wind: '북서풍 4km/h' },
+    today: { date: '2027-01-02', low: -9, high: -4, cond: '구름 조금', pop: 0, sunrise: '07:47', sunset: '17:24', popNote: '시간별 강수확률은 오전 5시부터 밤 11시까지 모두 0%입니다. 기온은 오전 5~8시 -9°C로 가장 낮고 오후 1~4시 -4°C로 가장 높은 뒤 저녁 6시 -6°C, 밤 10시 -9°C로 다시 내려갑니다. 기상청(04:50 발표)은 오늘 서울·인천·경기도는 가끔 구름많겠고 내일(3일)까지 아침 기온이 -15~-10°C로 낮아 매우 춥겠으며 빙판길과 도로 살얼음이 많은 곳이 있겠다고 예보했습니다. 내일(3일) 저녁부터 모레(4일) 새벽 사이 수도권에 눈이 내리는 곳이 있겠습니다.' },
+    air: { station: '중구', at: '05:00', pm10: 16, pm10Grade: '좋음', pm25: 11, pm25Grade: '좋음' },
     tips: [
-      '금요일(1/1) 새해 첫날은 맑고 최저 -13°C·최고 -6°C, 강수확률 0%입니다. 새벽 5시 -12°C·체감 -21°C에 습도 52%, 북서풍 20km/h입니다. 어제보다 10°C 이상 떨어진 강추위이니 모자·장갑·목도리·핫팩으로 보온하고 피부 노출을 줄이세요.',
-      '서울·인천(옹진 제외)·경기 전역과 서해5도에 한파주의보가 발효 중이고(12/31 21시), 오늘 아침 최저 체감온도는 -20°C 안팎입니다. 인천·경기서해안에는 강풍주의보, 서해5도(백령도·대청도)에는 강풍경보가 내려 바람이 순간풍속 55km/h 안팎으로 강하게 붑니다. 어제 내린 눈이 얼어 빙판길과 도로 살얼음(교량·고가도로·터널 출입구)이 많은 곳이 있으니 해돋이 나들이와 운전은 속도를 줄이세요.',
-      '미세먼지 28 µg/m³·초미세먼지 10 µg/m³ 모두 좋음입니다(중구 측정소 00:00 관측). 당분간 평년보다 낮은 추위가 이어집니다 — 내일(2일) 아침 서울 -12°C, 모레(3일) 아침 -12°C·낮 -1°C이고, 내일 새벽 경기 남서부와 모레 밤 서울·인천·경기도에 눈이 예보됐으니 난방·수도 동파와 한랭질환을 대비하세요.'
+      '토요일(1/2) 서울은 구름 조금, 최저 -9°C·최고 -4°C에 강수확률 0%입니다. 새벽 5시 -9°C·체감 -9°C, 습도 71%, 북서풍 4km/h입니다. 풍랑주의보가 서해중부북쪽 먼바다에 발효 중이고 오늘까지 바람이 매우 강하겠으니 해안·출항 일정은 확인하세요. 모자·장갑·목도리로 보온하고 한랭질환에 유의하세요.',
+      '서울·인천(옹진 제외)·경기도 등에 한파주의보가 계속 발효 중입니다(기상청 01/02 05:10 발표). 내일(3일)까지 아침 기온이 -15~-10°C로 낮고 바람도 강해 체감온도가 더욱 낮겠습니다. 어제 내린 눈이 녹았다 얼어 빙판길과 도로 살얼음(교량·고가도로·터널 출입구)이 많은 곳이 있으니 운전은 속도를 줄이세요.',
+      '미세먼지 16 µg/m³·초미세먼지 11 µg/m³ 모두 좋음입니다(중구 측정소 05:00 관측). 평년보다 낮은 추위가 모레(4일)까지 이어집니다 — 내일(3일) 아침 서울 -12°C·낮 -1°C, 모레(4일) 아침 -8°C·낮 -1°C이고, 내일 저녁부터 모레 새벽 사이 수도권에 눈이 내리겠습니다. 난방·수도 동결과 한랭질환을 대비하세요.'
     ],
     days: [
-      { date: '2027-01-01', cond: '맑음', emoji: '☀️', low: -13, high: -6, pop: 0 },
-      { date: '2027-01-02', cond: '대체로 맑음', emoji: '🌤', low: -10, high: -4, pop: 0 },
-      { date: '2027-01-03', cond: '구름 조금', emoji: '🌤', low: -12, high: -1, pop: 0 },
-      { date: '2027-01-04', cond: '눈날림', emoji: '🌨', low: -5, high: 0, pop: 38 },
+      { date: '2027-01-02', cond: '구름 조금', emoji: '🌤', low: -9, high: -4, pop: 0 },
+      { date: '2027-01-03', cond: '구름많음', emoji: '☁️', low: -11, high: -2, pop: 28 },
+      { date: '2027-01-04', cond: '눈', emoji: '🌨', low: -6, high: 0, pop: 48 },
       { date: '2027-01-05', cond: '맑음', emoji: '☀️', low: -9, high: -2, pop: 0 },
-      { date: '2027-01-06', cond: '눈', emoji: '🌨', low: -9, high: -1, pop: 39 },
-      { date: '2027-01-07', cond: '맑음', emoji: '☀️', low: -11, high: -3, pop: 0 }
+      { date: '2027-01-06', cond: '눈날림', emoji: '🌨', low: -7, high: -1, pop: 49 },
+      { date: '2027-01-07', cond: '맑음', emoji: '☀️', low: -11, high: -4, pop: 0 },
+      { date: '2027-01-08', cond: '구름 조금', emoji: '🌤', low: -11, high: 0, pop: 0 }
     ]
   };
 
@@ -1509,7 +1510,7 @@ body.locked{overflow:hidden}
         '<div class="tags"><span class="tag">티스토리 블로그</span><span class="tag">AI교육투데이 기자</span><span class="tag">유튜브 쇼츠</span></div>' +
       '</section>' +
       '<section class="block">' +
-        '<div class="block-head"><h3>티스토리 블로그</h3><span class="hint">AI · 테크 7편 · 보안 2편 · 서평 1편</span></div>' +
+        '<div class="block-head"><h3>티스토리 블로그</h3><span class="hint">AI · 테크 7편 · 보안 3편 · 서평 1편</span></div>' +
         '<a class="link" href="https://bullcow1004.tistory.com" target="_blank" rel="noopener">' +
           '<span class="le" aria-hidden="true">✎</span>' +
           '<span><b>bullcow1004.tistory.com</b><small>티스토리 블로그 · 전체 글 보기</small></span>' +
@@ -1520,6 +1521,11 @@ body.locked{overflow:hidden}
       '<section class="block">' +
         '<div class="block-head"><h3>네이버 블로그</h3><span class="hint">bestbulgom</span></div>' +
         '<div class="links">' +
+          '<a class="link" href="https://blog.naver.com/bestbulgom/224539807204" target="_blank" rel="noopener">' +
+            '<span class="le" aria-hidden="true">🛡️</span>' +
+            '<span><b>오늘의 보안 침해사고 소식 (2027-01-01) — 국내외 17건 총정리</b><small>공개 · blog.naver.com · 1/1</small></span>' +
+            '<span class="go" aria-hidden="true">↗</span>' +
+          '</a>' +
           '<a class="link" href="https://blog.naver.com/bestbulgom/224537783135" target="_blank" rel="noopener">' +
             '<span class="le" aria-hidden="true">🛡️</span>' +
             '<span><b>오늘의 보안 침해사고 소식 (2026-12-31) — 국내외 21건 총정리</b><small>공개 · blog.naver.com · 12/31</small></span>' +
@@ -1585,6 +1591,26 @@ body.locked{overflow:hidden}
       '<section class="block">' +
         '<div class="block-head"><h3>링크드인</h3><span class="hint">BongWoo Lee</span></div>' +
         '<div class="links">' +
+          '<a class="link" href="https://www.linkedin.com/feed/update/urn:li:share:7544671613183782912/" target="_blank" rel="noopener">' +
+            '<span class="le" aria-hidden="true">🎓</span>' +
+            '<span><b>ISO/IEC 42001:2023 AIMS 심사원·선임심사원 정식 시험 합격 — KAI인증원 합격증</b><small>전체 공개 게시 · linkedin.com · 1/1</small></span>' +
+            '<span class="go" aria-hidden="true">↗</span>' +
+          '</a>' +
+          '<a class="link" href="https://www.linkedin.com/feed/update/urn:li:share:7544639221882474496/" target="_blank" rel="noopener">' +
+            '<span class="le" aria-hidden="true">🎓</span>' +
+            '<span><b>ISO/IEC 42001:2023 AIMS 심사원 과정 수료 — KAI인증원 수료증</b><small>전체 공개 게시 · linkedin.com · 1/1</small></span>' +
+            '<span class="go" aria-hidden="true">↗</span>' +
+          '</a>' +
+          '<a class="link" href="https://www.linkedin.com/feed/update/urn:li:activity:7544564479607558144/" target="_blank" rel="noopener">' +
+            '<span class="le" aria-hidden="true">🛡️</span>' +
+            '<span><b>오늘의 보안 침해사고 소식 (2027-01-01) 2/2 — Zoho·37signals·Datadog·Crypto.com·Woolworths 등 17건</b><small>전체 공개 게시 · linkedin.com · 1/1</small></span>' +
+            '<span class="go" aria-hidden="true">↗</span>' +
+          '</a>' +
+          '<a class="link" href="https://www.linkedin.com/feed/update/urn:li:activity:7544564283674841088/" target="_blank" rel="noopener">' +
+            '<span class="le" aria-hidden="true">🛡️</span>' +
+            '<span><b>오늘의 보안 침해사고 소식 (2027-01-01) 1/2 — 경기도 장애인기회소득·hy·KFC코리아·볼보코리아·세아그룹 등 17건</b><small>전체 공개 게시 · linkedin.com · 1/1</small></span>' +
+            '<span class="go" aria-hidden="true">↗</span>' +
+          '</a>' +
           '<a class="link" href="https://www.linkedin.com/feed/update/urn:li:activity:7544170320967106560/" target="_blank" rel="noopener">' +
             '<span class="le" aria-hidden="true">🛡️</span>' +
             '<span><b>오늘의 보안 침해사고 소식 (12/31) 1/2 — RISS 55만 계정 유출·메디스태프·네오위즈 피망 등 21건</b><small>전체 공개 게시 · linkedin.com · 12/31</small></span>' +
@@ -1633,8 +1659,10 @@ body.locked{overflow:hidden}
         '</div>' +
       '</section>' +
       '<section class="block">' +
-        '<div class="block-head"><h3>프로토타입</h3><span class="hint">로컬 제작 · 12/24</span></div>' +
+        '<div class="block-head"><h3>프로토타입</h3><span class="hint">직접 제작 · 1/2 갱신</span></div>' +
         '<div class="rows">' +
+          '<div class="row"><span class="ri" aria-hidden="true">☁️</span><div><b>서울 Cloud Run AI 비서팀 단톡방·회의실 v4 배포<span class="st">2027-01-02 · 내부 운영</span></b>' +
+            '<p>Google Cloud 서울(asia-northeast3) wasabi-mini-gateway 리비전 v4. 6인 AI 비서 단톡방과 AI 회의실을 실시간 LLM으로 구동하고 DEMO·앵무새 응답을 걷어냈습니다. 내부 운영용이며 공개 URL·비밀번호는 공개하지 않습니다.</p></div></div>' +
           '<div class="row"><span class="ri" aria-hidden="true">🧪</span><div><b>Wasabi · Hanul Mini AI Gateway Phase 1 MVP v0.1<span class="st">로컬 검증 완료</span></b>' +
             '<p>FastAPI + LiteLLM + SQLite append-only 감사 로그 + PII 마스킹 5종. @gpt·@claude·@megacube·@pickle 4인 단톡방 콘솔. 로컬 제작·검증 완료이며 공개 URL은 아직 없습니다.</p></div></div>' +
           '<div class="row"><span class="ri" aria-hidden="true">📊</span><div><b>Proofpoint 제품군·경쟁사 비교 11장 한글 PPT<span class="st">내부 브리핑 초안</span></b>' +
@@ -2183,21 +2211,22 @@ body.locked{overflow:hidden}
   function shortName(name) { return String(name).replace(/\s*\(.*\)\s*$/, ''); }
 
   function previewStudio() {
-    return '<p class="hc-lead">티스토리 연재 9편 + 서평 1편, 네이버 블로그 보안 21건, AI교육투데이 기고 5건·인터뷰(#101·#107 공개), 링크드인 9건·3D 쇼케이스 2종과 Mini AI Gateway MVP·Proofpoint 비교 PPT까지 — 쓰고 나눈 것들입니다.</p>' +
+    return '<p class="hc-lead">티스토리 연재 10편 + 서평 1편, 네이버 블로그 보안 17건, AI교육투데이 기고 5건·인터뷰(#101·#107 공개), 링크드인 13건·3D 쇼케이스 2종과 ISO/IEC 42001 수료·합격, 서울 Cloud Run AI 비서팀 v4까지 — 쓰고 나눈 것들입니다.</p>' +
       '<ul class="hc-list">' +
-        pvItem('티스토리', 'AI·테크 연재 <b>7편</b> + 보안 <b>2편</b> + 『쿠버네티스 딥 다이브』 서평 <b>1편</b> · 12/31 보안 21건 <b>공개</b>') +
-        pvItem('네이버 블로그', '오늘의 보안 침해사고 소식 12/31 <b>21건</b> · <b>공개</b>') +
+        pvItem('티스토리', 'AI·테크 연재 <b>7편</b> + 보안 <b>3편</b> + 『쿠버네티스 딥 다이브』 서평 <b>1편</b> · 1/1 보안 17건 <b>공개</b>') +
+        pvItem('네이버 블로그', '오늘의 보안 침해사고 소식 1/1 <b>17건</b> · <b>공개</b>') +
         pvItem('기사', '#66 GPT-6.3 아스트라 · #81 엔비디아 칩 도난 <b>승인됨</b> · #89 Daughter · #101 출간기념 인터뷰 · #107 역사와 문명 인터뷰 <b>공개</b>') +
-        pvItem('링크드인', '와사비 Prisma AIRS · OpenAI Daughter · 보안 소식 9건·12건·10건·19건·21건(1/2·2/2) <b>공개</b>') +
-        pvItem('프로토타입', 'Mini AI Gateway MVP v0.1 <b>로컬 검증</b> · Proofpoint 비교 PPT <b>초안</b>') +
+        pvItem('링크드인', 'ISO/IEC 42001 수료·합격 소식 · 보안 소식 9건·12건·10건·19건·21건·17건(1/2·2/2) <b>공개</b>') +
+        pvItem('프로토타입', '서울 Cloud Run AI 비서팀 v4 <b>배포</b> · Mini AI Gateway MVP v0.1 · Proofpoint 비교 PPT <b>초안</b>') +
         pvItem('쇼케이스', '그랜드스트림 · H3C MegaCube 3D <b>오픈</b>') +
       '</ul>' +
       '<div class="hc-chips"><span class="hc-chip">bullcow1004.tistory.com</span><span class="hc-chip">aiedutoday.kr</span><span class="hc-chip">grandstream-wasabi</span><span class="hc-chip">h3c-megacube</span><span class="hc-chip p">Mini AI Gateway</span></div>';
   }
 
   function previewLab() {
-    return '<p class="hc-lead">AI지도사 4기 수강과 ISO 14001:2026 전환교육 수료 — 배운 것은 그날 바로 만들어 봅니다.</p>' +
+    return '<p class="hc-lead">AI지도사 4기 수강과 ISO 14001:2026 전환교육 수료, ISO/IEC 42001:2023 AIMS 심사원·선임심사원 합격 — 배운 것은 그날 바로 만들어 봅니다.</p>' +
       '<ul class="hc-list">' +
+        pvItem('1/1', 'ISO/IEC 42001:2023 AIMS 심사원 과정 수료·정식 시험 <b>합격</b>') +
         pvItem('12/11', 'ISO 14001:2026 전환교육 수료 <b>100점</b>') +
         pvItem('12/26', pvDD('2026-12-26') + ' AI윤리실천 위촉식 <em>경남지부장 위촉</em>') +
         pvItem('완료', 'Vibe Coders Jam · AutoRAG 컨퍼런스 · AI지도사 4기 보강') +
@@ -3016,17 +3045,17 @@ body.locked{overflow:hidden}
       return tex(c);
     }
 
-    /* 전면 관제월 — 01/01 일일 보안 침해사고 브리핑 (뽕순이·Muse)
+    /* 전면 관제월 — 01/02 일일 보안 침해사고 브리핑 (뽕순이·Muse)
        우선순위 P1~P4: CISA KEV 등재 · 실제 악용 · FIRST EPSS · NVD CVSS 로 판정
-       (검증 소스: CISA KEV 2026.12.31 · FIRST EPSS 2026-12-31 · NVD CVSS v3.1/v4.0) */
+       (검증 소스: CISA KEV 2026.12.31 · FIRST EPSS 2027-01-01 · NVD CVSS v3.1/v4.0 · Rocket.Chat 공지 2027-01-01 · Foxit 공지 2026-12-31) */
     var SECURITY_META = {
-      dt: '01/01 (금) · 05:45',
-      kevVer: '2026.12.31', kevCount: 1883, epssDate: '2026-12-31',
-      base: '기준 2027-01-01 05:45 KST · CISA KEV 2026.12.31 (1,883건) · FIRST EPSS 2026-12-31',
+      dt: '01/02 (토) · 05:20',
+      kevVer: '2026.12.31', kevCount: 1883, epssDate: '2027-01-01',
+      base: '기준 2027-01-02 05:20 KST · CISA KEV 2026.12.31 (1,883건) · FIRST EPSS 2027-01-01',
       rule: 'P1 즉시 = CISA KEV 등재 · 실제 악용(제로데이·침해 진행 중) · EPSS ≥ 50% & CVSS ≥ 7  |  P2 긴급 = EPSS ≥ 10% 또는 CVSS ≥ 9  |  P3 계획 = CVSS ≥ 7  |  P4 추적 = 그 외(정보 유출 사고·점검 권고 등, 미평가)',
       ruleShort: '우선순위 P1 즉시=KEV 등재·실제 악용·EPSS≥50%&CVSS≥7 │ P2 긴급=EPSS≥10%·CVSS≥9 │ P3 계획=CVSS≥7 │ P4 추적=그 외(미평가)',
-      foot: 'P1 1건(KEV 신규 12/31) · 검증 CVE 14건 · EPSS 0.4~99.99%',
-      src: '출처 연합뉴스 · 머니투데이 · 데일리시큐 · CISA KEV · Halo · NVD'
+      foot: 'P1 2건(Rocket.Chat 실제 악용·Foxit) · 검증 CVE 15건 · EPSS 0.45~99.99%',
+      src: '출처 연합뉴스 · Rocket.Chat · Foxit · The Hacker News · CISA KEV · NVD'
     };
     var SECURITY_LEVELS = {
       P1: { label: 'P1 즉시', c: '#FF6A5C' },
@@ -3036,52 +3065,59 @@ body.locked{overflow:hidden}
     };
     /* n 번호 · c 강조색 · tag 분류 · p 우선순위 · text 한 줄 제목 · sub 지표/사유 · act 조치 권고 · src 출처 */
     var SECURITY_NEWS = [
-      { n: '1', c: '#54C9A8', tag: '취약점', p: 'P1', text: 'HaloPSA 인증 우회(Halo2Shell) 실제 악용 · CVSS 9.8',
-        sub: 'CISA KEV 12-31 등재(기한 2027-01-03) · CVE-2026-160777 CVSS v3.1 9.8 / v4.0 9.3 · EPSS 1.45% · 자체 호스팅 공격 확인',
-        act: '자체 호스팅 HaloPSA를 2.250.115(안정)·2.264.9(베타) 이상으로 즉시 업데이트 — 업그레이드 전 IIS 로그·DB 백업, 패치해도 과거 침해는 남으니 Halo IoC로 점검. 미패치 서버는 인터넷·내부망에서 분리하고 오프라인 권고',
-        src: 'CISA KEV 2026.12.31 · Halo 보안 공지 · NVD CVSS v3.1/v4.0 · FIRST EPSS 2026-12-31 · Huntress' },
-      { n: '2', c: '#E2574C', tag: '국내', p: 'P4', text: 'KFC코리아·hy 임직원 개인정보 유출 · hy 약 2만4천 명',
-        sub: '정보 유출 사고(그룹웨어 계정 도용 12/26~28 · 전자서명 시스템 비정상 접근) · CVE 없음 · CVSS/EPSS 미평가',
-        act: 'KFC코리아는 임직원 성명·주민번호 일부·급여·퇴직급여·은행 계좌번호 유출, hy는 임직원·프레시 매니저 약 2만4천 명의 이름·사번·주소·휴대전화 등 유출 — KISA 신고·조사 중, 대상자는 비밀번호 변경과 스미싱·보이스피싱 주의',
-        src: '연합뉴스 2026-12-31' },
-      { n: '3', c: '#E2574C', tag: '국내', p: 'P4', text: '볼보자동차코리아 딜러관리시스템(DMS) 해킹 · 고객 정보 유출 가능성',
-        sub: '정보 유출(가능성) 사고 · 12/30 비인가 접근 · 이름·이메일·전화번호·성별·생년월일 · CVE 없음 · 미평가',
-        act: '회사가 12/31 고객에게 안내 문자를 보내고 유출 여부·범위를 조사 중 — 볼보·딜러사 사칭 전화·문자·이메일 주의, 출처 불분명한 링크·개인정보 요구에 응하지 말고 의심 연락은 고객지원센터에 신고',
-        src: '머니투데이 2026-12-31' },
-      { n: '4', c: '#E2574C', tag: '국내', p: 'P4', text: '세아그룹 보안 포털 해킹 · 계열사 임직원·퇴직자 정보 유출',
-        sub: '브이엔티지 시큐센터 침해 · 개발 서버 인증정보로 운영 서버 관리자 접근(12/24~25) · CVE 없음 · 미평가',
-        act: '재직자 회사명·부서·이름·이메일·악성메일 모의훈련 결과 유출(비밀번호·주민번호·금융정보 제외) — 훈련 결과와 소속 정보를 결합한 표적 피싱 주의, 기업은 개발·운영 서버 인증정보 분리와 인증키 교체',
-        src: '데일리시큐 2026-12-31' }
+      { n: '1', c: '#54C9A8', tag: '취약점', p: 'P1', text: 'Rocket.Chat Meteor 결함(CVE-2026-162163) 실제 악용 · CVSS 9.8',
+        sub: 'CISA KEV 미등재 · 1/1 실제 공격 확인 · CVSS v3.1 9.8 / v4.0 9.3 · EPSS 0.83% · 비인증 계정 탈취',
+        act: 'Rocket.Chat을 9.1.3·9.0.3·8.9.4·8.8.5·8.7.5·8.6.7·8.5.8 이상으로 즉시 업그레이드(우회법 없음) — 노출된 서버는 관리자 계정·최근 비밀번호 변경 확인, 권한 계정 비밀번호·2FA 초기화, 세션·개인 액세스 토큰 폐기',
+        src: 'Rocket.Chat 보안 공지 2027-01-01 (GHSA-c4hh-x6mf-88r9) · NVD CVSS v3.1/v4.0 · FIRST EPSS 2027-01-01' },
+      { n: '2', c: '#54C9A8', tag: '취약점', p: 'P1', text: 'Foxit Admin Console 교차 테넌트 인가 결함 악용 · Entra 비밀키 탈취',
+        sub: '실제 악용(12/30 핫픽스 후에도 탈취 비밀키로 로그인) · CVE 미부여 · 100개 테넌트서 591회 로그인(Huntress)',
+        act: 'Foxit 디렉터리 동기화 Entra 앱의 클라이언트 암호를 즉시 삭제(이전·대체 암호 포함), 서비스 주체 로그인 기록에서 149.88.98.71 접근 확인, 앱 권한·Azure 역할·Graph 활동 감사 — Foxit 확인 전까지 새 암호 생성·동기화 재개 금지',
+        src: 'Foxit 보안 공지 2026-12-31 · The Hacker News 2027-01-01 · Huntress · CSA 연구노트 2027-01-01' },
+      { n: '3', c: '#E2574C', tag: '국내', p: 'P4', text: '서울대 구글 메일 이용자 개인정보 유출 · 유지보수 업체 침해',
+        sub: '정보 유출 사고(12/30 15:11 유출 · 1/1 공지) · 이름·이메일·소속·학생·교직원 구분 · CVE 없음 · 미평가',
+        act: '서울대는 공격자 IP·유출 경로 차단 후 구글 메일 2단계 인증 설정과 교수·학회·금융기관 사칭 메일 주의 당부 — 연세대·경희대·연세대 미래캠퍼스까지 대학 연쇄 침해로 교육부가 380여 개 대학에 해외 IP 접속 제한 긴급 권고',
+        src: '연합뉴스 2027-01-01 · 보안뉴스 2027-01-01 · 데일리시큐 2027-01-01' },
+      { n: '4', c: '#E2574C', tag: '해외', p: 'P4', text: '리투아니아 전자정부 게이트웨이 해킹 · 290만 명 정보 유출',
+        sub: '정보 유출 사고(12/31 침해 · 1/1 발표) · 이름·생년월일·개인식별번호·법인 정보 · 30분 자동화 공격 의심 · CVE 없음 · 미평가',
+        act: '리투아니아 지질조사국 네트워크를 경유해 전자정부 로그인 관문(VIISP) 접속 — 당국은 이 정보만으로 계좌·전자정부 로그인이 불가하다며 기관 사칭 사기·피싱 주의 당부. 리투아니아 서비스 이용자는 의심 연락에 응하지 말고 공식 채널로 확인',
+        src: 'Cybernews 2027-01-01 · 리투아니아 VSSA 2027-01-01 · The Hacker News 2027-01-01' }
     ];
-    /* CISA KEV 등재 확인(2023~2026) — 2026-12-31 KEV 신규 HaloPSA 포함 · NVD CVSS · FIRST EPSS 2026-12-31 — 검증된 KEV 등재 CVE + PaperCut 12/29 공지 CVE */
+    /* CISA KEV 등재 확인(2023~2026) — 2026-12-31 KEV 신규 HaloPSA 포함 · NVD CVSS · FIRST EPSS 2027-01-01 — 검증된 KEV 등재 CVE + 실제 악용 Rocket.Chat + PaperCut 12/29 공지 CVE */
     var SECURITY_CVES = [
-      { id: 'CVE-2026-160777', p: 'P1', cvss: '9.8', epss: '1.45%', kev: '2026-12-31', due: '2027-01-03', ransom: false,
+      { id: 'CVE-2026-162163', p: 'P1', cvss: '9.8', epss: '0.83%', kev: null, due: null, ransom: false,
+        note: 'Rocket.Chat 보안 공지 2027-01-01(GHSA-c4hh-x6mf-88r9) · 실제 악용 확인 · CISA KEV 미등재 · NVD v4.0 9.3 / v3.1 9.1(공지 9.8)',
+        name: 'Rocket.Chat (Meteor) · 프로토타입 오염으로 비인증 계정 탈취 (CWE-640) — 9.1.3·9.0.3·8.9.4·8.8.5·8.7.5·8.6.7·8.5.8 수정' },
+      { id: 'CVE-2026-160777', p: 'P1', cvss: '9.8', epss: '8.55%', kev: '2026-12-31', due: '2027-01-03', ransom: false,
         name: 'HaloPSA · 인증 우회(Halo2Shell) — 익명 /api/Tickets Slack 가져오기 플래그로 SQL 실행·관리자 API 키 발급 (CWE-288) · 2.250.115·2.264.9 수정' },
-      { id: 'CVE-2026-81578', p: 'P1', cvss: '9.8', epss: '84.4%', kev: '2026-08-31', due: '2026-09-14', ransom: false,
+      { id: 'CVE-2026-81578', p: 'P1', cvss: '9.8', epss: '84.42%', kev: '2026-08-31', due: '2026-09-14', ransom: false,
         name: 'PaperCut NG/MF · 핵심 기능 인증 누락 (Missing Authentication for Critical Function)' },
-      { id: 'CVE-2026-82078', p: 'P1', cvss: '9.1', epss: '61.0%', kev: '2026-08-31', due: '2026-09-14', ransom: false,
+      { id: 'CVE-2026-82078', p: 'P1', cvss: '9.1', epss: '61.02%', kev: '2026-08-31', due: '2026-09-14', ransom: false,
         name: 'PaperCut NG/MF · 안전하지 않은 리플렉션 (Unsafe Reflection)' },
-      { id: 'CVE-2023-27351', p: 'P1', cvss: '7.5', epss: '78.1%', kev: '2026-04-20', due: '2026-05-04', ransom: true,
+      { id: 'CVE-2023-27351', p: 'P1', cvss: '7.5', epss: '78.05%', kev: '2026-04-20', due: '2026-05-04', ransom: true,
         name: 'PaperCut NG/MF · 부적절한 인증 (Improper Authentication)' },
-      { id: 'CVE-2023-2533', p: 'P1', cvss: '8.8', epss: '28.8%', kev: '2025-07-28', due: '2025-08-18', ransom: false,
+      { id: 'CVE-2023-2533', p: 'P1', cvss: '8.8', epss: '28.83%', kev: '2025-07-28', due: '2025-08-18', ransom: false,
         name: 'PaperCut NG/MF · 교차 사이트 요청 위조 (CSRF)' },
       { id: 'CVE-2023-27350', p: 'P1', cvss: '9.8', epss: '99.99%', kev: '2023-04-21', due: '2023-05-12', ransom: true,
         name: 'PaperCut MF/NG · 부적절한 접근 제어 (Improper Access Control)' },
-      { id: 'CVE-2026-94182', p: 'P1', cvss: '9.8', epss: '0.76%', kev: '2026-12-30', due: '2027-01-02', ransom: false,
+      { id: 'CVE-2026-94182', p: 'P1', cvss: '9.8', epss: '1.69%', kev: '2026-12-30', due: '2027-01-02', ransom: false,
         name: 'PaperCut NG/MF · Release Station XML-RPC 약한 인증 (CWE-1390) — 26.0.8·25.0.15 수정' },
-      { id: 'CVE-2026-160619', p: 'P1', cvss: '9.2', v4: true, epss: '1.48%', kev: '2026-12-30', due: '2027-01-02', ransom: false,
+      { id: 'CVE-2026-160619', p: 'P1', cvss: '9.2', v4: true, epss: '3.89%', kev: '2026-12-30', due: '2027-01-02', ransom: false,
         name: 'PaperCut MF · Java 역직렬화 원격 코드 실행 (CWE-502) — 12/29 공지, 26.0.8·25.0.15 수정' },
-      { id: 'CVE-2026-160616', p: 'P1', cvss: '7.1', v4: true, epss: '0.54%', kev: '2026-12-30', due: '2027-01-13', ransom: false,
+      { id: 'CVE-2026-160616', p: 'P1', cvss: '7.1', v4: true, epss: '0.98%', kev: '2026-12-30', due: '2027-01-13', ransom: false,
         name: 'PaperCut MF/NG · 비권한 사용자의 설정 변경 가능 (CWE-1220)' },
-      { id: 'CVE-2026-160618', p: 'P1', cvss: '5.9', v4: true, epss: '0.61%', kev: '2026-12-30', due: '2027-01-13', ransom: false,
+      { id: 'CVE-2026-160618', p: 'P1', cvss: '5.9', v4: true, epss: '1.02%', kev: '2026-12-30', due: '2027-01-13', ransom: false,
         name: 'PaperCut MF · 스캔 저장 경로 검증 미흡 (CWE-73)' },
       { id: 'CVE-2026-160620', p: 'P2', cvss: '9.2', v4: true, epss: '1.00%', kev: null, due: null, ransom: false,
+        note: 'PaperCut 보안 공지 2026-12-29 · 26.0.8·25.0.15에서 수정 · CISA KEV 미등재',
         name: 'PaperCut MF/NG · 유니코드 정규화 권한 상승 (CWE-176) — Anthropic Threats 팀 협력 발견' },
       { id: 'CVE-2026-160621', p: 'P3', cvss: '7.5', v4: true, epss: '0.84%', kev: null, due: null, ransom: false,
+        note: 'PaperCut 보안 공지 2026-12-29 · 26.0.8·25.0.15에서 수정 · CISA KEV 미등재',
         name: 'PaperCut MF · 카드번호 변환 스크립트 제한 미흡 (CWE-453)' },
       { id: 'CVE-2026-160617', p: 'P3', cvss: '7.1', v4: true, epss: '0.61%', kev: null, due: null, ransom: false,
+        note: 'PaperCut 보안 공지 2026-12-29 · 26.0.8·25.0.15에서 수정 · CISA KEV 미등재',
         name: 'PaperCut MF · 민감 설정 노출 (CWE-184)' },
       { id: 'CVE-2026-150054', p: 'P4', cvss: '6.3', v4: true, epss: '0.45%', kev: null, due: null, ransom: false,
+        note: 'PaperCut 보안 공지 2026-12-29 · 26.0.8·25.0.15에서 수정 · CISA KEV 미등재',
         name: 'PaperCut MF/NG · 안전하지 않은 토큰 생성 (CWE-341)' }
     ];
     function secLevel(p) { return SECURITY_LEVELS[p] || SECURITY_LEVELS.P4; }
@@ -4577,9 +4613,10 @@ body.locked{overflow:hidden}
         });
         if (SECURITY_CVES && SECURITY_CVES.length) {
           var p1 = SECURITY_CVES.filter(function (cv) { return cv.p === 'P1'; }).length;
+          var kp1 = SECURITY_CVES.filter(function (cv) { return cv.p === 'P1' && cv.kev; }).length;
           var chip = document.createElement('span');
           chip.className = 'sbsum-chip cve';
-          chip.textContent = '검증 CVE ' + SECURITY_CVES.length + '건 · P1 ' + p1 + '건(KEV 등재)';
+          chip.textContent = '검증 CVE ' + SECURITY_CVES.length + '건 · P1 ' + p1 + '건(KEV ' + kp1 + '·실제 악용 ' + (p1 - kp1) + ')';
           sbSumChips.appendChild(chip);
         }
       }
@@ -4601,12 +4638,12 @@ body.locked{overflow:hidden}
         r1.appendChild(pb); r1.appendChild(id); r1.appendChild(val);
         var nm = document.createElement('div'); nm.className = 'sbk-name'; nm.textContent = cv.name;
         var sb = document.createElement('div'); sb.className = 'sbk-sub';
-        sb.textContent = cv.kev ? ('CISA KEV ' + cv.kev + ' 등재 · 기한 ' + cv.due + ' · 랜섬웨어 악용 ' + (cv.ransom ? '확인' : '불명')) : 'PaperCut 보안 공지 2026-12-29 · 26.0.8·25.0.15에서 수정 · CISA KEV 미등재';
+        sb.textContent = cv.kev ? ('CISA KEV ' + cv.kev + ' 등재 · 기한 ' + cv.due + ' · 랜섬웨어 악용 ' + (cv.ransom ? '확인' : '불명')) : (cv.note || 'CISA KEV 미등재');
         li.appendChild(r1); li.appendChild(nm); li.appendChild(sb);
         sbKevList.appendChild(li);
       });
-      if (sbKevSrc) { var kevN = list.filter(function (cv) { return !!cv.kev; }).length; sbKevSrc.textContent = '데이터 — CISA KEV 카탈로그 ' + SECURITY_META.kevVer + ' (' + SECURITY_META.kevCount.toLocaleString('en-US') + '건) · NVD CVSS · FIRST EPSS ' + SECURITY_META.epssDate + ' · KEV 등재 P1 ' + kevN + '건(12/31 신규 1건) + 12/29 공지 ' + (list.length - kevN) + '건'; }
-      if (sbKevNote) sbKevNote.textContent = 'KEV 신규 — 2026-12-31 CISA KEV에 HaloPSA CVE-2026-160777(인증 우회 Halo2Shell, 기한 2027-01-03)이 추가됐습니다. 자체 호스팅 HaloPSA를 2.250.115 · 2.264.9 이상으로 업데이트하고 과거 침해 여부를 IoC로 점검. PaperCut NG/MF 4건(CVE-2026-94182 · 160619 · 160616 · 160618)은 12-30 등재분으로 26.0.8 · 25.0.15 업그레이드. (출처: CISA KEV 2026.12.31 · Halo 보안 공지 · PaperCut 보안 공지 2026-12-29)';
+      if (sbKevSrc) { var kevN = list.filter(function (cv) { return !!cv.kev; }).length; sbKevSrc.textContent = '데이터 — CISA KEV 카탈로그 ' + SECURITY_META.kevVer + ' (' + SECURITY_META.kevCount.toLocaleString('en-US') + '건) · NVD CVSS · FIRST EPSS ' + SECURITY_META.epssDate + ' · KEV 등재 P1 ' + kevN + '건(12/31 신규 1건) + 비KEV ' + (list.length - kevN) + '건(Rocket.Chat 실제 악용·PaperCut 12/29 공지)'; }
+      if (sbKevNote) sbKevNote.textContent = 'KEV 변동 없음 — CISA KEV 최신은 2026-12-31(1,883건)이며 마지막 신규는 HaloPSA CVE-2026-160777(인증 우회 Halo2Shell, 기한 2027-01-03)입니다. Rocket.Chat CVE-2026-162163은 2027-01-01 실제 악용이 확인돼 P1로 올렸으나 아직 KEV 미등재입니다. (출처: CISA KEV 2026.12.31 · Rocket.Chat 보안 공지 2027-01-01 · Foxit 보안 공지 2026-12-31)';
     }
     function openSecBoard() {
       if (!sbSheet || !sbBack || !sbSheet.hidden) return;
