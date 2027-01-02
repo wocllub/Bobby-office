@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 에이전트 업무효율화 대시보드 · 교육용 모의 데이터</title>
+<style>
+:root{
+  --bg:#060D19; --bg-glow1:rgba(20,184,166,.10); --bg-glow2:rgba(56,189,248,.08);
+  --panel:#0D1B2E; --panel2:#102238; --panel-hi:#152C46;
+  --border:#1D3450; --border-soft:#16293F;
+  --text:#E8F0FA; --muted:#8CA3BE; --faint:#627B98;
+  --mint:#14B8A6; --mint-soft:rgba(20,184,166,.14); --mint-ink:#5EEAD4;
+  --amber:#F59E0B; --amber-soft:rgba(245,158,11,.15); --amber-ink:#FCD34D;
+  --coral:#FB7185; --coral-soft:rgba(251,113,133,.15); --coral-ink:#FDA4AF;
+  --emerald:#10B981; --emerald-soft:rgba(16,185,129,.15); --emerald-ink:#6EE7B7;
+  --sky:#38BDF8; --sky-soft:rgba(56,189,248,.14); --sky-ink:#7DD3FC;
+  --slate:#64748B; --slate-soft:rgba(148,163,184,.16); --slate-ink:#A8B8CC;
+  --grid:#1A2E46; --track:#1A2E46; --row-hover:rgba(56,189,248,.07);
+  --shadow:0 18px 44px rgba(0,0,0,.38); --radius:16px;
+  --manual:#7C8DA5; --donut-완료:#10B981; --donut-진행중:#38BDF8; --donut-승인대기:#F59E0B; --donut-대기:#64748B; --donut-실패지연:#FB7185;
+}
+html[data-theme="light"]{
+  --bg:#EDF3F8; --bg-glow1:rgba(20,184,166,.12); --bg-glow2:rgba(56,189,248,.10);
+  --panel:#FFFFFF; --panel2:#F4F8FB; --panel-hi:#E9F1F7;
+  --border:#D3E0EB; --border-soft:#E3ECF4;
+  --text:#0F1F33; --muted:#5A7089; --faint:#7D92A8;
+  --mint:#0D9488; --mint-soft:rgba(13,148,136,.10); --mint-ink:#0F766E;
+  --amber:#D97706; --amber-soft:rgba(217,119,6,.12); --amber-ink:#B45309;
+  --coral:#E11D48; --coral-soft:rgba(225,29,72,.10); --coral-ink:#BE123C;
+  --emerald:#059669; --emerald-soft:rgba(5,150,105,.11); --emerald-ink:#047857;
+  --sky:#0284C7; --sky-soft:rgba(2,132,199,.10); --sky-ink:#0369A1;
+  --slate:#64748B; --slate-soft:rgba(100,116,139,.13); --slate-ink:#475569;
+  --grid:#DCE7F0; --track:#E3ECF4; --row-hover:rgba(2,132,199,.05);
+  --shadow:0 14px 34px rgba(15,40,70,.10);
+  --manual:#94A3B8; --donut-완료:#059669; --donut-진행중:#0284C7; --donut-승인대기:#D97706; --donut-대기:#94A3B8; --donut-실패지연:#E11D48;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1100px 520px at 8% -10%, var(--bg-glow1), transparent 60%),
+    radial-gradient(900px 480px at 100% 0%, var(--bg-glow2), transparent 55%),
+    var(--bg);
+  color:var(--text); min-height:100vh;
+  font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:14px; line-height:1.45; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1560px;margin:0 auto;padding:26px 32px 30px}
+button{font-family:inherit;cursor:pointer}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+/* ───── header ───── */
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(140deg,var(--mint),#0E7490);box-shadow:0 8px 22px rgba(20,184,166,.35)}
+.logo svg{width:26px;height:26px}
+.eyebrow{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--mint-ink);margin-bottom:3px}
+h1{font-size:26px;line-height:1.2;margin:0;letter-spacing:-.02em;font-weight:800}
+h1 span{color:var(--mint-ink)}
+.top-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:700;
+  border:1px solid var(--border);background:var(--panel);color:var(--muted)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 3px var(--emerald-soft)}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:10px;font-size:12.5px;font-weight:700;
+  border:1px solid var(--border);background:var(--panel2);color:var(--text);transition:.15s}
+.btn:hover{border-color:var(--mint);color:var(--mint-ink)}
+.btn.primary{background:linear-gradient(135deg,var(--mint),#0D9488);color:#fff;border-color:transparent}
+.btn.primary:hover{color:#fff;filter:brightness(1.08)}
+.btn.ghost{background:transparent}
+
+/* ───── alert banner ───── */
+.alerts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-radius:14px;margin-bottom:16px;
+  background:linear-gradient(90deg,var(--panel2),var(--panel));border:1px solid var(--border)}
+.alerts-label{font-size:11.5px;letter-spacing:.08em;font-weight:800;color:var(--muted);margin-right:4px;display:inline-flex;align-items:center;gap:7px}
+.alerts-label .pulse{width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px var(--coral-soft)}
+.alert-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;font-size:13.5px;font-weight:700;border:1px solid transparent;transition:.15s;background:var(--panel-hi);color:var(--text)}
+.alert-chip b{font-size:16.5px;font-variant-numeric:tabular-nums}
+.alert-chip.amber{color:var(--amber-ink);border-color:rgba(245,158,11,.4);background:var(--amber-soft)}
+.alert-chip.coral{color:var(--coral-ink);border-color:rgba(251,113,133,.4);background:var(--coral-soft)}
+.alert-chip.rose{color:var(--coral-ink);border-color:rgba(251,113,133,.28);background:var(--coral-soft)}
+.alert-chip:hover{filter:brightness(1.15)}
+.alert-chip.active{outline:2px solid currentColor;outline-offset:1px}
+.alert-clear{padding:7px 12px;border-radius:9px;border:1px dashed var(--border);background:transparent;color:var(--muted);font-size:12.5px;font-weight:700}
+.alert-clear:hover{color:var(--coral-ink);border-color:var(--coral)}
+.alerts-note{margin-left:auto;font-size:11.5px;color:var(--faint)}
+
+/* ───── csv panel ───── */
+.csv-panel{margin-bottom:16px;border:1px solid var(--border);border-radius:14px;background:var(--panel);overflow:hidden}
+.csv-panel[hidden]{display:none}
+.csv-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;background:var(--panel2);border-bottom:1px solid var(--border-soft)}
+.csv-head b{font-size:14px}
+.csv-head span{font-size:12px;color:var(--muted)}
+.csv-body{padding:14px 16px 16px;display:grid;gap:10px}
+textarea#csvText{width:100%;min-height:104px;resize:vertical;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);padding:10px 12px;font-size:12px;line-height:1.5;font-family:ui-monospace,Consolas,"Noto Sans Mono CJK KR",monospace}
+textarea#csvText:focus{outline:none;border-color:var(--mint)}
+.csv-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.file-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:10px;border:1px solid var(--border);background:var(--panel2);font-size:12.5px;font-weight:700;color:var(--text)}
+.file-btn:hover{border-color:var(--mint);color:var(--mint-ink)}
+.file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.csv-msg{font-size:12.5px;font-weight:700;color:var(--mint-ink)}
+.csv-msg.err{color:var(--coral-ink)}
+
+/* ───── KPI cards ───── */
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:16px}
+.kpi{position:relative;padding:16px 17px 15px;border-radius:var(--radius);background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent,var(--mint))}
+.kpi-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.kpi-label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.01em}
+.kpi-ico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--accent-soft,var(--mint-soft));color:var(--accent,var(--mint))}
+.kpi-ico svg{width:16px;height:16px}
+.kpi-value{display:flex;align-items:baseline;gap:4px;line-height:1;margin-bottom:7px}
+.kpi-value b{font-size:33px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi-value small{font-size:14px;font-weight:700;color:var(--muted)}
+.kpi-value em{font-style:normal;font-size:12.5px;font-weight:800;margin-left:5px;padding:3px 7px;border-radius:7px;background:var(--accent-soft);color:var(--accent)}
+.kpi-sub{font-size:11.5px;color:var(--muted);line-height:1.35;min-height:31px}
+.kpi-bar{height:5px;border-radius:99px;background:var(--track);overflow:hidden;margin-top:9px}
+.kpi-bar i{display:block;height:100%;border-radius:99px;background:var(--accent,var(--mint))}
+.k-manual{--accent:var(--sky);--accent-soft:var(--sky-soft)}
+.k-rate{--accent:var(--emerald);--accent-soft:var(--emerald-soft)}
+.k-approval{--accent:var(--amber);--accent-soft:var(--amber-soft)}
+.k-error{--accent:var(--coral);--accent-soft:var(--coral-soft)}
+.k-review{--accent:#A78BFA;--accent-soft:rgba(167,139,250,.16)}
+html[data-theme="light"] .k-review{--accent:#7C3AED;--accent-soft:rgba(124,58,237,.10)}
+.k-saved{--accent:var(--mint);--accent-soft:var(--mint-soft)}
+
+/* ───── charts ───── */
+.charts{display:grid;grid-template-columns:486px 1fr;gap:16px;margin-bottom:16px}
+.panel{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px 14px}
+.panel-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+.panel-title h2{font-size:15px;margin:0;font-weight:800;letter-spacing:-.01em}
+.panel-title span{font-size:11.5px;color:var(--faint)}
+.donut-flex{display:flex;align-items:center;gap:14px}
+.donut-box{position:relative;width:236px;height:236px;flex:0 0 auto}
+.donut-box svg{width:100%;height:100%;display:block}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.donut-center b{font-size:34px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.donut-center span{font-size:11.5px;color:var(--muted);font-weight:700;margin-top:4px}
+.legend{flex:1;display:grid;gap:10px;min-width:0}
+.legend-item{display:grid;grid-template-columns:10px 1fr auto auto;gap:8px;align-items:center;font-size:13px}
+.legend-item .sw{width:10px;height:10px;border-radius:3px}
+.legend-item .nm{color:var(--muted);white-space:nowrap}
+.legend-item .ct{font-weight:700;color:var(--text);text-align:right;font-variant-numeric:tabular-nums;min-width:38px}
+.legend-item .pc{color:var(--faint);text-align:right;font-variant-numeric:tabular-nums;min-width:46px}
+.bars-box{width:100%}
+.bars-box svg{width:100%;height:auto;display:block}
+.chart-legend{display:flex;gap:16px;flex-wrap:wrap;margin:2px 0 2px;font-size:11.5px;color:var(--muted)}
+.chart-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* ───── table panel ───── */
+.table-panel{padding:14px 16px 8px}
+.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:11px}
+.toolbar .grow{flex:1}
+select.sel,input.search{height:36px;border-radius:10px;border:1px solid var(--border);background:var(--panel-hi);color:var(--text);padding:0 12px;font-size:13px;font-family:inherit;font-weight:600}
+select.sel{padding-right:28px;min-width:118px}
+input.search{min-width:230px;font-weight:500}
+input.search::placeholder{color:var(--faint)}
+select.sel:focus,input.search:focus{outline:none;border-color:var(--mint)}
+.count{font-size:12.5px;color:var(--muted);font-weight:700;white-space:nowrap}
+.count b{color:var(--mint-ink)}
+.table-scroll{overflow-x:auto;border:1px solid var(--border-soft);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:12.8px;min-width:1180px}
+thead th{position:sticky;top:0;background:var(--panel-hi);color:var(--muted);text-align:left;font-size:11.5px;font-weight:800;letter-spacing:.03em;padding:10px 10px;border-bottom:1px solid var(--border);white-space:nowrap}
+thead th.r{text-align:right}
+tbody td{padding:9px 10px;border-bottom:1px solid var(--border-soft);vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--row-hover)}
+td.id{font-weight:800;color:var(--mint-ink);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:12.3px}
+td.task{font-weight:700;min-width:170px}
+td.res{color:var(--muted);font-size:12.2px;min-width:190px}
+td.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.r b{font-weight:700}
+td.r small{color:var(--faint);font-size:10.5px;margin-left:2px}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap;border:1px solid transparent}
+.tag .d{width:6px;height:6px;border-radius:50%;background:currentColor}
+.st-done{color:var(--emerald-ink);background:var(--emerald-soft);border-color:rgba(16,185,129,.3)}
+.st-run{color:var(--sky-ink);background:var(--sky-soft);border-color:rgba(56,189,248,.3)}
+.st-wait{color:var(--amber-ink);background:var(--amber-soft);border-color:rgba(245,158,11,.35)}
+.st-idle{color:var(--slate-ink);background:var(--slate-soft);border-color:rgba(148,163,184,.25)}
+.st-fail{color:var(--coral-ink);background:var(--coral-soft);border-color:rgba(251,113,133,.35)}
+.flag{display:inline-flex;min-width:24px;justify-content:center;padding:2px 7px;border-radius:6px;font-size:11.5px;font-weight:800}
+.flag.y{color:var(--coral-ink);background:var(--coral-soft)}
+.flag.y.amber{color:var(--amber-ink);background:var(--amber-soft)}
+.flag.n{color:var(--faint);background:var(--slate-soft);font-weight:600}
+.empty{padding:34px 10px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--text);margin-bottom:6px;font-size:14px}
+.empty button{margin-top:10px}
+
+/* ───── footer ───── */
+.foot{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:14px;padding:0 4px}
+.fbadge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--panel);font-size:11.7px;font-weight:700;color:var(--muted)}
+.fbadge.ok{color:var(--emerald-ink);border-color:rgba(16,185,129,.35);background:var(--emerald-soft)}
+.foot .sp{flex:1}
+.toast{position:fixed;right:24px;bottom:24px;padding:12px 16px;border-radius:12px;background:var(--panel-hi);border:1px solid var(--mint);color:var(--text);font-size:13px;font-weight:700;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;max-width:420px;z-index:9}
+.toast.show{opacity:1;transform:none}
+.toast.err{border-color:var(--coral)}
+@media (max-width:1280px){
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .charts{grid-template-columns:1fr}
+  .legend{max-width:440px}
+}
+@media (max-width:760px){
+  .wrap{padding:18px 14px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  h1{font-size:21px;word-break:keep-all}
+  .eyebrow{font-size:10px;letter-spacing:.06em}
+  .donut-flex{flex-direction:column;align-items:stretch;gap:14px}
+  .donut-box{width:208px;height:208px;margin:0 auto}
+  .legend{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="2" fill="#fff"/><rect x="13" y="3" width="8" height="8" rx="2" fill="#fff" opacity=".55"/><rect x="3" y="13" width="8" height="8" rx="2" fill="#fff" opacity=".55"/><rect x="13" y="13" width="8" height="8" rx="2" fill="#fff"/></svg>
+      </div>
+      <div>
+        <div class="eyebrow">AI AGENT OPERATIONS DASHBOARD · 2027-01-17</div>
+        <h1>AI 에이전트 <span>업무효율화</span> 대시보드</h1>
+      </div>
+    </div>
+    <div class="top-right">
+      <span class="pill" id="datasetPill"><span class="dot"></span>교육용 모의 데이터 <b class="num" id="pillCount">15</b>건</span>
+      <button class="btn" id="csvToggle" aria-expanded="false" aria-controls="csvPanel">CSV 불러오기</button>
+      <button class="btn" id="exportBtn" title="현재 데이터를 CSV로 내려받기">CSV 내보내기</button>
+      <button class="btn" id="themeBtn" aria-label="라이트/다크 전환">◐ 라이트</button>
+    </div>
+  </header>
+
+  <!-- ALERT BANNER -->
+  <section class="alerts" aria-label="병목·리스크 알림">
+    <span class="alerts-label"><span class="pulse"></span>병목 · 리스크 알림</span>
+    <button class="alert-chip amber" data-quick="approval" title="상태가 승인대기인 로그만 표시">승인대기 <b class="num" id="alApproval">2</b>건</button>
+    <button class="alert-chip coral" data-quick="error" title="오류여부 Y인 로그만 표시">오류 <b class="num" id="alError">3</b>건</button>
+    <button class="alert-chip rose" data-quick="delay" title="상태가 실패/지연인 로그만 표시">지연·기한초과 <b class="num" id="alDelay">2</b>건</button>
+    <button class="alert-clear" id="clearQuick" hidden>✕ 필터 해제</button>
+    <span class="alerts-note">배지를 누르면 해당 로그만 표에 표시됩니다</span>
+  </section>
+
+  <!-- CSV PANEL -->
+  <section class="csv-panel" id="csvPanel" hidden aria-label="CSV로 데이터 갱신">
+    <div class="csv-head">
+      <b>CSV로 데이터 갱신</b>
+      <span>Google Sheets → 파일 → 다운로드 → 쉼표로 구분된 값(.csv) · UTF-8 · 첫 줄은 헤더(10열)</span>
+    </div>
+    <div class="csv-body">
+      <div class="csv-row">
+        <label class="file-btn">📂 CSV 파일 선택<input type="file" id="csvFile" accept=".csv,text/csv"></label>
+        <span style="font-size:12px;color:var(--faint)">또는 아래에 CSV 내용을 그대로 붙여넣으세요</span>
+      </div>
+      <textarea id="csvText" spellcheck="false" placeholder="ID,업무,에이전트,상태,기존수작업(분),AI처리(분),사람검토(분),오류여부,승인필요,근거/결과&#10;LOG-001,시장 동향 뉴스 3건 요약,조사,완료,30,4,6,N,N,공개 뉴스 3건 출처 링크 확인"></textarea>
+      <div class="csv-row">
+        <button class="btn primary" id="csvApply">CSV 적용 → 대시보드 갱신</button>
+        <button class="btn ghost" id="csvClose">닫기</button>
+        <span class="csv-msg" id="csvMsg"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- KPI CARDS -->
+  <section class="kpis" aria-label="핵심 KPI 6개">
+    <div class="kpi k-manual">
+      <div class="kpi-top"><span class="kpi-label">전체 작업</span><span class="kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span></div>
+      <div class="kpi-value"><b class="num" id="kpiTotal">15</b><small>건</small></div>
+      <div class="kpi-sub" id="kpiTotalSub">에이전트 5개 역할</div>
+      <div class="kpi-bar"><i id="barTotal" style="width:100%"></i></div>
+    </div>
+    <div class="kpi k-rate">
+      <div class="kpi-top"><span class="kpi-label">완료율</span><span class="kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="kpi-value"><b class="num" id="kpiRate">46.7</b><small>%</small></div>
+      <div class="kpi-sub" id="kpiRateSub">완료 7건 / 전체 15건</div>
+      <div class="kpi-bar"><i id="barRate" style="width:46.7%"></i></div>
+    </div>
+    <div class="kpi k-approval">
+      <div class="kpi-top"><span class="kpi-label">승인대기</span><span class="kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3h12M6 21h12M8 3c0 4 2 5.2 4 7 2-1.8 4-3 4-7M8 21c0-4 2-5.2 4-7 2 1.8 4 3 4 7" stroke-linecap="round"/></svg></span></div>
+      <div class="kpi-value"><b class="num" id="kpiApproval">2</b><small>건</small></div>
+      <div class="kpi-sub" id="kpiApprovalSub">승인 후 실행 · 승인필요 3건</div>
+      <div class="kpi-bar"><i id="barApproval" style="width:13%"></i></div>
+    </div>
+    <div class="kpi k-error">
+      <div class="kpi-top"><span class="kpi-label">오류 / 지연</span><span class="kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4l9.5 16h-19L12 4z" stroke-linejoin="round"/><path d="M12 10v4.5" stroke-linecap="round"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg></span></div>
+      <div class="kpi-value"><b class="num" id="kpiError">3</b><small>건</small></div>
+      <div class="kpi-sub" id="kpiErrorSub">오류 3 · 지연·기한초과 2</div>
+      <div class="kpi-bar"><i id="barError" style="width:20%"></i></div>
+    </div>
+    <div class="kpi k-review">
+      <div class="kpi-top"><span class="kpi-label">평균 검토시간</span><span class="kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.4 2" stroke-linecap="round"/></svg></span></div>
+      <div class="kpi-value"><b class="num" id="kpiReview">5.3</b><small>분</small></div>
+      <div class="kpi-sub" id="kpiReviewSub">AI 처리 68분 · 사람 검토 79분</div>
+      <div class="kpi-bar"><i id="barReview" style="width:35%"></i></div>
+    </div>
+    <div class="kpi k-saved">
+      <div class="kpi-top"><span class="kpi-label">순절감시간</span><span class="kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-6 4 4 8-8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7h6v6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="kpi-value"><b class="num" id="kpiSaved">343</b><small>분</small><em id="kpiRateChip">−70.0%</em></div>
+      <div class="kpi-sub" id="kpiSavedSub">절감률 70.0% · 완료 7건 기준 140분(63.6%)</div>
+      <div class="kpi-bar"><i id="barSaved" style="width:70%"></i></div>
+    </div>
+  </section>
+
+  <!-- CHARTS -->
+  <section class="charts">
+    <div class="panel">
+      <div class="panel-title"><h2>상태별 분포</h2><span>로그 15건 · 상태 5종</span></div>
+      <div class="donut-flex">
+        <div class="donut-box">
+          <svg id="donutSvg" viewBox="0 0 200 200" role="img" aria-label="상태별 분포 도넛 차트"></svg>
+          <div class="donut-center"><b class="num" id="donutTotal">15</b><span>전체 작업</span></div>
+        </div>
+        <div class="legend" id="donutLegend"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><h2>에이전트별 수작업 vs AI(처리+검토) 시간</h2><span>단위: 분</span></div>
+      <div class="chart-legend">
+        <span><i style="background:var(--manual)"></i>기존 수작업</span>
+        <span><i style="background:var(--mint)"></i>AI 처리</span>
+        <span><i style="background:var(--sky)"></i>사람 검토</span>
+      </div>
+      <div class="bars-box">
+        <svg id="barsSvg" viewBox="0 0 660 300" role="img" aria-label="에이전트별 수작업 대비 AI 처리·검토 시간 비교 막대 차트"></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOG TABLE -->
+  <section class="panel table-panel">
+    <div class="toolbar">
+      <h2 style="font-size:15px;margin:0;font-weight:800;margin-right:4px">업무 로그</h2>
+      <select class="sel" id="fAgent" aria-label="에이전트 필터"><option value="">에이전트 전체</option></select>
+      <select class="sel" id="fStatus" aria-label="상태 필터"><option value="">상태 전체</option></select>
+      <input class="search" id="fQuery" type="search" placeholder="업무 · 근거 · ID 검색" aria-label="키워드 검색">
+      <button class="btn ghost" id="resetBtn">초기화</button>
+      <span class="grow"></span>
+      <span class="count">표시 <b class="num" id="shownCount">15</b> / <span class="num" id="allCount">15</span>건 · KPI·차트는 전체 기준</span>
+    </div>
+    <div class="table-scroll">
+      <table id="logTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>업무</th>
+            <th>에이전트</th>
+            <th>상태</th>
+            <th class="r">기존 수작업<small style="font-weight:600;color:var(--faint)"> (분)</small></th>
+            <th class="r">AI 처리<small style="font-weight:600;color:var(--faint)"> (분)</small></th>
+            <th class="r">사람 검토<small style="font-weight:600;color:var(--faint)"> (분)</small></th>
+            <th style="text-align:center">오류</th>
+            <th style="text-align:center">승인</th>
+            <th>근거 / 결과</th>
+          </tr>
+        </thead>
+        <tbody id="logBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="foot">
+    <span class="fbadge ok">✔ 교육용 모의 데이터 · 개인정보 미포함</span>
+    <span class="fbadge">외부 라이브러리 0 · 오프라인 동작</span>
+    <span class="fbadge">순절감 = 기존수작업 − (AI처리 + 사람검토)</span>
+    <span class="fbadge">오류/지연 = 오류여부 Y ∪ 상태 실패/지연</span>
+    <span class="sp"></span>
+    <span class="fbadge" style="border-style:dashed">파일 하나로 동작 · 데이터는 브라우저 안에서만 계산</span>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ───────────────── 데이터: 교육용 모의 로그 15건 (Google Sheets Logs 탭과 100% 동일) ───────────────── */
+const RAW_ROWS = [["LOG-001", "시장 동향 뉴스 3건 요약", "조사", "완료", 30, 4, 6, "N", "N", "공개 뉴스 3건 출처 링크 확인"], ["LOG-002", "주간 뉴스레터 초안 작성", "작성", "완료", 40, 7, 8, "N", "N", "초안 1차본 저장 완료"], ["LOG-003", "초안 사실관계 검증", "검증", "완료", 25, 3, 10, "N", "N", "검증 4항목 통과·수정 1건"], ["LOG-004", "다음 주 교육 일정 정리", "일정", "완료", 20, 2, 3, "N", "N", "일정 3건 캘린더 반영"], ["LOG-005", "주간 업무 보고서 작성", "보고", "완료", 35, 5, 7, "N", "N", "요약 3줄·표 1장 완성"], ["LOG-006", "문의 5건 유형 분류", "조사", "완료", 25, 3, 5, "Y", "N", "분류 오류 1건 수정 후 완료"], ["LOG-007", "제안서 목차·요약 초안", "작성", "완료", 45, 8, 9, "N", "N", "목차 5개 장 구성 완료"], ["LOG-008", "계약 조건 요약 검토", "검증", "승인대기", 30, 4, 8, "N", "Y", "요약 완료·승인 후 발송"], ["LOG-009", "블로그 공개글 초안", "작성", "승인대기", 40, 6, 6, "N", "Y", "초안 완료·발행 승인 대기"], ["LOG-010", "행사 일정 후보 조사", "조사", "진행중", 30, 5, 2, "N", "N", "후보 12건 중 7건 수집"], ["LOG-011", "교육 자료 번역·정리", "작성", "진행중", 35, 6, 3, "N", "N", "2장 중 1장 정리 완료"], ["LOG-012", "주말 일정 충돌 점검", "일정", "진행중", 20, 2, 2, "N", "N", "충돌 1건 확인 중"], ["LOG-013", "월간 지표 데이터 취합", "보고", "대기", 50, 0, 0, "N", "N", "다음 주 착수 예정"], ["LOG-014", "뉴스레터 발송 결과 집계", "보고", "실패/지연", 25, 5, 4, "Y", "N", "집계 링크 오류·기한 초과"], ["LOG-015", "거래처 제안서 초안 작성", "작성", "실패/지연", 40, 8, 6, "Y", "Y", "마감 초과·민감정보 의심으로 중단"]];
+const STATUS_ORDER = ["완료","진행중","승인대기","대기","실패/지연"];
+const STATUS_CLASS = {"완료":"st-done","진행중":"st-run","승인대기":"st-wait","대기":"st-idle","실패/지연":"st-fail"};
+const STATUS_COLOR = {"완료":"var(--donut-완료)","진행중":"var(--donut-진행중)","승인대기":"var(--donut-승인대기)","대기":"var(--donut-대기)","실패/지연":"var(--donut-실패지연)"};
+const AGENT_ORDER = ["조사","작성","검증","일정","보고"];
+
+function fromRaw(r){ return {id:String(r[0]).trim(), task:String(r[1]).trim(), agent:String(r[2]).trim(), status:String(r[3]).trim(),
+  manual:Number(r[4])||0, ai:Number(r[5])||0, review:Number(r[6])||0, error:String(r[7]).trim().toUpperCase(), approval:String(r[8]).trim().toUpperCase(), result:String(r[9]).trim()}; }
+
+const state = { rows: RAW_ROWS.map(fromRaw),
+  filter: { agent:"", status:"", q:"", quick:null } };
+
+const $ = (id)=>document.getElementById(id);
+const el = (t,c,h)=>{const e=document.createElement(t); if(c)e.className=c; if(h!==undefined)e.innerHTML=h; return e;};
+const fmt = (n)=> (Math.round(n*10)/10).toLocaleString('ko-KR');
+
+/* ───────────────── 계산 ───────────────── */
+function computeMetrics(rows){
+  const total = rows.length;
+  const cnt = s => rows.filter(r=>r.status===s).length;
+  const done = cnt("완료");
+  const sum = k => rows.reduce((a,r)=>a+(Number(r[k])||0),0);
+  const manual = sum("manual"), ai = sum("ai"), review = sum("review");
+  const saved = manual - (ai + review);
+  const errIds = new Set(rows.filter(r=>r.error==="Y").map(r=>r.id));
+  const delayIds = new Set(rows.filter(r=>r.status==="실패/지연").map(r=>r.id));
+  const errDelay = new Set([...errIds, ...delayIds]).size;
+  const comp = rows.filter(r=>r.status==="완료");
+  const cm = comp.reduce((a,r)=>a+(+r.manual||0),0), ca = comp.reduce((a,r)=>a+(+r.ai||0),0), cr = comp.reduce((a,r)=>a+(+r.review||0),0);
+  const cSaved = cm - ca - cr;
+  const agents = [...new Set(rows.map(r=>r.agent))];
+  const byAgent = agents.map(a=>{
+    const rs = rows.filter(r=>r.agent===a);
+    return {agent:a, n:rs.length, manual:rs.reduce((x,r)=>x+(+r.manual||0),0), ai:rs.reduce((x,r)=>x+(+r.ai||0),0), review:rs.reduce((x,r)=>x+(+r.review||0),0)};
+  });
+  return { total, done, doneRate: total? done/total*100:0, approval: cnt("승인대기"), approvalFlag: rows.filter(r=>r.approval==="Y").length,
+    active: cnt("진행중"), waiting: cnt("대기"), delay: cnt("실패/지연"), errFlag: errIds.size, errDelay,
+    manual, ai, review, aiReview: ai+review, saved, rate: manual? saved/manual*100:0, avgReview: total? review/total:0,
+    doneManual: cm, doneAI: ca+cr, doneSaved: cSaved, doneSavedRate: cm? cSaved/cm*100:0, byAgent,
+    statusCounts: STATUS_ORDER.map(s=>({s, n:cnt(s)})) };
+}
+
+/* ───────────────── 렌더: 알림 배지 ───────────────── */
+function renderAlerts(rows, m){
+  $("alApproval").textContent = m.approval;
+  $("alError").textContent = m.errFlag;
+  $("alDelay").textContent = m.delay;
+  document.querySelectorAll(".alert-chip").forEach(b=>{
+    b.classList.toggle("active", state.filter.quick===b.dataset.quick);
+  });
+  $("clearQuick").hidden = !state.filter.quick;
+}
+
+/* ───────────────── 렌더: KPI 카드 ───────────────── */
+function renderKpis(m){
+  $("kpiTotal").textContent = fmt(m.total);
+  $("kpiTotalSub").textContent = "에이전트 " + m.byAgent.length + "개 역할 · 상태 5종";
+  $("kpiRate").textContent = m.doneRate.toFixed(1);
+  $("kpiRateSub").textContent = "완료 " + m.done + "건 / 전체 " + m.total + "건";
+  $("barRate").style.width = Math.min(100, m.doneRate) + "%";
+  $("kpiApproval").textContent = m.approval;
+  $("kpiApprovalSub").textContent = "승인 후 실행 · 승인필요 " + m.approvalFlag + "건";
+  $("barApproval").style.width = Math.min(100, m.total? m.approval/m.total*100 : 0) + "%";
+  $("kpiError").textContent = m.errDelay;
+  $("kpiErrorSub").textContent = "오류 " + m.errFlag + " · 지연·기한초과 " + m.delay;
+  $("barError").style.width = Math.min(100, m.total? m.errDelay/m.total*100 : 0) + "%";
+  $("kpiReview").textContent = m.avgReview.toFixed(1);
+  $("kpiReviewSub").textContent = "AI 처리 " + fmt(m.ai) + "분 · 사람 검토 " + fmt(m.review) + "분";
+  $("barReview").style.width = Math.min(100, m.manual ? (m.review/(m.manual||1))*100 : 0) + "%";
+  $("kpiSaved").textContent = fmt(m.saved);
+  $("kpiRateChip").textContent = (m.rate>=0?"−":"+") + Math.abs(m.rate).toFixed(1) + "%";
+  $("kpiSavedSub").textContent = "절감률 " + m.rate.toFixed(1) + "% · 완료 " + m.done + "건 기준 " + fmt(m.doneSaved) + "분(" + m.doneSavedRate.toFixed(1) + "%)";
+  $("barSaved").style.width = Math.max(0, Math.min(100, m.rate)) + "%";
+  $("pillCount").textContent = m.total;
+}
+
+/* ───────────────── 렌더: 도넛 ───────────────── */
+function renderDonut(m){
+  const svg = $("donutSvg"); const NS="http://www.w3.org/2000/svg";
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+  const cx=100, cy=100, r=70, sw=26, C=2*Math.PI*r;
+  const track = document.createElementNS(NS,"circle");
+  track.setAttribute("cx",cx); track.setAttribute("cy",cy); track.setAttribute("r",r);
+  track.setAttribute("fill","none"); track.setAttribute("stroke","var(--track)"); track.setAttribute("stroke-width",sw);
+  svg.appendChild(track);
+  let acc = 0;
+  const total = m.total || 1;
+  m.statusCounts.forEach(({s,n})=>{
+    if(!n) return;
+    const len = C * n/total;
+    const gap = Math.min(3, len*0.08);
+    const c = document.createElementNS(NS,"circle");
+    c.setAttribute("cx",cx); c.setAttribute("cy",cy); c.setAttribute("r",r);
+    c.setAttribute("fill","none"); c.setAttribute("stroke",STATUS_COLOR[s]||"var(--slate)");
+    c.setAttribute("stroke-width",sw); c.setAttribute("stroke-linecap","butt");
+    c.setAttribute("stroke-dasharray",(Math.max(0.5,len-gap))+" "+(C-Math.max(0.5,len-gap)));
+    c.setAttribute("stroke-dashoffset", -acc);
+    c.setAttribute("transform","rotate(-90 100 100)");
+    const t = document.createElementNS(NS,"title"); t.textContent = s+" "+n+"건 ("+(n/total*100).toFixed(1)+"%)";
+    c.appendChild(t); svg.appendChild(c); acc += len;
+  });
+  $("donutTotal").textContent = fmt(m.total);
+  const lg = $("donutLegend"); lg.innerHTML = "";
+  m.statusCounts.forEach(({s,n})=>{
+    const it = el("div","legend-item");
+    it.innerHTML = '<span class="sw" style="background:'+(STATUS_COLOR[s]||"var(--slate)")+'"></span><span class="nm">'+s+'</span><span class="ct">'+n+'건</span><span class="pc">'+(n/total*100).toFixed(1)+'%</span>';
+    lg.appendChild(it);
+  });
+}
+
+/* ───────────────── 렌더: 에이전트별 바 차트 ───────────────── */
+function renderBars(m){
+  const svg = $("barsSvg"); const NS="http://www.w3.org/2000/svg";
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+  const W=660, H=300, L=48, R=14, T=26, B=46;
+  const plotW = W-L-R, plotH = H-T-B, baseY = H-B;
+  const data = m.byAgent;
+  const rawMax = Math.max(10, ...data.map(d=>Math.max(d.manual, d.ai+d.review)));
+  const step = rawMax>150?50: rawMax>60?20:10;
+  const niceMax = Math.ceil(rawMax/step)*step;
+  const y = v => baseY - (v/niceMax)*plotH;
+  const add = (tag, attrs, text)=>{
+    const n = document.createElementNS(NS,tag);
+    Object.entries(attrs||{}).forEach(([k,v])=>n.setAttribute(k,v));
+    if(text!==undefined) n.textContent = text;
+    svg.appendChild(n); return n;
+  };
+  // grid + y ticks
+  for(let v=0; v<=niceMax; v+=step){
+    const yy = y(v);
+    add("line",{x1:L,x2:W-R,y1:yy,y2:yy,stroke:v===0?"var(--faint)":"var(--grid)","stroke-width":v===0?1:1,"stroke-dasharray":v===0?"":"3 4"});
+    add("text",{x:L-8,y:yy+4,"text-anchor":"end","font-size":"11","fill":"var(--faint)"}, String(v));
+  }
+  add("text",{x:L,y:14,"font-size":"11","fill":"var(--faint)"},"분");
+  const n = data.length || 1;
+  const gw = plotW/n, bw = 24, gap = 5;
+  data.forEach((d,i)=>{
+    const center = L + gw*i + gw/2;
+    const mx = center - bw - gap/2;
+    const ax = center + gap/2;
+    const mh = (d.manual/niceMax)*plotH, ah = (d.ai/niceMax)*plotH, rh = (d.review/niceMax)*plotH;
+    // manual bar
+    const r1 = add("rect",{x:mx,y:y(d.manual),width:bw,height:Math.max(1,mh),rx:4,fill:"var(--manual)",opacity:".75"});
+    r1.appendChild(Object.assign(document.createElementNS(NS,"title"),{textContent:d.agent+" 기존 수작업 "+d.manual+"분"}));
+    // AI stacked: review on top (drawn first from top), ai at bottom
+    const reviewRect = add("rect",{x:ax,y:y(d.ai+d.review),width:bw,height:Math.max(0,rh),rx:3,fill:"var(--sky)",opacity:".9"});
+    reviewRect.appendChild(Object.assign(document.createElementNS(NS,"title"),{textContent:d.agent+" 사람 검토 "+d.review+"분"}));
+    const aiRect = add("rect",{x:ax,y:y(d.ai),width:bw,height:Math.max(1,ah),rx:3,fill:"var(--mint)"});
+    aiRect.appendChild(Object.assign(document.createElementNS(NS,"title"),{textContent:d.agent+" AI 처리 "+d.ai+"분"}));
+    // labels
+    add("text",{x:mx+bw/2,y:y(d.manual)-6,"text-anchor":"middle","font-size":"11.5","font-weight":"700","fill":"var(--muted)"}, String(d.manual));
+    add("text",{x:ax+bw/2,y:y(d.ai+d.review)-6,"text-anchor":"middle","font-size":"11.5","font-weight":"800","fill":"var(--mint-ink)"}, String(d.ai+d.review));
+    // x labels
+    add("text",{x:center,y:baseY+20,"text-anchor":"middle","font-size":"12.5","font-weight":"800","fill":"var(--text)"}, d.agent);
+    add("text",{x:center,y:baseY+36,"text-anchor":"middle","font-size":"10.5","fill":"var(--faint)"}, d.n+"건");
+  });
+}
+
+/* ───────────────── 렌더: 표 ───────────────── */
+function filteredRows(){
+  const f = state.filter; const q = f.q.trim().toLowerCase();
+  return state.rows.filter(r=>{
+    if(f.agent && r.agent!==f.agent) return false;
+    if(f.status && r.status!==f.status) return false;
+    if(f.quick==="approval" && r.status!=="승인대기") return false;
+    if(f.quick==="error" && r.error!=="Y") return false;
+    if(f.quick==="delay" && r.status!=="실패/지연") return false;
+    if(q){ const hay = (r.id+" "+r.task+" "+r.agent+" "+r.status+" "+r.result).toLowerCase(); if(!hay.includes(q)) return false; }
+    return true;
+  });
+}
+
+function renderTable(){
+  const rows = filteredRows();
+  const tb = $("logBody"); tb.innerHTML = "";
+  $("shownCount").textContent = rows.length;
+  $("allCount").textContent = state.rows.length;
+  if(!rows.length){
+    const tr = el("tr"); const td = el("td", "", ""); td.colSpan = 10;
+    td.innerHTML = '<div class="empty"><b>조건에 맞는 로그가 없습니다</b>필터(에이전트·상태·배지·검색어)를 줄여 보세요.<br><button class="btn primary" onclick="resetFilters()">필터 초기화</button></div>';
+    tr.appendChild(td); tb.appendChild(tr); return;
+  }
+  rows.forEach(r=>{
+    const tr = el("tr");
+    const stCls = STATUS_CLASS[r.status] || "st-idle";
+    tr.innerHTML =
+      '<td class="id">'+esc(r.id)+'</td>'+
+      '<td class="task">'+esc(r.task)+'</td>'+
+      '<td>'+esc(r.agent)+'</td>'+
+      '<td><span class="tag '+stCls+'"><span class="d"></span>'+esc(r.status)+'</span></td>'+
+      '<td class="r"><b>'+fmt(r.manual)+'</b></td>'+
+      '<td class="r"><b>'+fmt(r.ai)+'</b></td>'+
+      '<td class="r"><b>'+fmt(r.review)+'</b></td>'+
+      '<td style="text-align:center">'+(r.error==="Y"?'<span class="flag y">Y</span>':'<span class="flag n">N</span>')+'</td>'+
+      '<td style="text-align:center">'+(r.approval==="Y"?'<span class="flag y amber">Y</span>':'<span class="flag n">N</span>')+'</td>'+
+      '<td class="res">'+esc(r.result)+'</td>';
+    tb.appendChild(tr);
+  });
+}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+/* ───────────────── 옵션 · 필터 ───────────────── */
+function populateSelects(){
+  const agents = [...new Set([...AGENT_ORDER, ...state.rows.map(r=>r.agent)])].filter(a=>a);
+  const statuses = [...new Set([...STATUS_ORDER, ...state.rows.map(r=>r.status)])].filter(s=>s);
+  const fa = $("fAgent"), fs = $("fStatus");
+  fa.innerHTML = '<option value="">에이전트 전체</option>' + agents.map(a=>'<option value="'+esc(a)+'">'+esc(a)+'</option>').join("");
+  fs.innerHTML = '<option value="">상태 전체</option>' + statuses.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join("");
+  fa.value = state.filter.agent; fs.value = state.filter.status;
+}
+function resetFilters(){
+  state.filter = {agent:"", status:"", q:"", quick:null};
+  $("fAgent").value=""; $("fStatus").value=""; $("fQuery").value="";
+  renderAll();
+}
+window.resetFilters = resetFilters;
+
+/* ───────────────── 전체 렌더 ───────────────── */
+function renderAll(){
+  const m = computeMetrics(state.rows);
+  renderAlerts(state.rows, m);
+  renderKpis(m);
+  renderDonut(m);
+  renderBars(m);
+  renderTable();
+}
+
+/* ───────────────── 이벤트 ───────────────── */
+document.querySelectorAll(".alert-chip").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    state.filter.quick = (state.filter.quick===b.dataset.quick) ? null : b.dataset.quick;
+    renderAll();
+  });
+});
+$("clearQuick").addEventListener("click", ()=>{ state.filter.quick=null; renderAll(); });
+$("fAgent").addEventListener("change", e=>{ state.filter.agent=e.target.value; renderTable(); });
+$("fStatus").addEventListener("change", e=>{ state.filter.status=e.target.value; renderTable(); });
+$("fQuery").addEventListener("input", e=>{ state.filter.q=e.target.value; renderTable(); });
+$("resetBtn").addEventListener("click", resetFilters);
+
+$("themeBtn").addEventListener("click", ()=>{
+  const html = document.documentElement;
+  const light = html.getAttribute("data-theme")==="light";
+  html.setAttribute("data-theme", light?"dark":"light");
+  $("themeBtn").textContent = light ? "◐ 라이트" : "◐ 다크";
+  renderAll(); // SVG colors are CSS variables, redraw keeps labels crisp
+});
+
+$("csvToggle").addEventListener("click", ()=>{
+  const p = $("csvPanel"); p.hidden = !p.hidden;
+  $("csvToggle").setAttribute("aria-expanded", String(!p.hidden));
+  if(!p.hidden) $("csvText").focus();
+});
+$("csvClose").addEventListener("click", ()=>{ $("csvPanel").hidden = true; $("csvToggle").setAttribute("aria-expanded","false"); });
+
+/* ───────────────── CSV 파싱 ───────────────── */
+function parseCSV(text){
+  text = text.replace(/^\uFEFF/, "");
+  const rows=[]; let row=[], cur="", inQ=false;
+  for(let i=0;i<text.length;i++){
+    const ch = text[i];
+    if(inQ){
+      if(ch === '"'){ if(text[i+1] === '"'){ cur+='"'; i++; } else inQ=false; }
+      else cur += ch;
+    } else {
+      if(ch === '"') inQ=true;
+      else if(ch === ','){ row.push(cur); cur=""; }
+      else if(ch === '\n'){ row.push(cur); rows.push(row); row=[]; cur=""; }
+      else if(ch === '\r'){ /* skip */ }
+      else cur += ch;
+    }
+  }
+  if(cur.length>0 || row.length>0){ row.push(cur); rows.push(row); }
+  return rows.filter(r=>r.some(c=>String(c).trim()!==""));
+}
+function normHeader(s){ return String(s).replace(/\(.*?\)/g,"").replace(/\s+/g,"").replace(/^\uFEFF/,"").toLowerCase(); }
+const HEAD_MAP = {
+  id:["id","로그id","번호"], task:["업무","업무명","작업"],
+  agent:["에이전트","담당","역할"], status:["상태"],
+  manual:["기존수작업","수작업","기존"], ai:["ai처리","처리"], review:["사람검토","검토"],
+  error:["오류여부","오류"], approval:["승인필요","승인"], result:["근거/결과","근거","결과"]
+};
+const IDX = {};
+Object.entries(HEAD_MAP).forEach(([k,names])=> names.forEach(n=> IDX[n]=k));
+
+function csvToRows(text){
+  const table = parseCSV(text);
+  if(table.length < 2) throw new Error("CSV에 데이터 줄이 없습니다. 헤더 1줄 + 데이터 1줄 이상이 필요합니다.");
+  const head = table[0].map(normHeader);
+  const mapping = head.map(h=> IDX[h] || null);
+  const hits = mapping.filter(Boolean).length;
+  let col = mapping, body = table.slice(1);
+  if(hits < 5){
+    // 헤더를 못 읽으면 10열 고정 순서로 간주
+    if(table[0].length >= 10 && !/^LOG/i.test(table[0][0])){ col = ["id","task","agent","status","manual","ai","review","error","approval","result"]; body = table; }
+    else throw new Error("헤더를 인식하지 못했습니다. 첫 줄이 ID,업무,에이전트,상태,기존수작업(분),AI처리(분),사람검토(분),오류여부,승인필요,근거/결과 인지 확인하세요.");
+  }
+  const out = [];
+  body.forEach((r,ri)=>{
+    const rec = {id:"",task:"",agent:"",status:"",manual:0,ai:0,review:0,error:"N",approval:"N",result:""};
+    col.forEach((key,ci)=>{ if(!key) return; let v = (r[ci]!==undefined)? String(r[ci]).trim() : ""; if(key==="id" || key==="task"){ if(!v) return; }
+      if(key==="manual"||key==="ai"||key==="review"){ v = Number(v.replace(/,/g,"")); rec[key] = isNaN(v)?0:v; }
+      else if(key==="error"||key==="approval"){ const u=v.toUpperCase(); rec[key] = (u==="Y"||u==="O"||v==="예")?"Y":"N"; }
+      else rec[key]=v;
+    });
+    if(!rec.id && !rec.task) return;
+    if(!rec.id) rec.id = "LOG-"+String(ri+1).padStart(3,"0");
+    if(!rec.status) rec.status = "대기";
+    out.push(rec);
+  });
+  if(!out.length) throw new Error("유효한 데이터 행이 없습니다.");
+  return out;
+}
+
+let toastTimer = null;
+function toast(msg, isErr){
+  const t = $("toast"); t.textContent = msg; t.classList.toggle("err", !!isErr); t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), 3200);
+}
+
+function applyCSV(text){
+  const msg = $("csvMsg");
+  try{
+    const rows = csvToRows(text);
+    state.rows = rows;
+    state.filter = {agent:"",status:"",q:"",quick:null};
+    $("fQuery").value = "";
+    populateSelects();
+    renderAll();
+    $("pillCount").textContent = rows.length;
+    msg.className = "csv-msg"; msg.textContent = "✅ " + rows.length + "건 적용 완료 — KPI·차트·표를 다시 계산했습니다";
+    toast("CSV " + rows.length + "건으로 대시보드를 갱신했습니다");
+    return true;
+  }catch(err){
+    msg.className = "csv-msg err"; msg.textContent = "⚠ " + err.message;
+    toast("CSV를 읽지 못했습니다: " + err.message, true);
+    return false;
+  }
+}
+$("csvApply").addEventListener("click", ()=>{ applyCSV($("csvText").value); });
+$("csvFile").addEventListener("change", e=>{
+  const f = e.target.files && e.target.files[0]; if(!f) return;
+  const rd = new FileReader();
+  rd.onload = ()=>{ $("csvText").value = rd.result; applyCSV(rd.result); };
+  rd.readAsText(f, "UTF-8");
+});
+
+/* CSV 내보내기 (현재 데이터) */
+$("exportBtn").addEventListener("click", ()=>{
+  const H = ["ID","업무","에이전트","상태","기존수작업(분)","AI처리(분)","사람검토(분)","오류여부","승인필요","근거/결과"];
+  const q = v => { v=String(v); return /[",\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; };
+  const lines = [H.join(",")].concat(state.rows.map(r=>[r.id,r.task,r.agent,r.status,r.manual,r.ai,r.review,r.error,r.approval,r.result].map(q).join(",")));
+  const blob = new Blob(["\uFEFF"+lines.join("\r\n")], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "ai-agent-logs-20270117.csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  toast("현재 로그 " + state.rows.length + "건을 CSV로 내려받았습니다");
+});
+
+/* ───────────────── 시작 ───────────────── */
+populateSelects();
+renderAll();
+</script>
+</body>
+</html>
