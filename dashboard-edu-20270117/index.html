@@ -160,15 +160,15 @@ select.sel:focus,input.search:focus{outline:none;border-color:var(--mint)}
 .count{font-size:12.5px;color:var(--muted);font-weight:700;white-space:nowrap}
 .count b{color:var(--mint-ink)}
 .table-scroll{overflow-x:auto;border:1px solid var(--border-soft);border-radius:12px}
-table{width:100%;border-collapse:collapse;font-size:12.8px;min-width:1180px}
+table{width:100%;border-collapse:collapse;font-size:12.6px;min-width:1180px}
 thead th{position:sticky;top:0;background:var(--panel-hi);color:var(--muted);text-align:left;font-size:11.5px;font-weight:800;letter-spacing:.03em;padding:10px 10px;border-bottom:1px solid var(--border);white-space:nowrap}
 thead th.r{text-align:right}
-tbody td{padding:9px 10px;border-bottom:1px solid var(--border-soft);vertical-align:middle}
+tbody td{padding:9px 9px;border-bottom:1px solid var(--border-soft);vertical-align:middle}
 tbody tr:last-child td{border-bottom:none}
 tbody tr:hover{background:var(--row-hover)}
 td.id{font-weight:800;color:var(--mint-ink);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:12.3px}
-td.task{font-weight:700;min-width:170px}
-td.res{color:var(--muted);font-size:12.2px;min-width:190px}
+td.task{font-weight:700;min-width:150px}
+td.res{color:var(--muted);font-size:12.2px;min-width:160px}
 td.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 td.r b{font-weight:700}
 td.r small{color:var(--faint);font-size:10.5px;margin-left:2px}
@@ -183,6 +183,46 @@ td.r small{color:var(--faint);font-size:10.5px;margin-left:2px}
 .flag.y{color:var(--coral-ink);background:var(--coral-soft)}
 .flag.y.amber{color:var(--amber-ink);background:var(--amber-soft)}
 .flag.n{color:var(--faint);background:var(--slate-soft);font-weight:600}
+.flag.ok{color:var(--emerald-ink);background:var(--emerald-soft)}
+
+/* ───── 원클릭 조치 · 모의 시뮬레이션 ───── */
+td.act{white-space:nowrap;text-align:center}
+.acts{display:inline-flex;gap:5px;align-items:center}
+.act{padding:4px 9px;border-radius:8px;font-size:11.5px;font-weight:800;border:1px solid var(--border);background:var(--panel2);color:var(--text);transition:.15s;line-height:1.35}
+.act:hover{border-color:var(--mint);color:var(--mint-ink);filter:brightness(1.08)}
+.act.approve{color:var(--emerald-ink);border-color:rgba(16,185,129,.45);background:var(--emerald-soft)}
+.act.complete{color:var(--mint-ink);border-color:rgba(20,184,166,.45);background:var(--mint-soft)}
+.act.hold{color:var(--amber-ink);border-color:rgba(245,158,11,.4);background:var(--amber-soft)}
+.act.rerun{color:var(--sky-ink);border-color:rgba(56,189,248,.45);background:var(--sky-soft)}
+.act.reopen{color:var(--slate-ink);border-color:rgba(148,163,184,.35);background:var(--slate-soft)}
+.act:disabled{opacity:.55;cursor:default;filter:none}
+.sim-line{display:flex;margin:0 0 10px}
+.sim-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:9px;border:1px dashed rgba(20,184,166,.5);background:var(--mint-soft);color:var(--mint-ink);font-size:11.7px;font-weight:700;line-height:1.4;word-break:keep-all}
+.sim-badge b{font-weight:800}
+.btn.primary:focus-visible,.btn:focus-visible,.act:focus-visible,.modal-x:focus-visible,.toast-undo:focus-visible{outline:2px solid var(--mint-ink);outline-offset:2px}
+
+/* ───── 새 작업 모달 ───── */
+.modal-backdrop{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(2,8,18,.66);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.modal-backdrop[hidden]{display:none}
+.modal{width:min(500px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:18px;background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--border);box-shadow:var(--shadow);padding:20px 20px 18px;color:var(--text)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.modal-head h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em}
+.modal-x{width:32px;height:32px;border-radius:9px;border:1px solid var(--border);background:var(--panel);color:var(--muted);font-size:14px;font-weight:800;flex:0 0 auto}
+.modal-x:hover{color:var(--coral-ink);border-color:var(--coral)}
+.modal-sub{font-size:12px;color:var(--muted);margin-bottom:14px}
+.modal-sub b{color:var(--mint-ink);font-variant-numeric:tabular-nums}
+.field{display:grid;gap:6px;margin-bottom:12px;font-size:12.5px;font-weight:700;color:var(--muted);min-width:0}
+.field em{color:var(--coral-ink);font-style:normal}
+.field input[type=text],.field input[type=number],.field select{width:100%;height:40px;border-radius:10px;border:1px solid var(--border);background:var(--panel-hi);color:var(--text);padding:0 12px;font-size:13.5px;font-family:inherit;font-weight:600;min-width:0}
+.field input:focus,.field select:focus{outline:none;border-color:var(--mint)}
+.field input.invalid{border-color:var(--coral)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;font-weight:700;color:var(--text);margin:2px 0 12px;cursor:pointer}
+.check input{margin-top:2px;width:16px;height:16px;accent-color:var(--mint);flex:0 0 auto}
+.modal-err{font-size:12.5px;font-weight:700;color:var(--coral-ink);margin-bottom:10px}
+.modal-err[hidden]{display:none}
+.modal-actions{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap}
+@media (max-width:480px){.field-row{grid-template-columns:1fr}.modal-actions .btn{flex:1;justify-content:center}}
 .empty{padding:34px 10px;text-align:center;color:var(--muted)}
 .empty b{display:block;color:var(--text);margin-bottom:6px;font-size:14px}
 .empty button{margin-top:10px}
@@ -192,9 +232,13 @@ td.r small{color:var(--faint);font-size:10.5px;margin-left:2px}
 .fbadge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--panel);font-size:11.7px;font-weight:700;color:var(--muted)}
 .fbadge.ok{color:var(--emerald-ink);border-color:rgba(16,185,129,.35);background:var(--emerald-soft)}
 .foot .sp{flex:1}
-.toast{position:fixed;right:24px;bottom:24px;padding:12px 16px;border-radius:12px;background:var(--panel-hi);border:1px solid var(--mint);color:var(--text);font-size:13px;font-weight:700;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;max-width:420px;z-index:9}
+.toast{position:fixed;right:24px;bottom:24px;display:flex;align-items:center;gap:12px;padding:12px 14px 12px 16px;border-radius:12px;background:var(--panel-hi);border:1px solid var(--mint);color:var(--text);font-size:13px;font-weight:700;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;max-width:min(480px,calc(100vw - 28px));z-index:70}
 .toast.show{opacity:1;transform:none}
 .toast.err{border-color:var(--coral)}
+.toast-undo{pointer-events:auto;flex:0 0 auto;padding:6px 11px;border-radius:8px;border:1px solid var(--mint);background:var(--mint-soft);color:var(--mint-ink);font-size:12px;font-weight:800}
+.toast-undo:hover{filter:brightness(1.15)}
+.toast-undo[hidden]{display:none}
+@media (max-width:760px){.toast{right:12px;left:12px;bottom:12px;max-width:none}}
 @media (max-width:1280px){
   .kpis{grid-template-columns:repeat(3,1fr)}
   .charts{grid-template-columns:1fr}
@@ -227,6 +271,7 @@ td.r small{color:var(--faint);font-size:10.5px;margin-left:2px}
     </div>
     <div class="top-right">
       <span class="pill" id="datasetPill"><span class="dot"></span>교육용 모의 데이터 <b class="num" id="pillCount">15</b>건</span>
+      <button class="btn primary" id="newTaskBtn" aria-haspopup="dialog" aria-controls="newTaskModal" title="새 작업을 교육용 모의 로그에 등록">+ 새 작업</button>
       <button class="btn" id="csvToggle" aria-expanded="false" aria-controls="csvPanel">CSV 불러오기</button>
       <button class="btn" id="exportBtn" title="현재 데이터를 CSV로 내려받기">CSV 내보내기</button>
       <button class="btn" id="themeBtn" aria-label="라이트/다크 전환">◐ 라이트</button>
@@ -336,9 +381,11 @@ td.r small{color:var(--faint);font-size:10.5px;margin-left:2px}
       <select class="sel" id="fStatus" aria-label="상태 필터"><option value="">상태 전체</option></select>
       <input class="search" id="fQuery" type="search" placeholder="업무 · 근거 · ID 검색" aria-label="키워드 검색">
       <button class="btn ghost" id="resetBtn">초기화</button>
+      <button class="btn ghost" id="restoreBtn" title="처음 교육용 모의 데이터 15건으로 되돌립니다">원본 15건 복원</button>
       <span class="grow"></span>
       <span class="count">표시 <b class="num" id="shownCount">15</b> / <span class="num" id="allCount">15</span>건 · KPI·차트는 전체 기준</span>
     </div>
+    <div class="sim-line"><span class="sim-badge" id="simBadge">ⓘ 교육용 모의 시뮬레이션 · <b>승인 · 보류 · 완료 · 재실행 · 재오픈 · 새 작업</b>은 이 화면 안에서만 계산되는 모의 동작이며 실제 API·메일·결제를 호출하지 않습니다</span></div>
     <div class="table-scroll">
       <table id="logTable">
         <thead>
@@ -353,6 +400,7 @@ td.r small{color:var(--faint);font-size:10.5px;margin-left:2px}
             <th style="text-align:center">오류</th>
             <th style="text-align:center">승인</th>
             <th>근거 / 결과</th>
+            <th style="text-align:center">조치</th>
           </tr>
         </thead>
         <tbody id="logBody"></tbody>
@@ -366,11 +414,45 @@ td.r small{color:var(--faint);font-size:10.5px;margin-left:2px}
     <span class="fbadge">외부 라이브러리 0 · 오프라인 동작</span>
     <span class="fbadge">순절감 = 기존수작업 − (AI처리 + 사람검토)</span>
     <span class="fbadge">오류/지연 = 오류여부 Y ∪ 상태 실패/지연</span>
+    <span class="fbadge">⚡ 원클릭 조치 = 교육용 모의 시뮬레이션 (실제 호출 0)</span>
     <span class="sp"></span>
     <span class="fbadge" style="border-style:dashed">파일 하나로 동작 · 데이터는 브라우저 안에서만 계산</span>
   </footer>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- NEW TASK MODAL -->
+<div class="modal-backdrop" id="newTaskModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ntTitle">
+    <div class="modal-head">
+      <h2 id="ntTitle">+ 새 작업 등록</h2>
+      <button type="button" class="modal-x" id="ntClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-sub">교육용 모의 로그에 새 작업을 추가합니다 · 자동 ID <b id="ntNextId">LOG-016</b></div>
+    <form id="ntForm" novalidate>
+      <label class="field" for="ntTask"><span>업무명 <em>*</em></span>
+        <input id="ntTask" type="text" maxlength="60" placeholder="예: 주간 회의록 3줄 요약" autocomplete="off">
+      </label>
+      <div class="field-row">
+        <label class="field" for="ntAgent"><span>에이전트</span>
+          <select id="ntAgent"><option>조사</option><option>작성</option><option>검증</option><option>일정</option><option>보고</option></select>
+        </label>
+        <label class="field" for="ntManual"><span>기존 수작업 예상 (분)</span>
+          <input id="ntManual" type="number" min="1" max="600" step="1" value="30" inputmode="numeric">
+        </label>
+      </div>
+      <label class="check" for="ntApproval"><input type="checkbox" id="ntApproval"><span>승인 필요 (Y) — 모의 실행 후 <b>승인대기</b>에서 멈춥니다</span></label>
+      <div class="modal-err" id="ntErr" hidden></div>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="ntRegister">등록 (대기)</button>
+        <button type="button" class="btn primary" id="ntRun">등록 + 모의 실행</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span id="toastMsg"></span>
+  <button type="button" class="toast-undo" id="toastUndo" hidden>되돌리기</button>
+</div>
 
 <script>
 /* ───────────────── 데이터: 교육용 모의 로그 15건 (Google Sheets Logs 탭과 100% 동일) ───────────────── */
@@ -381,10 +463,11 @@ const STATUS_COLOR = {"완료":"var(--donut-완료)","진행중":"var(--donut-�
 const AGENT_ORDER = ["조사","작성","검증","일정","보고"];
 
 function fromRaw(r){ return {id:String(r[0]).trim(), task:String(r[1]).trim(), agent:String(r[2]).trim(), status:String(r[3]).trim(),
-  manual:Number(r[4])||0, ai:Number(r[5])||0, review:Number(r[6])||0, error:String(r[7]).trim().toUpperCase(), approval:String(r[8]).trim().toUpperCase(), result:String(r[9]).trim()}; }
+  manual:Number(r[4])||0, ai:Number(r[5])||0, review:Number(r[6])||0, error:String(r[7]).trim().toUpperCase(), approval:String(r[8]).trim().toUpperCase(), result:String(r[9]).trim(), approved:false}; }
 
 const state = { rows: RAW_ROWS.map(fromRaw),
-  filter: { agent:"", status:"", q:"", quick:null } };
+  filter: { agent:"", status:"", q:"", quick:null }, pending: {} };
+let undoStack = [];
 
 const $ = (id)=>document.getElementById(id);
 const el = (t,c,h)=>{const e=document.createElement(t); if(c)e.className=c; if(h!==undefined)e.innerHTML=h; return e;};
@@ -409,7 +492,7 @@ function computeMetrics(rows){
     const rs = rows.filter(r=>r.agent===a);
     return {agent:a, n:rs.length, manual:rs.reduce((x,r)=>x+(+r.manual||0),0), ai:rs.reduce((x,r)=>x+(+r.ai||0),0), review:rs.reduce((x,r)=>x+(+r.review||0),0)};
   });
-  return { total, done, doneRate: total? done/total*100:0, approval: cnt("승인대기"), approvalFlag: rows.filter(r=>r.approval==="Y").length,
+  return { total, done, doneRate: total? done/total*100:0, approval: cnt("승인대기"), approvalFlag: rows.filter(r=>r.approval==="Y" && !r.approved).length,
     active: cnt("진행중"), waiting: cnt("대기"), delay: cnt("실패/지연"), errFlag: errIds.size, errDelay,
     manual, ai, review, aiReview: ai+review, saved, rate: manual? saved/manual*100:0, avgReview: total? review/total:0,
     doneManual: cm, doneAI: ca+cr, doneSaved: cSaved, doneSavedRate: cm? cSaved/cm*100:0, byAgent,
@@ -552,7 +635,7 @@ function renderTable(){
   $("shownCount").textContent = rows.length;
   $("allCount").textContent = state.rows.length;
   if(!rows.length){
-    const tr = el("tr"); const td = el("td", "", ""); td.colSpan = 10;
+    const tr = el("tr"); const td = el("td", "", ""); td.colSpan = 11;
     td.innerHTML = '<div class="empty"><b>조건에 맞는 로그가 없습니다</b>필터(에이전트·상태·배지·검색어)를 줄여 보세요.<br><button class="btn primary" onclick="resetFilters()">필터 초기화</button></div>';
     tr.appendChild(td); tb.appendChild(tr); return;
   }
@@ -568,10 +651,22 @@ function renderTable(){
       '<td class="r"><b>'+fmt(r.ai)+'</b></td>'+
       '<td class="r"><b>'+fmt(r.review)+'</b></td>'+
       '<td style="text-align:center">'+(r.error==="Y"?'<span class="flag y">Y</span>':'<span class="flag n">N</span>')+'</td>'+
-      '<td style="text-align:center">'+(r.approval==="Y"?'<span class="flag y amber">Y</span>':'<span class="flag n">N</span>')+'</td>'+
-      '<td class="res">'+esc(r.result)+'</td>';
+      '<td style="text-align:center">'+(r.approved?'<span class="flag ok" title="승인 완료">승인</span>':(r.approval==="Y"?'<span class="flag y amber">Y</span>':'<span class="flag n">N</span>'))+'</td>'+
+      '<td class="res">'+esc(r.result)+'</td>'+
+      actionCell(r);
     tb.appendChild(tr);
   });
+}
+function actionCell(r){
+  const busy = !!state.pending[r.id];
+  const b = (act, label, cls)=>'<button type="button" class="act '+cls+'" data-act="'+act+'" data-id="'+esc(r.id)+'">'+label+'</button>';
+  let html = "";
+  if(r.status==="승인대기"){ html = b("approve","승인","approve") + b("hold","보류","hold"); }
+  else if(r.status==="진행중"){ html = (busy ? '<button type="button" class="act complete" disabled>처리 중…</button>' : b("complete","완료","complete")) + b("hold","보류","hold"); }
+  else if(r.status==="대기"){ html = b("complete","완료","complete") + b("hold","보류","hold"); }
+  else if(r.status==="실패/지연"){ html = busy ? '<button type="button" class="act rerun" disabled>재실행 중…</button>' : b("rerun","재실행","rerun"); }
+  else if(r.status==="완료"){ html = b("reopen","재오픈","reopen"); }
+  return '<td class="act"><span class="acts">'+html+'</span></td>';
 }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 
@@ -673,7 +768,7 @@ function csvToRows(text){
   }
   const out = [];
   body.forEach((r,ri)=>{
-    const rec = {id:"",task:"",agent:"",status:"",manual:0,ai:0,review:0,error:"N",approval:"N",result:""};
+    const rec = {id:"",task:"",agent:"",status:"",manual:0,ai:0,review:0,error:"N",approval:"N",result:"",approved:false};
     col.forEach((key,ci)=>{ if(!key) return; let v = (r[ci]!==undefined)? String(r[ci]).trim() : ""; if(key==="id" || key==="task"){ if(!v) return; }
       if(key==="manual"||key==="ai"||key==="review"){ v = Number(v.replace(/,/g,"")); rec[key] = isNaN(v)?0:v; }
       else if(key==="error"||key==="approval"){ const u=v.toUpperCase(); rec[key] = (u==="Y"||u==="O"||v==="예")?"Y":"N"; }
@@ -689,15 +784,20 @@ function csvToRows(text){
 }
 
 let toastTimer = null;
-function toast(msg, isErr){
-  const t = $("toast"); t.textContent = msg; t.classList.toggle("err", !!isErr); t.classList.add("show");
-  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), 3200);
+function toast(msg, isErr, canUndo){
+  $("toastMsg").textContent = msg;
+  const t = $("toast"); t.classList.toggle("err", !!isErr);
+  const showUndo = !!(canUndo && undoStack.length);
+  $("toastUndo").hidden = !showUndo;
+  t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), showUndo ? 7000 : 3200);
 }
 
 function applyCSV(text){
   const msg = $("csvMsg");
   try{
     const rows = csvToRows(text);
+    clearPending(); undoStack = [];
     state.rows = rows;
     state.filter = {agent:"",status:"",q:"",quick:null};
     $("fQuery").value = "";
@@ -731,6 +831,149 @@ $("exportBtn").addEventListener("click", ()=>{
   document.body.appendChild(a); a.click(); a.remove();
   toast("현재 로그 " + state.rows.length + "건을 CSV로 내려받았습니다");
 });
+
+/* ───────────────── 원클릭 조치 · 되돌리기 · 새 작업 (전부 교육용 모의 시뮬레이션) ───────────────── */
+function cloneRows(rows){ return rows.map(r=>Object.assign({}, r)); }
+function pushUndo(label){ undoStack.push({rows: cloneRows(state.rows), label: label}); if(undoStack.length > 30) undoStack.shift(); }
+function clearPending(){
+  Object.keys(state.pending).forEach(id=>{ const p = state.pending[id]; if(p && p.timer) clearTimeout(p.timer); });
+  state.pending = {};
+}
+function finishPending(id){
+  const p = state.pending[id]; if(!p) return;
+  delete state.pending[id];
+  const r = state.rows.find(x=>x.id===id);
+  if(!r){ renderAll(); return; }
+  r.running = false;
+  const needApproval = r.approval==="Y" && !r.approved;
+  const mode = p.mode==="rerun" ? "rerun" : "new";
+  if(needApproval){ r.status = "승인대기"; r.result = mode==="rerun" ? "재실행 완료 · 승인 후 반영 대기 (교육용 모의)" : "모의 실행 완료 · 승인 후 반영 대기"; }
+  else { r.status = "완료"; r.result = mode==="rerun" ? "재실행 완료 · 오류 0건 확인 (교육용 모의)" : "모의 실행 완료 · 결과 저장됨 (교육용 모의)"; }
+  renderAll();
+  toast(r.id + (mode==="rerun" ? " 재실행 완료 → " : " 모의 실행 완료 → ") + r.status + " (교육용 모의)", false, true);
+}
+function scheduleFinish(id, mode){
+  const prev = state.pending[id]; if(prev && prev.timer) clearTimeout(prev.timer);
+  const r = state.rows.find(x=>x.id===id);
+  if(r){ r.running = true; r.runMode = mode; }
+  const timer = setTimeout(()=>finishPending(id), 1500);
+  state.pending[id] = {timer: timer, mode: mode};
+}
+function undo(){
+  if(!undoStack.length) return;
+  const snap = undoStack.pop();
+  clearPending();
+  state.rows = cloneRows(snap.rows);
+  state.rows.forEach(r=>{ if(r.status==="진행중" && r.running) scheduleFinish(r.id, r.runMode || "new"); });
+  renderAll();
+  toast("되돌리기 완료 · " + snap.label, false, undoStack.length > 0);
+}
+function doAction(id, act){
+  const r = state.rows.find(x=>x.id===id); if(!r || state.pending[id]) return;
+  if(act==="approve"){
+    pushUndo(r.id+" 승인");
+    r.status = "완료"; r.approved = true; r.error = "N";
+    r.review = (Number(r.review)||0) + 2;
+    r.result = "승인 완료 · 최종 반영 (교육용 모의)";
+    renderAll(); toast(r.id+" 승인 완료 → 완료 · 승인 배지 반영 (교육용 모의)", false, true);
+  } else if(act==="hold"){
+    pushUndo(r.id+" 보류");
+    const wasIdle = r.status==="대기";
+    r.status = "대기";
+    r.result = wasIdle ? "보류 · 대기 상태 유지 (교육용 모의)" : "보류 · 대기로 되돌림 (교육용 모의)";
+    renderAll(); toast(r.id+" 보류 → 대기" + (wasIdle?" (이미 대기)":"") + " (교육용 모의)", false, true);
+  } else if(act==="complete"){
+    pushUndo(r.id+" 완료");
+    if(!r.ai) r.ai = Math.max(1, Math.round((Number(r.manual)||0)*0.12));
+    if(!r.review) r.review = Math.max(1, Math.round((Number(r.manual)||0)*0.08));
+    r.status = "완료";
+    r.result = "수동 완료 처리 · 근거 확인됨 (교육용 모의)";
+    renderAll(); toast(r.id+" 완료 처리 · 근거 메모 갱신 (교육용 모의)", false, true);
+  } else if(act==="rerun"){
+    pushUndo(r.id+" 재실행");
+    r.error = "N"; r.status = "진행중"; r.result = "재실행 처리 중… (모의 1.5초)";
+    scheduleFinish(r.id, "rerun");
+    renderAll(); toast(r.id+" 재실행 시작 — 오류 N · 1.5초 뒤 자동 마무리 (교육용 모의)", false, true);
+  } else if(act==="reopen"){
+    pushUndo(r.id+" 재오픈");
+    r.status = "진행중"; r.error = "N"; r.approved = false;
+    r.result = "재오픈 · 추가 검토 진행 중 (교육용 모의)";
+    renderAll(); toast(r.id+" 재오픈 → 진행중 (교육용 모의)", false, true);
+  }
+}
+$("logBody").addEventListener("click", e=>{
+  const b = e.target.closest("button.act"); if(!b || b.disabled) return;
+  doAction(b.dataset.id, b.dataset.act);
+});
+$("toastUndo").addEventListener("click", undo);
+
+$("restoreBtn").addEventListener("click", ()=>{
+  clearPending();
+  state.rows = RAW_ROWS.map(fromRaw);
+  undoStack = [];
+  populateSelects();
+  state.filter = {agent:"", status:"", q:"", quick:null};
+  $("fAgent").value=""; $("fStatus").value=""; $("fQuery").value="";
+  renderAll();
+  toast("원본 교육용 모의 데이터 15건으로 복원했습니다", false, false);
+});
+
+/* ───── 새 작업 등록 모달 ───── */
+let modalLastFocus = null;
+function nextId(){
+  let max = 0;
+  state.rows.forEach(r=>{ const m = /^LOG-(\d+)$/i.exec(String(r.id).trim()); if(m) max = Math.max(max, Number(m[1])); });
+  return "LOG-" + String(max+1).padStart(3,"0");
+}
+function openNewTask(){
+  $("ntTask").value = ""; $("ntAgent").value = "조사"; $("ntManual").value = "30"; $("ntApproval").checked = false;
+  $("ntErr").hidden = true; $("ntTask").classList.remove("invalid");
+  $("ntNextId").textContent = nextId();
+  $("newTaskModal").hidden = false;
+  modalLastFocus = document.activeElement;
+  setTimeout(()=>$("ntTask").focus(), 30);
+}
+function closeNewTask(){
+  $("newTaskModal").hidden = true;
+  if(modalLastFocus && modalLastFocus.focus){ try{ modalLastFocus.focus(); }catch(e){} }
+}
+function registerTask(mode){
+  const taskEl = $("ntTask"); const task = taskEl.value.trim();
+  if(!task){
+    $("ntErr").textContent = "업무명을 입력해 주세요. (필수)"; $("ntErr").hidden = false;
+    taskEl.classList.add("invalid"); taskEl.focus(); return;
+  }
+  let manual = Math.round(Number($("ntManual").value));
+  if(!isFinite(manual) || manual < 1) manual = 30;
+  if(manual > 600) manual = 600;
+  const agent = $("ntAgent").value || "조사";
+  const approval = $("ntApproval").checked ? "Y" : "N";
+  const id = nextId();
+  const ai = Math.max(1, Math.round(manual*0.15));
+  const review = Math.max(1, Math.round(manual*0.10)) + (approval==="Y" ? 2 : 0);
+  pushUndo(id+" 새 작업 등록");
+  if(mode==="run"){
+    state.rows.push({id:id, task:task, agent:agent, status:"진행중", manual:manual, ai:ai, review:review, error:"N", approval:approval, result:"모의 실행 중… (약 1.5초)", approved:false});
+  } else {
+    state.rows.push({id:id, task:task, agent:agent, status:"대기", manual:manual, ai:0, review:0, error:"N", approval:approval, result:"새 작업 등록 · 대기 (교육용 모의)", approved:false});
+  }
+  closeNewTask();
+  populateSelects();
+  state.filter = {agent:"", status:"", q:"", quick:null};
+  $("fAgent").value=""; $("fStatus").value=""; $("fQuery").value="";
+  if(mode==="run") scheduleFinish(id, "new");
+  renderAll();
+  if(mode==="run") toast(id+" 새 작업 등록 + 모의 실행 시작 — 1.5초 뒤 자동 마무리 (교육용 모의)", false, true);
+  else toast(id+" 새 작업을 대기 상태로 등록했습니다 (교육용 모의)", false, true);
+}
+$("newTaskBtn").addEventListener("click", openNewTask);
+$("ntClose").addEventListener("click", closeNewTask);
+$("newTaskModal").addEventListener("click", e=>{ if(e.target === $("newTaskModal")) closeNewTask(); });
+$("ntRegister").addEventListener("click", ()=>registerTask("idle"));
+$("ntRun").addEventListener("click", ()=>registerTask("run"));
+$("ntForm").addEventListener("submit", e=>{ e.preventDefault(); registerTask("idle"); });
+$("ntTask").addEventListener("input", ()=>{ $("ntErr").hidden = true; $("ntTask").classList.remove("invalid"); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("newTaskModal").hidden) closeNewTask(); });
 
 /* ───────────────── 시작 ───────────────── */
 populateSelects();
